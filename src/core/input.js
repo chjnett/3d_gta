@@ -1,0 +1,30 @@
+// Keyboard and mouse. Pointer lock on click for mouse look; held keys by KeyboardEvent.code; one-shot presses
+// via pressed(code), cleared every frame.
+export function createInput(element) {
+  const down = new Set(), once = new Set();
+  const mouse = { dx: 0, dy: 0, wheel: 0, locked: false, lastMove: 0 };
+  addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    down.add(e.code); once.add(e.code);
+    if (['Space', 'Tab', 'F1'].includes(e.code)) e.preventDefault();
+  });
+  addEventListener('keyup', (e) => down.delete(e.code));
+  addEventListener('blur', () => down.clear());
+  element.addEventListener('click', () => { if (!mouse.locked) element.requestPointerLock?.(); });
+  document.addEventListener('pointerlockchange', () => { mouse.locked = document.pointerLockElement === element; });
+  addEventListener('mousemove', (e) => {
+    if (!mouse.locked) return;
+    mouse.dx += e.movementX; mouse.dy += e.movementY;
+    mouse.lastMove = performance.now();
+  });
+  addEventListener('wheel', (e) => { mouse.wheel += Math.sign(e.deltaY); }, { passive: true });
+  const api = {
+    mouse,
+    enabled: true,
+    held: (code) => api.enabled && down.has(code),
+    pressed: (code) => api.enabled && once.has(code),
+    axis(neg, pos) { return (api.held(pos) ? 1 : 0) - (api.held(neg) ? 1 : 0); },
+    endFrame() { once.clear(); mouse.dx = 0; mouse.dy = 0; mouse.wheel = 0; },
+  };
+  return api;
+}

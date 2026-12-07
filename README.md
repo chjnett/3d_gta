@@ -1,0 +1,172 @@
+# SEOUL 서울 (port-solana)
+
+A procedural open-world Seoul (서울) that runs in the browser, in the spirit of a GTA sandbox. The Han River runs
+through it, with Gangnam's apartment and tower skyline on the south bank, Yeouido's island and its towers, and
+mountains around it all. The north bank has the old centre and its landmarks (see below), apartment danji with
+dong numbers on their end walls, villa streets, and shopfronts hung with Hangul signs. You can walk anywhere, take any parked car, and drive through traffic that obeys signals
+while pedestrians cross at the corners. The day runs through dawn, golden hour and night, and the weather changes
+between clear, cloudy, rain and fog.
+
+It is built on three.js r187 (`WebGPURenderer`, TSL node shaders, falling back to WebGL2), Rapier 0.21 physics,
+Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives in `src/lib`.
+
+```bash
+npm install
+npx playwright install chromium   # only needed for the capture tools
+npm run dev                        # http://localhost:5173
+npm run build                      # dist/
+npm run shots                      # Playwright: 6 camera stills + foot / drive / night / rain into shots/run-*/
+node tools/perf.mjs                # draw calls by mesh name, frame time with systems switched off
+node tools/vehicle-test.mjs        # headless car physics: 0-100 km/h, top speed, stays upright in a turn
+```
+
+## Controls
+
+The game starts with you at the wheel of your car, in the in-car view, and you drive. **C** turns on cruise, which
+drives for you (keeps its lane, turns at junctions, stops at red lights); any driving key takes control back.
+`?start=foot` starts on the pavement, `?cruise=1` starts with cruise on, and `?car=N` picks your car: 0 sedan,
+1 coupe (default), 2 SUV, 3 cab, 4 hatchback, 5 pickup, 6 supercar, 7 van, 8 police cruiser.
+
+| Key | On foot | In a car |
+|---|---|---|
+| W A S D | move | throttle / brake-reverse / steer |
+| Shift | sprint | |
+| Space | jump | handbrake |
+| E or F | get in the nearest car | get out |
+| R | | flip the car upright |
+| H | | horn |
+| Mouse (click to capture), wheel | look, zoom | look (the camera swings back behind the car) |
+| C | | cruise on / off |
+| V | first / third person | in-car / chase view |
+| T / Y / F1 | +1 hour / next weather / controls card | |
+
+URL parameters: `?seed=7` (another city), `?time=21.5`, `?daylength=48` (real minutes per game day),
+`?weather=rain|fog|cloudy|clear` (pins the weather), `?traffic=30`, `?buses=6`, `?peds=28`, `?radius=4` (chunks streamed
+around you), `?reflect=0` (no ocean mirror), `?hud=0`, `?hero=classic` (the older built-in protagonist instead of the Blender model).
+
+**Subway and buses:** Line 2 (2호선) runs on a viaduct above one east-west avenue, with stations every few
+blocks. Walk to the foot of a station's stairs (green "2" totem) and press **E**. You wait on the platform, the
+next train takes you, and the announcements name each stop; press **E** while the train stands at a station to
+get off there. Mouse and wheel orbit and zoom the camera while you ride. City buses (blue, green, red and
+yellow lines) drive in traffic and pull in at the glass shelters along the streets.
+
+## How the world is made
+
+Everything comes from one seed in `src/world/gen.js`. That file is pure functions shared by the main thread and the
+workers, so a seed always gives the same city.
+
+- **Land:** `heightAt` combines mountains, a coastline (`coastZ`), a river (`riverX`) and a flattened city basin
+  (`cityMask`).
+- **Streets:** a 64×64 grid of 96 m blocks. Road nodes come from the land, so streets stop at water and steep
+  ground. `roadAt` tells asphalt, sidewalk and curb apart.
+- **Blocks:** `block(i, j)` picks downtown, midtown, residential or park by distance from the centre. It places
+  buildings (five facade styles), hip roofs, rooftop plant, trees, parked cars and signs.
+- **Streaming:** `src/world/chunks.js` streams 192 m chunks out to a radius of 4. A worker
+  (`chunk.worker.js`) builds terrain at three LODs plus the packed content arrays. Near chunks get Rapier
+  colliders: a heightfield, building boxes, posts and trees. Far rings get lighter props, no lamps or
+  rooftop clutter, and one palm variant. A low horizon mesh and skyline fill everything beyond.
+- **Drawing:** everything is instanced. Buildings are one unit box with a facade shader that draws windows,
+  frames, sills, storefronts, awnings, sky reflections in the glass and lit rooms at night, all from the box's
+  size in metres (`src/render/buildings.js`). The ground shader draws lanes, zebra crossings, curbs, puddles and
+  lamp light pools per pixel from a road-node texture (`src/render/ground.js`).
+
+Districts (the HUD shows their Korean names): 광화문/종로 and 명동 towers in the centre, 홍대 and 이태원 low-rise
+streets with stacked signs (west), 성수's warehouses, container yards and tanks (east), 마포/용산, apartment danji
+and villa grids further out, and 한강공원 along the river bank. The district sets the buildings, the cars parked
+and driving there, and what people wear.
+
+Transit: `src/render/subway.js` picks the longest east-west avenue near downtown that no landmark touches, and
+lays Line 2 over its median: a box girder on single piers, catenary, and side-platform stations with screen
+doors, a concourse slung under the tracks and covered stairs to both pavements. Past the last junctions it
+crosses any water on the same girder and dips into a portal, and underground the two tracks join in a loop.
+Four-car trains run a simple timetable (accelerate, cruise, brake to the platform, dwell). Bus stops
+(`src/render/busStops.js`) are a pure function of the grid, so buses (`src/vehicles/busModel.js`, driven by
+`src/game/traffic.js`) know where to ease to the kerb and wait.
+
+Landmarks (`src/render/landmarks.js`, placed by `gen.landmarks`): 경복궁 behind 광화문 (curved giwa roofs, walls
+and cloisters), 숭례문, DDP, 남산 with N서울타워 on a forested hill, 롯데월드타워 across the river in 잠실,
+the gold 63빌딩 on 여의도, and four Han River bridges, one with 반포's rainbow lights at night. Shop signs
+(`src/render/signs.js`) are drawn from a Hangul atlas of generic business names, and glow at night.
+
+Day and weather (`src/world/daycycle.js`) are keyframes on the kit's sky, fog and light. Weather layers on top:
+wet roads, rain streaks, fog density and darker clouds.
+
+## Code map
+
+| Folder | What it holds |
+|---|---|
+| `src/core` | `events` (an event bus), `input` (keys, mouse, pointer lock), `interactions` (anything usable with E) |
+| `src/world` | the generator, the chunk streamer and worker, day and weather |
+| `src/render` | ground, buildings, props, landmarks, Hangul signs, the subway, bus stops, the river, rain, grass |
+| `src/physics` | the Rapier world: fixed 60 Hz step, ray casts, collision groups |
+| `src/vehicles` | city buses (`busModel.js`) and nine car models (lofted body and glasshouse, per-model trim such as a pickup bed, a rear wing or a police light bar, wheels with 5 to 10 spokes, interior; two LODs) and ray-cast vehicle physics (`CAR_SPECS`) |
+| `src/characters` | the procedural rigged human (gait, jump, sit): passers-by drawn from a wardrobe by district (`createHuman(seed, { district })`), and the protagonist (`createHuman(seed, { hero: true })`, from the character sheet) |
+| `src/game` | the player controller, camera rig, player-usable cars, traffic AI, cruise autopilot, pedestrians |
+| `src/ui`, `src/audio` | the HUD (minimap, clock, zone names, speed), synthesised sound |
+| `src/main.js` | wires all of the above together |
+
+## The protagonist (Blender)
+
+The hero is modelled in Blender from the character sheet by a script, `tools/blender/hero.py`. It builds the
+head from stacked sections with the face sculpted on, then cuts the hair, fade and beard from the head as shells.
+The jacket, tee and boots are lofts, and the limbs and fingers are tubes, all smoothed with subdivision.
+It exports `src/public/models/hero.glb` in the game's bind pose and saves `tools/blender/hero.blend` for editing by hand.
+Each object is named `<group>__<part>`. The game (`loadHeroModel` in `src/characters/human.js`) binds it to its own
+20-bone skeleton: each vertex is weighted by its distance to the bones its group allows, so the procedural walk,
+run, jump and seated poses carry over. The tee's print is drawn on a canvas at load time.
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/blender/hero.py -- "$PWD/src/public/models/hero.glb" "$PWD/tools/blender/hero.blend"
+/Applications/Blender.app/Contents/MacOS/Blender -b tools/blender/hero.blend -P tools/blender/render.py -- /tmp/hero   # front, side, back, face renders
+```
+
+## The sports car (Blender)
+
+The car at the curb beside you is a red mid-engine berlinetta built by `tools/blender/car.py`. It is an original
+design in the Italian style. The body is one surface lofted through cross-sections along the car, with the
+wheel arches cut out by booleans. It is laid out the way GTA V vehicle mods expect:
+
+- 4.50 × 1.96 × 1.22 m at 1:1 scale, with the front toward -Y. Pass `--front +y` to turn it round.
+- About 68k triangles.
+- Separate named parts: `chassis`, `door_dside_f`, `door_pside_f`, `bonnet`, `boot`, `bumper_f`, `bumper_r`,
+  `wheel_lf`, `wheel_rf`, `wheel_lr`, `wheel_rr`, `windscreen`, `window_lf`, `window_rf`, lamps, mirrors and an
+  interior.
+- Origins on the hinges and axles, and a hidden `chassis_col` collision proxy.
+
+`src/vehicles/sportsCar.js` loads `src/public/models/sportscar.glb`, merges the body per material and spins the
+wheels. It drives on the same Rapier vehicle as the other cars. Use `?car=N` to start with a built-in model instead.
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/blender/car.py -- "$PWD/src/public/models/sportscar.glb" "$PWD/tools/blender/car.blend"
+/Applications/Blender.app/Contents/MacOS/Blender -b tools/blender/car.blend -P tools/blender/car_render.py -- /tmp/car   # studio renders
+```
+
+## Extending it
+
+The systems talk through `events` and `interactions`, so new gameplay can sit beside the existing code instead of
+inside it.
+
+- **Events you can listen to:** `vehicle:enter`, `vehicle:exit`, `traffic:wreck`, `traffic:honk`, `ped:knocked`
+  and `weather`.
+- **Interactions:** `interactions.register({ position, radius, label, action, enabled })` puts a prompt on screen
+  and runs `action` when the player presses E. Parked cars use it. Shops, doors, quest givers and pickups can too.
+- **NPCs:** `createHuman(seed)` returns a rigged mesh with `walk`, `jump` and `sit` poses. `src/game/peds.js` shows
+  how to drive it along sidewalks, and `zoneAt(x, z)` and `blockAt` tell you where you are.
+- **Quests:** use `zoneAt` for district names and `hud.toast(text)` for banners. Listen to the events above to
+  advance steps, and give the minimap `blips` for markers.
+- **Combat and damage:** `physics.castRay(origin, dir, max, ignore)` handles hits, and `traffic.wreck()` and the
+  pedestrian knockdown show how to react.
+- **Inventory:** keep it as plain state next to `game` in `main.js`, and drive it from interaction actions.
+
+`window.__game` is there for tests and captures: `setHour`, `setWeather`, `pauseClock`, `play`, `teleport`,
+`enterHeroCar`, `drive({throttle, brake, steer})` (overrides the keys until `drive(null)`), `stats()` and `step(n)`.
+
+## Quality loop
+
+`tools/shots.mjs` captures the six art cameras and four gameplay moments in real Chrome. Each round of work was:
+capture → critique → fix → capture again. The last run measured about 60 FPS at 1920×1080 in headless Chrome on
+this machine, with 2,300–2,700 draw calls and about 7M triangles.
+
+Close-up tools (dev server running): `Q='&car=6' node tools/probe.mjs '[["name",az,dist,up,lookUp,fov]]'` orbits the
+player's car, `node tools/lineup.mjs beach 40` stands eight passers-by in a row, and
+`node tools/district.mjs '[["name",bi,bj,height,hour]]'` looks at a block from above its street corner.

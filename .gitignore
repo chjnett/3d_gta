@@ -1,0 +1,7 @@
+node_modules
+dist
+.world-check
+shots
+stills
+*.blend1
+.DS_Store
