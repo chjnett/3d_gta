@@ -17,6 +17,11 @@ export function createInput(element) {
     mouse.dx += e.movementX; mouse.dy += e.movementY;
     mouse.lastMove = performance.now();
   });
+  // mouse buttons as codes 'Mouse0' (left) and 'Mouse2' (right); only while the pointer is captured, so the
+  // click that captures it does not also fire
+  addEventListener('mousedown', (e) => { if (!mouse.locked) return; down.add(`Mouse${e.button}`); once.add(`Mouse${e.button}`); });
+  addEventListener('mouseup', (e) => down.delete(`Mouse${e.button}`));
+  addEventListener('contextmenu', (e) => { if (mouse.locked) e.preventDefault(); });
   addEventListener('wheel', (e) => { mouse.wheel += Math.sign(e.deltaY); }, { passive: true });
   const api = {
     mouse,

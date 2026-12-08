@@ -36,6 +36,7 @@ import { createVehicleSystem } from './game/vehicles.js';
 import { createTraffic } from './game/traffic.js';
 import { createCruise } from './game/cruise.js';
 import { createPeds } from './game/peds.js';
+import { createCombat } from './game/combat.js';
 import { createInput } from './core/input.js';
 import { Interactions } from './core/interactions.js';
 import { events } from './core/events.js';
@@ -43,6 +44,7 @@ import { createHUD } from './ui/hud.js';
 import { createAudio } from './audio/audio.js';
 import { installWorldTaste } from './world-taste-hook.js';
 import { glassInside } from './vehicles/carModel.js';
+import { motoModelsReady } from './vehicles/motoModel.js';
 
 const params = new URLSearchParams(location.search);
 const SEED = Number(params.get('seed') || 1);
@@ -149,6 +151,8 @@ async function boot() {
   // the Blender sports car unless ?car=N picks one of the built-in models
   const sportsOk = !params.has('car') && await loadSportsCar('./models/sportscar.glb');
   const heroCar = vehicles.spawnDynamic({ model: sportsOk ? 'sports' : Number(params.get('car') ?? 1), color: Number(params.get('color') ?? (params.get('car') === '8' ? 100 : 2)), x: spawnNode[0] * BLOCK + 44, y: gen.heightAt(spawnNode[0] * BLOCK + 44, spawnNode[1] * BLOCK - PARK_LANE), z: spawnNode[1] * BLOCK - PARK_LANE, yaw: -Math.PI / 2 });
+  // a delivery scooter at the curb in front of it (more bikes stand in parking slots around the city)
+  const heroMoto = await motoModelsReady && vehicles.spawnDynamic({ model: 'scooter', color: 3, x: heroCar.position.x - 6.5, y: gen.heightAt(heroCar.position.x - 6.5, heroCar.position.z), z: heroCar.position.z, yaw: -Math.PI / 2 });
   const traffic = createTraffic({ scene, physics, gen, atmosphere, count: Number(params.get('traffic') || 30), buses: Number(params.get('buses') ?? 6), stopExclude: subway ? subway.blocksStop : null });
   const cruise = createCruise({ traffic });
   const peds = createPeds({ scene, gen, count: Number(params.get('peds') || 28) });
@@ -159,6 +163,17 @@ async function boot() {
   const audio = createAudio();
 
   const game = { mode: 'foot', vehicle: null, scripted: null, time: 0, timeScale: 1, freeCam: null };
+  // crime, the police and the pistol; BUSTED or WASTED puts you back on foot by the spawn
+  const combat = createCombat({
+    scene, physics, gen, camera, rig, player, peds, input, hud, audio, atmosphere, game,
+    onRespawn: () => {
+      if (game.mode === 'car') exitVehicle();
+      if (game.mode === 'metro') { game.mode = 'foot'; game.metro = null; player.setActive(true); }
+      player.teleport(spawn.x, gen.heightAt(spawn.x, spawn.z), spawn.z);
+      player.state.yaw = spawn.yaw;
+      focus.set(spawn.x, spawn.y, spawn.z);
+    },
+  });
   events.on('traffic:honk', () => audio.horn());
   events.on('traffic:wreck', () => { audio.crash(20); rig.shake(0.25); });
   events.on('ped:knocked', () => audio.crash(8));
@@ -167,6 +182,7 @@ async function boot() {
     game.mode = 'car'; game.vehicle = v;
     player.setActive(false);
     vehicles.enter(v);
+    v.visual.mount?.(player.human);              // a bike: helmet on
     rig.state.yaw = v.yaw + Math.PI; rig.state.pitch = -0.16;   // settle in behind the car, as you sit down
     hud.setPrompt(null);
   }
@@ -216,6 +232,7 @@ async function boot() {
     if (!at) at = v.position.clone().add(new THREE.Vector3(0, 2.2, 0));
     at.y = Math.max(at.y, gen.heightAt(at.x, at.z)) + 0.1;
     vehicles.exit(v);
+    v.visual.dismount?.();
     game.mode = 'foot'; game.vehicle = null;
     player.setActive(true, at);
     player.state.yaw = v.yaw;
@@ -316,6 +333,7 @@ async function boot() {
     if (input.pressed('KeyT')) day.hour = day.hour + 1;
     if (input.pressed('KeyY')) { weather.auto = false; weather.set({ clear: 'cloudy', cloudy: 'rain', rain: 'fog', fog: 'clear' }[weather.name]); }
 
+    combat.update(dt, focus);
     physics.step(dt);
     subway?.update(dt);
     for (const ev of subway?.drain() ?? []) {
@@ -345,13 +363,22 @@ async function boot() {
       // the protagonist sits at the wheel, seen through the glass
       const v = game.vehicle, e = v.visual.eye, h = player.human;
       h.mesh.visible = rig.state.mode !== 'first';
-      h.mesh.position.set(e.x, e.y - 1.28, e.z - 0.08).applyQuaternion(v.quaternion).add(v.position);
-      h.mesh.position.y += 0.08;
-      h.mesh.quaternion.copy(v.quaternion);
-      h.animate(dt, { sit: 1 });
+      if (v.visual.seat) {
+        // on a bike: astride the seat in the leaning frame, hands on the bars
+        v.visual.seat.updateWorldMatrix(true, false);
+        v.visual.seat.matrixWorld.decompose(h.mesh.position, h.mesh.quaternion, new THREE.Vector3());
+        h.animate(dt, { sit: 1 });
+        v.visual.pose(h);
+      } else {
+        h.mesh.position.set(e.x, e.y - 1.28, e.z - 0.08).applyQuaternion(v.quaternion).add(v.position);
+        h.mesh.position.y += 0.08;
+        h.mesh.quaternion.copy(v.quaternion);
+        h.animate(dt, { sit: 1 });
+      }
     } else player.human.mesh.quaternion.identity().setFromAxisAngle(THREE.Object3D.DEFAULT_UP, player.state.yaw);
+    combat.animate(dt);
 
-    const carHits = game.vehicle ? [{ pos: game.vehicle.position, speed: game.vehicle.speed, vel: game.vehicle.phys.body.linvel() }] : [];
+    const carHits = game.vehicle ? [{ player: true, pos: game.vehicle.position, speed: game.vehicle.speed, vel: game.vehicle.phys.body.linvel() }] : [];
     for (const a of traffic.agents) carHits.push({ pos: a.pos, speed: a.speed, vel: { x: Math.sin(a.yaw) * a.speed, z: Math.cos(a.yaw) * a.speed } });
     peds.update(dt, { focus, hour: day.hour, carHits });
     chunks.update(focus);
@@ -362,7 +389,7 @@ async function boot() {
     const zone = gen.zoneAt(focus.x, focus.z);
     hud.update(dt, {
       x: focus.x, z: focus.z, camYaw: rig.yaw, playerYaw: target.yaw, inCar: target.inCar, speed: target.speed, hour: day.hour,
-      weather: weather.name, zone, blips: [], cruise: cruise.on,
+      weather: weather.name, zone, blips: combat.blips(), cruise: cruise.on,
     });
     const nearSea = Math.max(0, 1 - Math.abs(focus.z - gen.coastZ(focus.x)) / 260);
     audio.update(dt, {
@@ -424,7 +451,7 @@ async function boot() {
     loadTimes: loader.times, scene, camera, renderer,
   });
   window.__game = {
-    gen, scene, camera, renderer, physics, chunks, player, vehicles, traffic, peds, day, weather, rig, game, hud, events, subway, busStops,
+    gen, scene, camera, renderer, physics, chunks, player, vehicles, traffic, peds, day, weather, rig, game, hud, events, subway, busStops, combat,
     boardMetro: (k = 0) => subway && boardMetro(subway.stations[k]),
     setHour: (h) => { day.hour = h; envDirty = true; },
     setWeather: (w) => { weather.auto = false; weather.set(w, true); envDirty = true; },
@@ -436,6 +463,7 @@ async function boot() {
       focus.set(x, y, z);
     },
     enterHeroCar: () => enterVehicle(heroCar),
+    enterHeroMoto: () => heroMoto && enterVehicle(heroMoto),
     exitCar: () => { if (game.vehicle) exitVehicle(); },
     cruise: (on = true) => (game.vehicle ? cruise.set(on, game.vehicle) : false),
     view: (mode) => { rig.state.mode = mode; },

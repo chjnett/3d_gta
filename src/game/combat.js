@@ -1,0 +1,212 @@
+// Crime and punishment: the player's pistol (right mouse aims, left mouse fires, R reloads), health, the
+// wanted level fed by crimes, the police (game/police.js), and the two ways it ends — BUSTED or WASTED — then a
+// respawn. One call before the physics step (input, police AI) and one after the player is posed (the aiming
+// arms, the gun, the HUD). Raises 'wanted:change' {stars}, 'player:busted', 'player:wasted', 'weapon:fire'.
+import * as THREE from 'three/webgpu';
+import { events } from '../core/events.js';
+import { createWanted, CRIME } from './wanted.js';
+import { createPolice } from './police.js';
+import { createGunFx, createPistolMesh, muzzleOf, aimPose, rayVsPerson } from './gunfx.js';
+
+const CLIP = 12, RESERVE = 84, DAMAGE = 34, RANGE = 220;
+
+export function createCombat({ scene, physics, gen, camera, rig, player, peds, input, hud, audio, atmosphere, game, onRespawn }) {
+  const fx = createGunFx(scene);
+  const wanted = createWanted();
+  const police = createPolice({ scene, physics, gen, atmosphere, fx, onShot: (from, d) => audio.gunshot?.(d) });
+  const gun = createPistolMesh();
+  player.human.bones.handR.add(gun);
+  gun.visible = false;
+
+  const st = {
+    health: 100, clip: CLIP, reserve: RESERVE, reload: 0, fireCd: 0, drawn: 0, aim: 0, hurtT: 99,
+    phase: 'play', phaseT: 0, bust: 0, kills: 0, lastStars: 0, crimeCd: {},
+  };
+  const test = { aim: false, fire: 0 };
+  const fallQ = new THREE.Quaternion(), xAxis = new THREE.Vector3(1, 0, 0);
+  const dir = new THREE.Vector3(), origin = new THREE.Vector3(), end = new THREE.Vector3(), from = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+
+  function crime(type, at) {
+    // the same kind of crime counts again only after a beat (a burst of fire is one crime per half second)
+    const now = performance.now();
+    if (type === 'shotsFired' && now - (st.crimeCd[type] ?? 0) < 500) return;
+    st.crimeCd[type] = now;
+    wanted.crime(CRIME[type], at ?? player.position);
+  }
+  events.on('ped:knocked', (e) => { if (e?.byPlayer) crime('pedKnocked'); });
+  events.on('traffic:wreck', () => crime('wreck'));
+
+  function damage(dmg) {
+    if (st.phase !== 'play') return;
+    st.health = Math.max(0, st.health - dmg);
+    st.hurtT = 0;
+    hud.hurt?.(Math.min(1, dmg / 20));
+    audio.hurt?.();
+    rig.shake(0.05);
+    if (st.health <= 0) finish('wasted');
+  }
+
+  function finish(kind) {
+    st.phase = kind; st.phaseT = 0; st.fall = 0;
+    hud.banner?.(kind === 'busted' ? 'BUSTED' : 'WASTED', kind);
+    audio.sting?.(kind);
+    input.enabled = false;
+    game.timeScale = kind === 'wasted' ? 0.4 : 0.7;
+    events.emit(kind === 'busted' ? 'player:busted' : 'player:wasted', {});
+  }
+
+  function respawn() {
+    const kind = st.phase;
+    police.clear();
+    wanted.clear();
+    st.health = 100; st.reload = 0; st.drawn = 0; st.aim = 0; st.bust = 0;
+    if (kind === 'busted') { st.clip = CLIP; st.reserve = Math.min(st.reserve, 36); }   // they kept most of your ammo
+    else { st.clip = CLIP; st.reserve = RESERVE; }
+    st.phase = 'play';
+    game.timeScale = 1;
+    input.enabled = true;
+    hud.banner?.(null);
+    onRespawn?.(kind);
+    hud.toast(kind === 'busted' ? '경찰서에서 풀려났습니다' : '병원에서 퇴원했습니다');
+  }
+
+  /** Fire one round along the camera's aim. */
+  function fire() {
+    if (st.reload > 0 || st.fireCd > 0) return;
+    if (st.clip <= 0) { audio.click?.(); if (st.reserve > 0) startReload(); return; }
+    st.clip--; st.fireCd = 0.16; st.drawn = 4;
+    camera.getWorldDirection(dir);
+    // start the ray at the player's depth along it, so nothing between the camera and the player is hit
+    const chest = from.copy(player.position).add(up).setY(player.position.y + 1.4);
+    const t0 = Math.max(0.3, chest.clone().sub(camera.position).dot(dir) - 0.2);
+    origin.copy(camera.position).addScaledVector(dir, t0);
+    let best = RANGE, hitKind = null, hitObj = null;
+    const hit = physics.castRay(origin, dir, RANGE, [player.body.handle]);
+    if (hit) {
+      best = hit.toi;
+      hitObj = police.ownerOf(hit.collider);
+      hitKind = hitObj ? hitObj.kind : 'world';
+    }
+    for (const p of peds.peds) {
+      if (p.state !== 'walk') continue;
+      const t = rayVsPerson(origin, dir, p.pos, best);
+      if (t !== null && t < best) { best = t; hitKind = 'ped'; hitObj = p; }
+    }
+    end.copy(origin).addScaledVector(dir, best);
+    const muzzle = rig.state.mode === 'first'
+      ? from.copy(camera.position).addScaledVector(dir, 0.5).addScaledVector(up, -0.18)
+      : muzzleOf(gun, from);
+    fx.flash(muzzle);
+    fx.tracer(muzzle, end);
+    audio.gunshot?.(0);
+    rig.state.pitch += 0.012;
+    rig.shake(0.02);
+    events.emit('weapon:fire', { from: muzzle.clone(), to: end.clone(), hit: hitKind });
+    if (hitKind === 'officer') {
+      fx.impact(end, true);
+      const r = police.shootOfficer(hitObj, DAMAGE, dir);
+      if (r === 'down') { crime('copDown', hitObj.feet); st.kills++; } else if (r) crime('copHit', hitObj.feet);
+    } else if (hitKind === 'cruiser') {
+      fx.impact(end);
+      if (police.shootCruiser(hitObj, 6)) crime('cruiserHit');
+    } else if (hitKind === 'ped') {
+      fx.impact(end, true);
+      peds.hit(hitObj, dir);
+      crime('pedShot', hitObj.pos);
+    } else if (hitKind === 'world') fx.impact(end);
+    // shots with people around are a crime, and send them running
+    const near = peds.peds.some((p) => p.state === 'walk' && p.pos.distanceToSquared(player.position) < 35 * 35)
+      || police.officers.some((o) => o.state !== 'down' && o.feet.distanceToSquared(player.position) < 50 * 50);
+    if (near) crime('shotsFired');
+    peds.panic(player.position, 35);
+    if (st.clip === 0 && st.reserve > 0) startReload();
+  }
+
+  function startReload() {
+    if (st.reload > 0 || st.clip === CLIP || st.reserve <= 0) return;
+    st.reload = 1.35;
+    audio.reload?.();
+  }
+
+  return {
+    state: st, wanted, police, fx, gun,
+    /** Per frame, before the physics step: weapon input, crimes, police. `focus` is where the player is. */
+    update(dt, focus) {
+      const realDt = dt / (game.timeScale || 1);
+      const onFoot = game.mode === 'foot';
+      if (st.phase !== 'play') {
+        st.phaseT += realDt;
+        if (st.phaseT > 4.2) respawn();
+      } else if (onFoot) {
+        const aiming = input.held('Mouse2') || test.aim;
+        if (aiming) st.drawn = Math.max(st.drawn, 0.5);
+        if (input.pressed('Mouse0') || test.fire > 0) { test.fire = Math.max(0, test.fire - 1); fire(); }
+        if (input.pressed('KeyR')) startReload();
+        st.aim += ((aiming || st.drawn > 3.4 ? 1 : 0) - st.aim) * Math.min(1, dt * 14);
+      } else st.aim = 0;
+      st.fireCd -= dt;
+      st.drawn = Math.max(0, st.drawn - dt);
+      if (st.reload > 0 && (st.reload -= dt) <= 0) {
+        const n = Math.min(CLIP - st.clip, st.reserve);
+        st.clip += n; st.reserve -= n; st.reload = 0;
+      }
+      // regenerate up to half health when left alone
+      st.hurtT += dt;
+      if (st.phase === 'play' && st.hurtT > 6 && st.health < 50) st.health = Math.min(50, st.health + dt * 2);
+
+      // the police
+      const v = game.vehicle, inCar = game.mode === 'car' && v;
+      const lv = inCar ? v.phys.body.linvel() : player.state.vel;
+      const out = police.update(dt, {
+        stars: wanted.stars, feet: inCar ? v.position : focus, inCar: !!inCar, carPos: inCar ? v.position : null,
+        vel: { x: lv.x, z: lv.z }, speed: inCar ? v.speed : player.state.speed,
+        ignore: [player.body.handle, ...(inCar ? [v.phys.body.handle] : [])],
+        camDir: camera.getWorldDirection(new THREE.Vector3()), search: wanted.searching ? wanted.state.lastSeen : null, armed: game.mode === 'foot' && (st.drawn > 0 || st.aim > 0.1), busy: st.phase !== 'play' || game.mode === 'metro',
+      });
+      for (const c of out.crimes) crime(c.type, c.at);
+      for (const s of out.shots) damage(s.dmg);
+      st.bust = out.bust;
+      if (st.phase === 'play' && wanted.stars > 0 && out.bust > (inCar ? 2.2 : 1.5)) finish('busted');
+      if (wanted.update(dt, { seen: out.seen, at: focus, near: out.sirenDist < 100 || police.officers.length > 0 }) || wanted.stars !== st.lastStars) {
+        if (wanted.stars > st.lastStars && st.lastStars === 0) hud.toast('경찰이 당신을 쫓고 있습니다');
+        if (wanted.stars === 0 && st.lastStars > 0 && st.phase === 'play') hud.toast('경찰을 따돌렸습니다');
+        st.lastStars = wanted.stars;
+        events.emit('wanted:change', { stars: wanted.stars });
+      }
+      audio.siren?.(wanted.stars > 0 && out.sirenDist < 200 ? Math.max(0, 1 - out.sirenDist / 200) : 0);
+    },
+    /** Per frame, after the player has been posed: aim arms, the gun, police visuals, effects and the HUD. */
+    animate(dt) {
+      police.sync(dt);
+      fx.update(dt);
+      const onFoot = game.mode === 'foot';
+      gun.visible = onFoot && (st.drawn > 0 || st.aim > 0.05 || st.reload > 0);
+      const h = player.human;
+      if (st.phase === 'wasted' && onFoot) {
+        // fall flat on your back
+        st.fall = Math.min(1, (st.fall ?? 0) + dt * 2.2);
+        h.mesh.quaternion.setFromAxisAngle(up, player.state.yaw).multiply(fallQ.setFromAxisAngle(xAxis, -Math.PI / 2 * st.fall * st.fall));
+        h.mesh.position.y += 0.15 * st.fall;
+      } else if (st.phase === 'busted' && onFoot) {
+        for (const n of ['armL', 'armR']) { h.bones[n].rotation.x = -2.9; h.bones[n].rotation.z = n === 'armL' ? 0.25 : -0.25; }
+        h.bones.foreL.rotation.x = h.bones.foreR.rotation.x = -0.4;
+      } else if (onFoot && st.aim > 0.02) {
+        player.state.yaw = rig.yaw + Math.PI;
+        h.mesh.quaternion.setFromAxisAngle(up, player.state.yaw);
+        aimPose(h, rig.state.pitch, st.aim);
+      }
+      hud.setCombat?.({
+        stars: wanted.stars, searching: wanted.searching, health: st.health, clip: st.clip, reserve: st.reserve,
+        reloading: st.reload > 0, crosshair: onFoot && st.aim > 0.5 && st.phase === 'play', armed: onFoot && st.phase === 'play',
+        bust: wanted.stars > 0 ? Math.min(1, st.bust / 1.5) : 0,
+      });
+    },
+    /** Police cars on the minimap. */
+    blips() { return police.cars.map((c) => ({ x: c.root.position.x, z: c.root.position.z, color: performance.now() % 500 < 250 ? '#ff3b30' : '#2f7bff' })); },
+    // test and debug hooks
+    crime, damage,
+    setWanted(stars) { wanted.set(stars); },
+    aim(on = true) { test.aim = on; },
+    fire(n = 1) { test.fire += n; },
+  };
+}

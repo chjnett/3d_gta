@@ -1,10 +1,12 @@
-// Traffic: cars that drive the street grid in their lane (right-hand traffic), queue behind each other and the
+// Traffic: cars, buses and motorbikes that drive the street grid in their lane (right-hand traffic), queue behind each other and the
 // player, stop at red lights, take turns on smooth curves through intersections, and spawn and vanish out of
 // sight around the player. They are kinematic bodies, so the player's car hits something solid; hit one hard
-// enough and it becomes a dynamic wreck.
+// enough and it becomes a dynamic wreck. Motorbikes (delivery scooters and commuter bikes, each with a rider) keep
+// to the kerb side of the lane, ride a little quicker and lean into the corners.
 import * as THREE from 'three/webgpu';
 import { createCarVisual } from '../vehicles/carModel.js';
 import { createBusVisual, BUS_SPEC, ROUTES } from '../vehicles/busModel.js';
+import { createMotoVisual, MOTO_SPECS, motosReady } from '../vehicles/motoModel.js';
 import { busStopAt, STOP_S } from '../render/busStops.js';
 import { CAR_SPECS } from '../vehicles/vehiclePhysics.js';
 import { BLOCK, ROAD, LANE, signalState, pickCar } from '../world/gen.js';
@@ -15,8 +17,9 @@ import { events } from '../core/events.js';
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];     // +x, +z, -x, -z
 const ENTER = ROAD + 2.5;                            // where a car leaves its lane for the intersection curve
 const STOP = ROAD + 5.4;                             // stop line distance from the node
+const MOTO_OFF = LANE + 0.95;                        // bikes ride toward the kerb side of the lane
 
-export function createTraffic({ scene, physics, gen, atmosphere, count = 34, buses = 6, stopExclude = null }) {
+export function createTraffic({ scene, physics, gen, atmosphere, count = 34, buses = 6, motos = 10, stopExclude = null }) {
   const { RAPIER, world } = physics;
   const rng = new Rng(gen.seed * 3 + 1);
   const agents = [];
@@ -40,13 +43,14 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
   };
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   /** A bus's offset from the centre line along its edge: it eases toward the kerb for the stop, then back. */
-  const busOff = (a, s) => (a.stopHere ? LANE + 1.35 * smooth(STOP_S - 30, STOP_S - 5, s) * (1 - smooth(STOP_S + 3, STOP_S + 28, s)) : LANE);
+  const busOff = (a, s) => (a.stopHere ? (a.off ?? LANE) + 1.35 * smooth(STOP_S - 30, STOP_S - 5, s) * (1 - smooth(STOP_S + 3, STOP_S + 28, s)) : LANE);
   const enterEdge = (a) => {
     a.stopHere = !!a.bus && busStopAt(gen, a.i, a.j, a.d, stopExclude);
     a.served = a.s > STOP_S - 2; a.dwell = 0;
   };
 
-  function spawn(focus, bus = false) {
+  function spawn(focus, kind = 'car') {
+    const bus = kind === 'bus', moto = kind === 'moto';
     // a random active edge 90..260 m from the focus
     for (let tries = 0; tries < 30; tries++) {
       const a = rng.next() * Math.PI * 2, r = 90 + rng.next() * 170;
@@ -54,22 +58,26 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
       const d = rng.int(0, 3);
       if (!gen.node(i, j) || !edgeOn(i, j, d)) continue;
       const s = 20 + rng.next() * 50;
-      const p = lanePoint(i, j, d, s, new THREE.Vector3());
+      const p = lanePoint(i, j, d, s, new THREE.Vector3(), moto ? MOTO_OFF : LANE);
       if (agents.some((o) => o.pos.distanceToSquared(p) < 144)) continue;
       if (bus && agents.some((o) => o.pos.distanceToSquared(p) < 400)) continue;
       const zone = gen.blockAt(p.x, p.z).type;
-      const { model, color } = bus ? { model: 'bus', color: 0 } : pickCar(rng, { downtown: 'downtown', industrial: 'industrial', beach: 'beach' }[zone] ?? 'traffic');
-      const visual = bus ? createBusVisual(rng.pick(ROUTES), atmosphere) : createCarVisual(model, color, atmosphere);
+      const { model, color } = bus ? { model: 'bus', color: 0 } : moto ? { model: rng.chance(0.7) ? 'scooter' : 'bike', color: 0 }
+        : pickCar(rng, { downtown: 'downtown', industrial: 'industrial', beach: 'beach' }[zone] ?? 'traffic');
+      const visual = bus ? createBusVisual(rng.pick(ROUTES), atmosphere) : moto ? createMotoVisual(model, rng, atmosphere)
+        : createCarVisual(model, color, atmosphere);
+      if (!visual) return null;
       group.add(visual.group);
-      const spec = bus ? BUS_SPEC : CAR_SPECS[model];
+      const spec = bus ? BUS_SPEC : moto ? MOTO_SPECS[model] : CAR_SPECS[model];
       const body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(p.x, gen.heightAt(p.x, p.z), p.z));
       const collider = world.createCollider(RAPIER.ColliderDesc.cuboid(spec.half[0], spec.half[1] + 0.1, spec.half[2]).setTranslation(0, spec.cy, 0)
         .setCollisionGroups(groups(GROUP.TRAFFIC)), body);
       const agent = {
         i, j, d, s, model, spec, visual, body, collider, pos: p, yaw: 0, speed: 8, cruise: 10 + rng.next() * 4,
-        turn: null, wheelSpin: 0, blocked: 0, honked: 0, bus, half: spec.half[2], length: spec.half[2] * 2, radius: bus ? 1.6 : 1.6,
+        turn: null, wheelSpin: 0, blocked: 0, honked: 0, bus, moto, half: spec.half[2], length: spec.half[2] * 2, radius: moto ? 0.9 : 1.6,
       };
       if (bus) agent.cruise = 9 + rng.next() * 2;
+      if (moto) { agent.cruise = 11 + rng.next() * 5; agent.off = MOTO_OFF; agent.lean = 0; agent.lastYaw = null; }
       agent.yaw = Math.atan2(DIRS[d][0], DIRS[d][1]);
       enterEdge(agent);
       agents.push(agent);
@@ -90,8 +98,9 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
     const options = [];
     for (let d = 0; d < 4; d++) if (d !== back && edgeOn(ni, nj, d)) options.push(d, ...(d === a.d ? (a.bus ? [d, d, d, d, d] : [d, d]) : []));
     const nd = options.length ? rng.pick(options) : back;
-    const p0 = lanePoint(a.i, a.j, a.d, BLOCK - ENTER, new THREE.Vector3());
-    const p2 = lanePoint(ni, nj, nd, ENTER, new THREE.Vector3());
+    const off = a.off ?? LANE;
+    const p0 = lanePoint(a.i, a.j, a.d, BLOCK - ENTER, new THREE.Vector3(), off);
+    const p2 = lanePoint(ni, nj, nd, ENTER, new THREE.Vector3(), off);
     let p1;
     if (nd === a.d) p1 = p0.clone().lerp(p2, 0.5);
     else {
@@ -107,7 +116,7 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
   const fwd = new THREE.Vector3(), tmp = new THREE.Vector3();
   function think(a, dt, obstacles, time) {
     // target speed: cruise, slow for turns, stop for lights and for whatever is ahead in our lane
-    let target = a.turn ? 6.5 : a.cruise;
+    let target = a.turn ? (a.moto ? 7.5 : 6.5) : a.cruise;
     if (!a.turn) {
       const ni = a.i + DIRS[a.d][0], nj = a.j + DIRS[a.d][1];
       const toStop = BLOCK - STOP - a.s;
@@ -158,7 +167,7 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
           const k = busOff(a, a.s + 0.5) - busOff(a, a.s - 0.5);
           a.yaw = Math.atan2(dx - dz * k, dz + dx * k);
         } else {
-          lanePoint(a.i, a.j, a.d, a.s, a.pos);
+          lanePoint(a.i, a.j, a.d, a.s, a.pos, a.off ?? LANE);
           a.yaw = Math.atan2(dx, dz);
         }
       }
@@ -204,8 +213,10 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
       // keep the population up around the focus, drop the far ones
       for (const a of [...agents]) if (a.pos.distanceTo(focus) > 340) remove(a);
       const nBus = agents.reduce((n, a) => n + (a.bus ? 1 : 0), 0);
-      if (nBus < buses && Math.random() < 0.1) spawn(focus, true);
-      else if (agents.length - nBus < count && Math.random() < 0.3) spawn(focus);
+      const nMoto = agents.reduce((n, a) => n + (a.moto ? 1 : 0), 0);
+      if (nBus < buses && Math.random() < 0.1) spawn(focus, 'bus');
+      else if (nMoto < motos && motosReady() && Math.random() < 0.2) spawn(focus, 'moto');
+      else if (agents.length - nBus - nMoto < count && Math.random() < 0.3) spawn(focus);
       const obstacles = agents.map((a) => a);
       if (player) obstacles.push(player);
       for (const a of agents) {
@@ -227,7 +238,8 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
       if (agent.bus) return;   // eleven tonnes: the player's car bounces off
       agents.splice(agents.indexOf(agent), 1);
       agent.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
-      agent.collider.setMassProperties(agent.spec.mass, { x: 0, y: 0.5, z: 0 }, { x: 2400, y: 2600, z: 600 }, { w: 1, x: 0, y: 0, z: 0 });
+      const k = agent.moto ? agent.spec.mass / 1400 : 1;
+      agent.collider.setMassProperties(agent.spec.mass, { x: 0, y: 0.5, z: 0 }, { x: 2400 * k, y: 2600 * k, z: 600 * k }, { w: 1, x: 0, y: 0, z: 0 });
       agent.collider.setCollisionGroups(groups(GROUP.TRAFFIC));
       const f = new THREE.Vector3(Math.sin(agent.yaw), 0, Math.cos(agent.yaw)).multiplyScalar(agent.speed);
       agent.body.setLinvel({ x: f.x + impulse.x, y: 1.5, z: f.z + impulse.z }, true);
@@ -242,6 +254,15 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
         if (focus) a.visual.setLod(a.pos.distanceToSquared(focus) < 70 * 70 ? 0 : 1);
         a.visual.group.position.copy(a.pos);
         a.visual.group.rotation.set(0, a.yaw, 0);
+        if (a.moto && dt > 0) {
+          // lean into the turn: roll ≈ atan(v·ω / g), eased; the bars turn a little the same way
+          let dy = a.lastYaw == null ? 0 : a.yaw - a.lastYaw;
+          dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+          a.lastYaw = a.yaw;
+          const roll = Math.max(-0.6, Math.min(0.6, Math.atan((a.speed * dy / dt) / 9.81)));
+          a.lean += (roll - a.lean) * Math.min(1, dt * 5);
+          a.visual.setLean(a.lean, Math.max(-0.3, Math.min(0.3, a.lean * 0.25)));
+        }
         a.wheelSpin += (a.speed * dt) / a.spec.radius;
         a.visual.wheels.forEach((w, i) => { w.spin.rotation.x = a.wheelSpin; w.pivot.rotation.y = 0; });
       }

@@ -304,7 +304,27 @@ export function createPropKit({ atmosphere, wind, textures }) {
   const tankGeom = new THREE.CylinderGeometry(0.5, 0.5, 1, 12).translate(0, 0.5, 0);
   const acMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.5, metalness: 0.6 });
   acMat.colorNode = vec3(0.42, 0.43, 0.44).mul(step(fract(positionGeometry.y.mul(8)), 0.85).mul(0.15).add(0.85));
-  const tankMat = new THREE.MeshStandardNodeMaterial({ color: 0x5a4632, roughness: 0.9 });
+  // water tanks as on Seoul roofs: stainless, or blue / green fibreglass, with a darker band at each seam
+  const tankMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.45 });
+  const tankHue = hash(positionWorld.x.floor().mul(7.1).add(positionWorld.z.floor().mul(3.3)));
+  tankMat.colorNode = mix(mix(vec3(0.6, 0.62, 0.64), vec3(0.12, 0.3, 0.55), step(0.45, tankHue)), vec3(0.18, 0.42, 0.3), step(0.8, tankHue))
+    .mul(step(0.08, fract(positionGeometry.y.mul(3))).mul(0.2).add(0.8));
+  tankMat.metalnessNode = mix(float(0.7), float(0.05), step(0.45, tankHue));
+  // a church's neon cross: white by day, red neon at night (from the sign kit's lamp uniform)
+  const crossGeom = mergeGeometries([
+    new THREE.BoxGeometry(0.22, 1, 0.22).translate(0, 0.5, 0),
+    new THREE.BoxGeometry(0.62, 0.2, 0.22).translate(0, 0.72, 0),
+  ]);
+  const crossMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.4 });
+  crossMat.colorNode = mix(vec3(0.85), vec3(0.9, 0.08, 0.05), u.lamps);
+  crossMat.emissiveNode = vec3(1, 0.06, 0.04).mul(u.lamps.mul(9).add(0.02));
+  // rooftop room (옥탑방): a plastered hut with a green door and a small window
+  const shedMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.85 });
+  const shedU = mix(positionGeometry.x, positionGeometry.z, step(0.5, abs(normalGeometry.x))).add(0.5);
+  const shedDoor = step(0.15, shedU).mul(step(shedU, 0.38)).mul(step(positionGeometry.y, 0.8)).mul(step(0.5, abs(normalGeometry.z)));
+  const shedWin = step(0.55, shedU).mul(step(shedU, 0.85)).mul(step(0.45, positionGeometry.y)).mul(step(positionGeometry.y, 0.75)).mul(float(1).sub(step(0.5, normalGeometry.y)));
+  shedMat.colorNode = mix(mix(mix(vec3(0.72, 0.7, 0.64), vec3(0.14, 0.34, 0.24), step(0.5, normalGeometry.y)), vec3(0.1, 0.32, 0.22), shedDoor), vec3(0.06, 0.07, 0.08), shedWin);
+  shedMat.emissiveNode = vec3(1.0, 0.8, 0.55).mul(shedWin).mul(u.lamps.mul(1.2));
   // storage tanks at the docks: white steel with weld bands and a rust stain at the foot
   const siloGeom = new THREE.CylinderGeometry(0.5, 0.5, 1, 28).translate(0, 0.5, 0);
   const siloMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.55, metalness: 0.3 });
@@ -403,7 +423,7 @@ export function createPropKit({ atmosphere, wind, textures }) {
 
     // rooftop plant
     const pr = c.props, nProp = tier < 2 ? pr.length / 7 : 0;
-    if (nProp) for (const [kind, geom, mat] of [[0, boxGeom, acMat], [1, tankGeom, tankMat], [2, boxGeom, mastMat], [3, siloGeom, siloMat]]) {
+    if (nProp) for (const [kind, geom, mat] of [[0, boxGeom, acMat], [1, tankGeom, tankMat], [2, boxGeom, mastMat], [3, siloGeom, siloMat], [4, crossGeom, crossMat], [5, boxGeom, shedMat]]) {
       const list = [];
       for (let i = 0; i < nProp; i++) if (pr[i * 7] === kind) list.push(i);
       add(instanced(geom, mat, list.length, (k) => { const o = list[k] * 7; m4.compose(p3.set(pr[o + 1], pr[o + 2], pr[o + 3]), q.identity(), s3.set(pr[o + 4], pr[o + 5], pr[o + 6])); }, { cast: tier < 2, name: 'rooftop' }));

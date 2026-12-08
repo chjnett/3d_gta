@@ -94,5 +94,36 @@ export function createAudio() {
     horn() { blip(392, 0.45, 'square', 0.1); blip(330, 0.45, 'square', 0.08); },
     crash(force) { thump(Math.min(0.6, force * 0.03), 400); thump(Math.min(0.4, force * 0.02), 1800); },
     click() { blip(1200, 0.05, 'sine', 0.05); },
+    /** A pistol shot `dist` metres away: a sharp crack over a low thump, quieter and duller with distance. */
+    gunshot(dist = 0) {
+      if (!ctx) return;
+      const k = 1 / (1 + dist / 18);
+      thump(0.5 * k, dist > 40 ? 1200 : 5200);
+      thump(0.35 * k, 260);
+      blip(140, 0.12, 'sine', 0.25 * k);
+    },
+    /** The dry click of an empty gun, and the magazine going in. */
+    reload() { blip(900, 0.03, 'square', 0.04); setTimeout(() => blip(520, 0.04, 'square', 0.05), 900); setTimeout(() => thump(0.12, 1600), 1150); },
+    hurt() { thump(0.2, 500); blip(180, 0.15, 'sawtooth', 0.04); },
+    /** The two-tone siren, 0 (none) .. 1 (right here). */
+    siren(level) {
+      if (!ctx) return;
+      if (!s.siren) {
+        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 700;
+        const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 1.2;
+        const g = ctx.createGain(); g.gain.value = 0;
+        o.connect(f).connect(g).connect(master); o.start();
+        s.siren = { o, g };
+      }
+      const t = ctx.currentTime;
+      s.siren.o.frequency.setTargetAtTime(Math.floor(t * 1.6) % 2 ? 960 : 720, t, 0.02);
+      s.siren.g.gain.setTargetAtTime(level * level * 0.07, t, 0.3);
+    },
+    /** BUSTED / WASTED: a falling stab. */
+    sting(kind) {
+      if (!ctx) return;
+      const base = kind === 'busted' ? 330 : 220;
+      [0, 0.18, 0.36].forEach((d, i) => setTimeout(() => blip(base / (1 + i * 0.26), 0.6, 'sawtooth', 0.07), d * 1000));
+    },
   };
 }

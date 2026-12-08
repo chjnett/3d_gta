@@ -7,7 +7,7 @@ const WEATHER_LABEL = { clear: 'Clear', cloudy: 'Overcast', rain: 'Rain', fog: '
 
 export function createHUD({ gen, mapHeights, enabled = true }) {
   const root = document.getElementById('hud-root');
-  if (!enabled) { root.remove(); return { update() {}, toast() {}, setPrompt() {}, toggleHelp() {}, visible: false }; }
+  if (!enabled) { root.remove(); return { update() {}, toast() {}, setPrompt() {}, toggleHelp() {}, setCombat() {}, banner() {}, hurt() {}, visible: false }; }
   const $ = (id) => document.getElementById(id);
   const mini = $('minimap'), ctx = mini.getContext('2d');
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -44,6 +44,11 @@ export function createHUD({ gen, mapHeights, enabled = true }) {
   }
 
   let zone = '', zoneTimer = 0, help = false;
+  // wanted stars, health, ammo, crosshair, the arrest bar, the hurt flash and the BUSTED / WASTED banner
+  const wantedEl = $('hud-wanted'), stars = [...wantedEl.children], ammoEl = $('hud-ammo'), healthEl = $('hud-health'), crossEl = $('hud-cross');
+  const bustEl = $('hud-bust'), hurtEl = $('hud-hurt'), bannerEl = $('hud-banner');
+  const last = {};
+  const put = (key, v, fn) => { if (last[key] !== v) { last[key] = v; fn(v); } };
   const clock = $('hud-clock'), weather = $('hud-weather'), zoneEl = $('hud-zone'), speedEl = $('hud-speed'), prompt = $('hud-prompt'), helpEl = $('hud-help'), cruiseEl = $('hud-cruise');
 
   function drawMinimap(px, pz, camYaw, playerYaw, zoom, blips) {
@@ -104,6 +109,28 @@ export function createHUD({ gen, mapHeights, enabled = true }) {
     setPrompt(text) {
       prompt.classList.toggle('show', !!text);
       if (text) prompt.innerHTML = `<kbd>E</kbd> ${text}`;
+    },
+    setCombat(c) {
+      put('stars', c.stars, (n) => stars.forEach((el, i) => el.classList.toggle('on', i < n)));
+      put('search', c.searching, (on) => wantedEl.classList.toggle('search', on));
+      put('hp', Math.round(c.health), (hp) => { healthEl.firstElementChild.style.width = `${hp}%`; healthEl.classList.toggle('low', hp < 30); });
+      put('armed', c.armed, (on) => ammoEl.classList.toggle('show', on));
+      put('clip', c.clip, (n) => { ammoEl.querySelector('b').textContent = n; });
+      put('reserve', c.reserve, (n) => { ammoEl.querySelector('span').textContent = n; });
+      put('reload', c.reloading, (on) => ammoEl.classList.toggle('reload', on));
+      put('cross', c.crosshair, (on) => crossEl.classList.toggle('show', on));
+      put('bust', Math.round(c.bust * 50), (b) => { bustEl.classList.toggle('show', b > 0); bustEl.querySelector('i').style.width = `${b * 2}%`; });
+    },
+    /** A big BUSTED / WASTED over the screen; null clears it. */
+    banner(text, kind) {
+      bannerEl.textContent = text ?? '';
+      bannerEl.className = text ? `show ${kind ?? ''}` : '';
+    },
+    /** A red flash at the edges when hurt (0..1). */
+    hurt(amount = 0.6) {
+      hurtEl.style.transition = 'none';
+      hurtEl.style.opacity = String(Math.min(1, 0.35 + amount));
+      requestAnimationFrame(() => { hurtEl.style.transition = 'opacity .7s'; hurtEl.style.opacity = '0'; });
     },
     toast(text) { zone = text; zoneTimer = 4; zoneEl.textContent = text; zoneEl.classList.add('show'); },
     toggleHelp(force) { help = force ?? !help; helpEl.classList.toggle('show', help); },

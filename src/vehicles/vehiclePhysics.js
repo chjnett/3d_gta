@@ -15,6 +15,14 @@ export const CAR_SPECS = [
   { name: 'Van', mass: 2300, half: [0.96, 0.5, 2.45], cy: 0.95, wheelZ: 1.65, track: 0.86, radius: 0.38, engine: 10500, brake: 72, grip: 2.3, top: 40, steer: 0.5 },
   { name: 'Police Cruiser', mass: 1500, half: [0.88, 0.36, 2.25], cy: 0.72, wheelZ: 1.4, track: 0.8, radius: 0.34, engine: 10500, brake: 70, grip: 2.8, top: 60, steer: 0.55 },
 ];
+// Rideable motorbikes: the same ray-cast controller on a narrow track (two wheel pairs ~0.4 m apart), light, with a
+// low centre of mass and an upright spring so the body stays level; the lean is drawn on the visual (vehicles.js).
+export const MOTO_RIDE_SPECS = {
+  scooter: { name: 'Delivery scooter', moto: 'scooter', mass: 240, half: [0.34, 0.42, 0.95], cy: 0.6, com: 0.35, wheelZ: 0.67, wheelZr: -0.66, track: 0.2, radius: 0.27,
+    engine: 1500, brake: 7, grip: 2.4, top: 24, steer: 0.5, upright: 40, aero: 0.25 },
+  bike: { name: 'Commuter bike', moto: 'bike', mass: 260, half: [0.36, 0.42, 0.98], cy: 0.6, com: 0.38, wheelZ: 0.66, wheelZr: -0.64, track: 0.2, radius: 0.3,
+    engine: 2300, brake: 8, grip: 2.6, top: 33, steer: 0.46, upright: 40, aero: 0.25 },
+};
 const REST = 0.3;
 const MOUNT = (spec) => spec.radius + REST + 0.04;
 
@@ -29,14 +37,14 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
   const inertia = { x: (m / 12) * ((hy * 2) ** 2 + (hz * 2) ** 2) * 1.2, y: (m / 12) * ((hx * 2) ** 2 + (hz * 2) ** 2) * 1.2, z: (m / 12) * ((hx * 2) ** 2 + (hy * 2) ** 2) * 1.2 };
   const collider = world.createCollider(RAPIER.ColliderDesc.roundCuboid(hx - 0.08, hy - 0.08, hz - 0.08, 0.08)
     .setTranslation(0, spec.cy, 0)
-    .setMassProperties(m, { x: 0, y: 0.42, z: 0.05 }, inertia, { w: 1, x: 0, y: 0, z: 0 })
+    .setMassProperties(m, { x: 0, y: spec.com ?? 0.42, z: 0.05 }, inertia, { w: 1, x: 0, y: 0, z: 0 })
     .setFriction(0.4).setRestitution(0.1)
     .setCollisionGroups(groups(GROUP.VEHICLE))
     .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS), body);
   const ctrl = world.createVehicleController(body);
   const mount = MOUNT(spec);
   const wheels = [
-    [spec.track, spec.wheelZ], [-spec.track, spec.wheelZ], [spec.track, -spec.wheelZ], [-spec.track, -spec.wheelZ],
+    [spec.track, spec.wheelZ], [-spec.track, spec.wheelZ], [spec.track, spec.wheelZr ?? -spec.wheelZ], [-spec.track, spec.wheelZr ?? -spec.wheelZ],
   ];
   wheels.forEach(([wx, wz], i) => {
     ctrl.addWheel({ x: wx, y: mount, z: wz }, { x: 0, y: -1, z: 0 }, { x: -1, y: 0, z: 0 }, REST, spec.radius);
@@ -86,16 +94,22 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
     const sp2 = lin.x * lin.x + lin.y * lin.y + lin.z * lin.z;
     const sp = Math.sqrt(sp2);
     if (sp > 0.1) {
-      const drag = 0.42 * sp * dt;
+      const drag = 0.42 * (spec.aero ?? 1) * sp * dt;
       body.applyImpulse({ x: -lin.x * drag, y: -lin.y * drag, z: -lin.z * drag }, true);
     }
     let grounded = 0;
     for (let i = 0; i < 4; i++) grounded += ctrl.wheelIsInContact(i) ? 1 : 0;
-    if (grounded >= 2) body.applyImpulse({ x: 0, y: -sp2 * 1.4 * dt, z: 0 }, true);
+    if (grounded >= 2) body.applyImpulse({ x: 0, y: -sp2 * 1.4 * (spec.aero ?? 1) * dt, z: 0 }, true);
     // keep it upright in hard corners: damp roll rate a little
     const av = body.angvel();
     const rx = 1 - 2 * (rot.y * rot.y + rot.z * rot.z), rz = 2 * (rot.x * rot.z - rot.w * rot.y);   // right vector (+x local)
     const rollRate = av.x * fx + av.z * fz;
+    if (spec.upright) {
+      // a bike: spring the body back level about its forward axis (the rider balances it), damped
+      const ry = 2 * (rot.x * rot.y + rot.w * rot.z);           // up-component of the right vector = sin(roll)
+      const k = (ry * spec.upright + rollRate * spec.upright * 0.25) * m * dt;
+      body.applyTorqueImpulse({ x: -fx * k, y: 0, z: -fz * k }, true);
+    }
     if (grounded >= 3) body.applyTorqueImpulse({ x: -fx * rollRate * m * 0.6 * dt, y: 0, z: -fz * rollRate * m * 0.6 * dt }, true);
     v.x = lin.x; v.y = lin.y; v.z = lin.z;
     return { speed, grounded };

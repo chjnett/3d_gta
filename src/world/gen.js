@@ -24,7 +24,7 @@ export const MAP = { size: 1024, extent: 3072 };   // minimap and water-depth gr
 // Lamps along each street segment, by side (+1 / -1) and distance from the segment start.
 export const LAMP_S = { '1': [16, 48, 80], '-1': [32, 64] };
 
-export const STYLE = { GLASS: 0, OFFICE: 1, STUCCO: 2, BRICK: 3, HOUSE: 4, WAREHOUSE: 5, CONTAINER: 6, ROW: 7, HOTEL: 8, APT: 9 };
+export const STYLE = { GLASS: 0, OFFICE: 1, STUCCO: 2, BRICK: 3, HOUSE: 4, WAREHOUSE: 5, CONTAINER: 6, ROW: 7, HOTEL: 8, APT: 9, SHOP: 10, VILLA: 11 };
 
 const TINTS = {
   [STYLE.GLASS]: [0x2f4a57, 0x3a4f63, 0x4a4a42, 0x2e4f4a, 0x5a6470, 0x40392f],
@@ -37,6 +37,10 @@ const TINTS = {
   [STYLE.ROW]: [0xe36f5a, 0xf0c04a, 0x5fa8b8, 0x9fca8a, 0xe9a6b5, 0xf3e2b8, 0x7e9fd0, 0xd88a3e, 0xb86aa0, 0xf2f0e8],
   [STYLE.APT]: [0xf2efe8, 0xece6da, 0xe9e5de, 0xf4f1ea, 0xdfe3e2, 0xefe8dc],
   [STYLE.HOTEL]: [0xf3b8a0, 0x9fd6d0, 0xf7d98a, 0xc8b5e6, 0xf2a7b8, 0xf4efe4, 0xa9cbe8],
+  // 상가: tile and granite cladding in beige, cream, grey and the odd pale blue
+  [STYLE.SHOP]: [0xd9d2c4, 0xe6e1d6, 0xc8c2b6, 0xb9b7b2, 0xd8cbb0, 0xe9e4da, 0xa9aeb3, 0xc4ccd2, 0xcab9a0],
+  // 빌라: red-brown and buff brick
+  [STYLE.VILLA]: [0x8e4a35, 0x9a5a40, 0x7a3f2e, 0xb07a55, 0xa8674a, 0xc29a6e, 0x6e4a3a],
 };
 export const CAR_COLORS = [0xe8e8e6, 0x16181c, 0x8a1c1c, 0x1d3b6b, 0x9aa1a8, 0x5e6a74, 0xd8c79a, 0x2a5a3a, 0xc8551c, 0x4a2a5e, 0xe2b81e, 0x6f0f1a,
   0x2b7a8a, 0x86b8d8, 0xb3bda8, 0x3d2b1f, 0xe07fa0, 0x2f2f33, 0xf2efe6, 0x8c6a3c, 0x3f7f3a, 0xd23a2a];
@@ -289,6 +293,7 @@ export function createWorldGen(seed = 1) {
       const b = {
         x, z, w, d, h: h + 1.2, y0, style, tint: tint.map((c) => c * shade), seed: rng.next(),
         floor: style === STYLE.GLASS ? 3.9 : style === STYLE.HOUSE ? 3.1 : style === STYLE.ROW ? 3.4 : style === STYLE.HOTEL ? 3.1
+          : style === STYLE.VILLA ? 2.8 : style === STYLE.SHOP ? 3.5
           : style === STYLE.WAREHOUSE || style === STYLE.CONTAINER ? 99 : 3.6 + rng.next() * 0.4,
         lit: 0.25 + rng.next() * 0.45, ...extra,
       };
@@ -313,6 +318,19 @@ export function createWorldGen(seed = 1) {
           const [x, z] = at(-faceW / 2 + (k + 0.5) * (faceW / slots));
           out.signs.push({ x, y: yG + 3.95, z, w: Math.min(w, faceW / slots - 0.4), h: 0.95, yaw, label: rng.int(0, SIGN_H - 1), vertical: 0 });
         }
+        // 상가: a sign band across most upper floors (academies, clinics, PC rooms...), one or two per floor
+        if (b.style === STYLE.SHOP && faceW > 7) {
+          const floors = Math.min(7, Math.floor((b.h - 4.6 - 1.6) / b.floor));
+          for (let f = 0; f < floors; f++) {
+            if (!rng.chance(0.75 * density)) continue;
+            const n = faceW > 16 && rng.chance(0.5) ? 2 : 1;
+            for (let k = 0; k < n; k++) {
+              const w = Math.min(faceW / n - 0.8, 3.5 + rng.next() * 6);
+              const [x, z] = at(-faceW / 2 + (k + 0.5) * (faceW / n) + (rng.next() - 0.5) * (faceW / n - w - 0.6));
+              out.signs.push({ x, y: yG + 4.6 + f * b.floor + b.floor * 0.16, z, w, h: Math.min(1.0, b.floor * 0.28), yaw, label: rng.int(0, SIGN_H - 1), vertical: 0 });
+            }
+          }
+        }
         if (b.h > 13 && faceW > 6 && rng.chance(0.55 * density)) {
           const count = rng.int(1, 3), side = rng.chance(0.5) ? 1 : -1;
           for (let k = 0; k < count; k++) {
@@ -332,6 +350,15 @@ export function createWorldGen(seed = 1) {
       }
       if (rng.chance(0.35) && b.w > 14) {
         out.props.push({ kind: 1, x: b.x + (rng.next() - 0.5) * (b.w - 8), z: b.z + (rng.next() - 0.5) * (b.d - 8), y, sx: 2.6, sy: 4.5, sz: 2.6 });
+      }
+      if (b.style === STYLE.VILLA || b.style === STYLE.SHOP || b.style === STYLE.BRICK) {
+        // a stainless water tank on its stand, a rooftop room (옥탑방) on some, and now and then a church's neon cross
+        if (rng.chance(0.6)) out.props.push({ kind: 1, x: b.x + (rng.next() - 0.5) * (b.w - 4), z: b.z + (rng.next() - 0.5) * (b.d - 4), y, sx: 1.6, sy: 1.8, sz: 1.6 });
+        if (rng.chance(0.3) && b.w > 9 && b.d > 9) {
+          const w = 3.5 + rng.next() * 2.5, d = 3 + rng.next() * 2;
+          out.props.push({ kind: 5, x: b.x + (b.w / 2 - w / 2 - 0.6) * rng.sign(), z: b.z + (b.d / 2 - d / 2 - 0.6) * rng.sign(), y, sx: w, sy: 2.5, sz: d });
+        }
+        if (rng.chance(b.style === STYLE.SHOP ? 0.1 : 0.05)) out.props.push({ kind: 4, x: b.x + (rng.next() - 0.5) * (b.w - 4), z: b.z + (rng.next() - 0.5) * (b.d - 4), y, sx: 1, sy: 5 + rng.next() * 3, sz: 1 });
       }
     };
 
@@ -376,7 +403,7 @@ export function createWorldGen(seed = 1) {
         const end = alongX ? ax1 : az1;
         while (end - s > 9) {
           const len = Math.min(end - s, 14 + rng.next() * 22);
-          const style = rng.pick([STYLE.OFFICE, STYLE.STUCCO, STYLE.STUCCO, STYLE.BRICK]);
+          const style = rng.pick([STYLE.SHOP, STYLE.SHOP, STYLE.SHOP, STYLE.OFFICE, STYLE.STUCCO, STYLE.BRICK]);
           const h = 9 + rng.next() * 18 + (dd < 330 ? rng.next() * 26 : 0);
           const gap = rng.chance(0.3) ? 1.5 : 0;
           const b = alongX
@@ -424,11 +451,11 @@ export function createWorldGen(seed = 1) {
           if (a === 1 && c === 1) { out.trees.push({ x: cx, z: cz, species: 'oak', scale: 0.7 }); continue; }
           const lx = x0 + (a + 0.5) * W / n2, lz = z0 + (c + 0.5) * D / n2;
           const w = W / n2 - 5 - rng.next() * 3, d = D / n2 - 5 - rng.next() * 3;
-          const style = rng.pick([STYLE.BRICK, STYLE.BRICK, STYLE.STUCCO, STYLE.ROW]);
-          const b = add(lx, lz, w, d, 3 * rng.int(4, 5) + 0.6, style);
-          b.floor = 3;
+          const style = rng.pick([STYLE.VILLA, STYLE.VILLA, STYLE.VILLA, STYLE.BRICK, STYLE.STUCCO]);
+          const b = add(lx, lz, w, d, style === STYLE.VILLA ? 2.8 * rng.int(4, 5) + 1.4 : 3 * rng.int(4, 5) + 0.6, style);
+          if (style !== STYLE.VILLA) b.floor = 3;
           rooftop(b, b.h);
-          if (rng.chance(0.5)) signs(b, 0.5);
+          if (rng.chance(0.5) && style !== STYLE.VILLA) signs(b, 0.5);   // 빌라 ground floors are parking (필로티), no shops
           if (rng.chance(0.35)) out.parked.push({ x: lx + (rng.next() - 0.5) * w * 0.5, z: lz + (c === 0 ? -d / 2 - 2.5 : d / 2 + 2.5), yaw: 0, ...pickCar(rng, 'parked') });
         }
       }
@@ -481,7 +508,8 @@ export function createWorldGen(seed = 1) {
         while (end - s > 5) {
           const len = Math.min(end - s, 5.5 + rng.next() * 5);
           const h = 3.4 * rng.int(2, 4) + 1.2 + rng.next() * 0.6;
-          const style = rng.chance(0.82) ? STYLE.ROW : STYLE.BRICK;
+          const r = rng.next();
+          const style = r < 0.55 ? STYLE.SHOP : r < 0.8 ? STYLE.BRICK : STYLE.ROW;
           const b = alongX
             ? add(s + len / 2, (az0 + az1) / 2, len - 0.05, az1 - az0 - rng.next() * 1.5, h, style)
             : add((ax0 + ax1) / 2, s + len / 2, ax1 - ax0 - rng.next() * 1.5, len - 0.05, h, style);

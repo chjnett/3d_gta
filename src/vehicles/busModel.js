@@ -1,15 +1,30 @@
-// Seoul city buses: a low-floor 11 m body in the city's colours — blue trunk lines (간선), green branch lines
-// (지선), red express (광역) and yellow circulars (순환) — with a long window band, two doors on the kerb side,
-// the forward "rabbit-ear" mirrors, a roof air-con pod and orange LED route signs front, side and back.
-// Built from boxes in the car kit's part scheme; one material per livery, so a bus is three draws.
+// Seoul city buses in the city's colours — blue trunk lines (간선), green branch lines (지선), red express (광역)
+// and yellow circulars (순환) — with orange LED route signs front, side and back.
+//
+// The bus itself is modelled in Blender (tools/blender/bus.py -> public/models/bus.glb): a low-floor body with real
+// window and door openings, flush glazing, a saloon with seats, yellow poles and ceiling lights, rabbit-ear
+// mirrors, the roof pod and dual rear wheels. Here every opaque part is merged into one geometry tagged with a part
+// id, shaded by one material per livery (the glb's `paint` / `paint2` take the route's colours); the glass is a
+// second, see-through draw that glows from the saloon lights at night. Far away a low-poly shell stands in (no
+// openings, no saloon). Until the glb has loaded — or if it is missing — the older box-built bus is used.
 import * as THREE from 'three/webgpu';
-import { attribute, vec3, float, step, texture, uv } from 'three/tsl';
+import { attribute, vec3, float, step, texture, uv, mix } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rbox, wheelGeometry, skyReflection } from './carModel.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { rbox, wheelGeometry, skyReflection, glassInside } from './carModel.js';
 import { lin } from '../lib/core.js';
 
 // part ids line up with the car kit's where they overlap (the shared wheel uses TRIM 2, CHROME 3, RUBBER 8)
-const P = { MAIN: 0, GLASS: 1, TRIM: 2, CHROME: 3, HEAD: 4, TAIL: 5, LOWER: 6, PLATE: 7, RUBBER: 8, ROOF: 9, AMBER: 10 };
+const P = {
+  MAIN: 0, GLASS: 1, TRIM: 2, CHROME: 3, HEAD: 4, TAIL: 5, LOWER: 6, PLATE: 7, RUBBER: 8, ROOF: 9, AMBER: 10,
+  WALL: 11, FLOOR: 12, SEAT: 13, RAIL: 14, LIGHT: 15, GREY: 16, RIM: 17,
+};
+/** glb material name -> part id */
+const PART_OF = {
+  paint: P.MAIN, paint2: P.LOWER, roof: P.ROOF, trim_black: P.TRIM, trim_grey: P.GREY, glass: P.GLASS, lamp_white: P.HEAD,
+  lamp_red: P.TAIL, lamp_amber: P.AMBER, lens: P.TRIM, chrome: P.CHROME, tyre: P.RUBBER, rim: P.RIM, wheel_well: P.RUBBER,
+  plate: P.PLATE, interior_wall: P.WALL, floor: P.FLOOR, seat: P.SEAT, rail: P.RAIL, interior_light: P.LIGHT,
+};
 
 export const BUS_SPEC = { half: [1.25, 1.65, 5.6], cy: 1.65, radius: 0.5, track: 1.03, wheelZ: 3.25, wheelZr: -2.35, mass: 11000 };
 const L = 11.2, W = 2.5, HALF = L / 2;
@@ -102,10 +117,19 @@ function busMaterial(kind, atmosphere) {
     .add(vec3(0.8, 0.38, 0.04).mul(is(P.AMBER)))
     .add(vec3(0.012).mul(is(P.RUBBER)))
     .add(vec3(0.62).mul(is(P.CHROME)))
-    .add(vec3(0.82, 0.8, 0.72).mul(is(P.PLATE)));
+    .add(vec3(...lin(0xf2c230)).mul(is(P.PLATE)))
+    .add(vec3(0.58, 0.6, 0.63).mul(is(P.WALL)))
+    .add(vec3(0.07, 0.075, 0.08).mul(is(P.FLOOR)))
+    .add(vec3(...lin(0x22508c)).mul(is(P.SEAT)))
+    .add(vec3(...lin(0xe8b818)).mul(is(P.RAIL)))
+    .add(vec3(0.9).mul(is(P.LIGHT)))
+    .add(vec3(0.045, 0.048, 0.052).mul(is(P.GREY)))
+    .add(vec3(0.45, 0.46, 0.48).mul(is(P.RIM)));
+  const saloon = is(P.WALL).add(is(P.FLOOR)).add(is(P.SEAT)).add(is(P.RAIL));
   m.roughnessNode = float(0.3).mul(is(P.MAIN).add(is(P.LOWER))).add(float(0.05).mul(is(P.GLASS))).add(float(0.7).mul(is(P.TRIM).add(is(P.ROOF))))
-    .add(float(0.9).mul(is(P.RUBBER))).add(float(0.2).mul(is(P.CHROME).add(is(P.HEAD)).add(is(P.TAIL)).add(is(P.AMBER)))).add(float(0.5).mul(is(P.PLATE)));
-  m.metalnessNode = float(0.3).mul(is(P.MAIN).add(is(P.LOWER))).add(float(0.5).mul(is(P.GLASS))).add(float(1).mul(is(P.CHROME)));
+    .add(float(0.9).mul(is(P.RUBBER))).add(float(0.2).mul(is(P.CHROME).add(is(P.HEAD)).add(is(P.TAIL)).add(is(P.AMBER)))).add(float(0.5).mul(is(P.PLATE)))
+    .add(float(0.8).mul(saloon.add(is(P.GREY)))).add(float(0.4).mul(is(P.LIGHT).add(is(P.RIM))));
+  m.metalnessNode = float(0.3).mul(is(P.MAIN).add(is(P.LOWER))).add(float(0.5).mul(is(P.GLASS))).add(float(1).mul(is(P.CHROME))).add(float(0.6).mul(is(P.RIM)));
   const { refl, fres } = skyReflection(u);
   const gloss = is(P.MAIN).add(is(P.LOWER)).mul(fres.mul(0.6).add(0.05)).add(is(P.GLASS).mul(fres.mul(0.8).add(0.18)));
   // at night the saloon is lit: the windows glow a cool white
@@ -113,6 +137,8 @@ function busMaterial(kind, atmosphere) {
     .add(vec3(1, 0.015, 0.01).mul(is(P.TAIL)).mul(u.lamps.mul(1.1).add(0.18)))
     .add(vec3(1, 0.45, 0.05).mul(is(P.AMBER)).mul(u.lamps.mul(0.6).add(0.08)))
     .add(vec3(0.75, 0.85, 0.95).mul(is(P.GLASS)).mul(u.lamps.mul(0.55)))
+    .add(vec3(1, 0.98, 0.92).mul(is(P.LIGHT)).mul(u.lamps.mul(5).add(0.4)))
+    .add(vec3(0.85, 0.9, 1.0).mul(saloon).mul(u.lamps.mul(0.22)))
     .add(refl.mul(gloss).mul(float(1).sub(u.lamps.mul(0.75))).mul(0.8));
   matCache.set(kind, m);
   return m;
@@ -148,8 +174,130 @@ function signMaterial(route, atmosphere, withDest) {
 }
 const planeGeo = new THREE.PlaneGeometry(1, 1);
 
+// ------------------------------------------------------------------------------------------------ the Blender bus
+
+const WHEEL_NODES = ['wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr'];   // +x front, -x front, +x rear, -x rear
+let ASSET = null;
+
+/** Load public/models/bus.glb once. Resolves false (and the box bus stays) if it is missing. */
+export async function loadBusModel(url = './models/bus.glb') {
+  try {
+    const gltf = await new GLTFLoader().loadAsync(url);
+    gltf.scene.updateMatrixWorld(true);
+    const near = [], far = [], glass = [], wheels = Object.fromEntries(WHEEL_NODES.map((n) => [n, []]));
+    gltf.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      let top = o;
+      while (top.parent && top.parent !== gltf.scene) top = top.parent;
+      const name = top.name, matName = o.material?.name ?? 'trim_black';
+      const g = o.geometry.clone();
+      for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+      if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
+      const wheel = WHEEL_NODES.includes(name);
+      g.applyMatrix4(wheel ? new THREE.Matrix4().copy(top.matrixWorld).invert().multiply(o.matrixWorld) : o.matrixWorld);
+      const part = PART_OF[matName] ?? P.TRIM;
+      g.setAttribute('aPart', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(part), 1));
+      if (wheel) { wheels[name].push(g); return; }
+      const lod1 = name.startsWith('lod1_'), detail = name.startsWith('int_') || name.startsWith('det_') || name.startsWith('door_');
+      if (lod1) { far.push(g); return; }
+      if (matName === 'glass') { glass.push(g); return; }
+      near.push(g);
+      if (!detail && name !== 'body') far.push(g);
+    });
+    const merge = (list) => { const m = mergeGeometries(list); m.computeBoundingSphere(); return m; };
+    ASSET = {
+      near: merge(near), far: merge(far), glass: merge(glass),
+      wheels: WHEEL_NODES.map((n) => merge(wheels[n])),
+    };
+    return true;
+  } catch (e) {
+    console.warn('bus glb not loaded, using the box bus:', e);
+    return false;
+  }
+}
+/** Starts loading at import, so traffic gets the modelled bus without the boot sequence waiting on it. */
+export const busModelReady = typeof document !== 'undefined' ? loadBusModel() : Promise.resolve(false);
+
+/** See-through bus glass: sky reflections by day, the lit saloon showing through at night. */
+let glassMat = null;
+function busGlass(atmosphere) {
+  if (glassMat) return glassMat;
+  const u = atmosphere.uniforms;
+  const m = new THREE.MeshStandardNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const { refl, fres } = skyReflection(u);
+  m.colorNode = vec3(0.02, 0.025, 0.03);
+  m.roughnessNode = float(0.03);
+  m.metalnessNode = float(0.2);
+  m.opacityNode = mix(fres.mul(0.45).add(0.5), fres.mul(0.55).add(0.18), glassInside).sub(u.lamps.mul(0.22));
+  m.emissiveNode = refl.mul(fres.mul(0.9).add(0.12)).mul(float(1).sub(u.lamps.mul(0.75))).add(vec3(0.5, 0.55, 0.6).mul(u.lamps.mul(0.12)));
+  glassMat = m;
+  return m;
+}
+
+// sign planes in bus space (+z forward): the windscreen's top (leaning with the rake), the kerb-side window behind
+// the front door, the rear window's top
+const SIGNS = [
+  { w: 2.0, h: 0.27, x: 0, y: 2.8, z: 5.487, ry: 0, rx: -0.088, dest: true },
+  { w: 1.2, h: 0.24, x: -1.236, y: 2.47, z: 3.4, ry: -Math.PI / 2, rx: 0, dest: true },
+  { w: 0.9, h: 0.24, x: 0, y: 2.66, z: -5.548, ry: Math.PI, rx: 0, dest: false },
+];
+
+function createModelBus(route, atmosphere) {
+  const material = busMaterial(route.kind, atmosphere);
+  const group = new THREE.Group();
+  const body = new THREE.Mesh(ASSET.near, material);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  body.name = 'bus-body';
+  group.add(body);
+  const glass = new THREE.Mesh(ASSET.glass, busGlass(atmosphere));
+  glass.name = 'bus-glass';
+  glass.renderOrder = 2;
+  group.add(glass);
+  const signs = SIGNS.map((p) => {
+    const s = new THREE.Mesh(planeGeo, signMaterial(route, atmosphere, p.dest));
+    s.scale.set(p.w, p.h, 1); s.position.set(p.x, p.y, p.z);
+    s.rotation.set(p.rx, p.ry, 0, 'YXZ');
+    s.name = 'bus-sign';
+    group.add(s);
+    return s;
+  });
+  const S = BUS_SPEC;
+  const wheels = [[S.track, S.wheelZ], [-S.track, S.wheelZ], [S.track, S.wheelZr], [-S.track, S.wheelZr]].map(([wx, wz], i) => {
+    const pivot = new THREE.Group();
+    pivot.position.set(wx, S.radius, wz);
+    const mesh = new THREE.Mesh(ASSET.wheels[i], material);
+    mesh.castShadow = true;
+    mesh.name = 'bus-wheel';
+    const spin = new THREE.Group();
+    spin.add(mesh);
+    pivot.add(spin);
+    group.add(pivot);
+    return { pivot, spin, mesh, x: wx, z: wz };
+  });
+  let lod = 0;
+  return {
+    group, wheels, body, material, spec: S, route,
+    setLod(l) {
+      if (l === lod) return;
+      lod = l;
+      body.geometry = l ? ASSET.far : ASSET.near;
+      body.castShadow = l === 0;
+      glass.visible = l === 0;
+      for (const w of wheels) w.mesh.castShadow = l === 0;
+      for (const s of signs) s.visible = l === 0;
+    },
+  };
+}
+
 /** A bus for `route` (one of ROUTES). Same shape as createCarVisual's result, so traffic can drive it. */
 export function createBusVisual(route, atmosphere) {
+  if (ASSET) return createModelBus(route, atmosphere);
+  return createBoxBus(route, atmosphere);
+}
+
+/** The older bus built from boxes, used until (or unless) the glb is loaded. */
+function createBoxBus(route, atmosphere) {
   const near = geometry(0), far = geometry(1);
   const material = busMaterial(route.kind, atmosphere);
   const group = new THREE.Group();

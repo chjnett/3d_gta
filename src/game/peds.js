@@ -68,6 +68,24 @@ export function createPeds({ scene, gen, count = 30 }) {
 
   return {
     peds,
+    /** A bullet (or a beating) drops a walking person where they stand, thrown a little along `dir`. */
+    hit(p, dir) {
+      if (p.state !== 'walk') return;
+      p.state = 'fly'; p.t = 0;
+      p.vel.set(dir.x * 2.5, 1.6, dir.z * 2.5);
+      p.spin = (Math.random() - 0.5) * 4;
+      events.emit('ped:shot', { ped: p });
+    },
+    /** Gunfire at `pos`: people within `radius` stop dawdling and run, away from it. */
+    panic(pos, radius = 30) {
+      for (const p of peds) {
+        if (p.state !== 'walk' || p.pos.distanceToSquared(pos) > radius * radius) continue;
+        if (!(p.panic > 0)) { p.calm = p.speed; p.speed = 4.6 + Math.random(); }
+        p.panic = 8; p.pause = 0;
+        // head for whichever end of this leg is further from the danger
+        if (p.to.distanceToSquared(pos) < p.from.distanceToSquared(pos)) { const t = p.to.clone(); p.to.copy(p.from); p.from.copy(t); p.dir = -p.dir; p.k = (p.k + p.dir + 4) % 4; }
+      }
+    },
     update(dt, { focus, hour, carHits }) {
       const night = hour < 5.5 || hour > 21.5;
       const want = night ? Math.round(count * 0.35) : count;
@@ -76,6 +94,7 @@ export function createPeds({ scene, gen, count = 30 }) {
       for (const p of peds) {
         let speed = 0;
         if (p.state === 'walk') {
+          if (p.panic > 0 && (p.panic -= dt) <= 0) p.speed = p.calm;
           if (p.pause > 0) p.pause -= dt;
           else {
             const d = p.to.clone().sub(p.pos); d.y = 0;
@@ -97,7 +116,7 @@ export function createPeds({ scene, gen, count = 30 }) {
               p.state = 'fly'; p.t = 0;
               p.vel.set(c.vel.x * 0.75 + dx, Math.min(9, 2 + Math.abs(c.speed) * 0.25), c.vel.z * 0.75 + dz);
               p.spin = (Math.random() - 0.5) * 12;
-              events.emit('ped:knocked', { ped: p });
+              events.emit('ped:knocked', { ped: p, byPlayer: !!c.player });
               break;
             }
           }

@@ -50,6 +50,33 @@
     #hud-help h3 { margin: 0 0 4px; font: italic 900 20px Impact, "Arial Narrow Bold", sans-serif; letter-spacing: 0.02em; color: #f6e2b4; }
     #hud-hint { position: absolute; left: 26px; top: 22px; font-size: 12px; opacity: 0.75; letter-spacing: 0.04em; }
     #hud-help.show ~ #hud-hint { display: none; }
+    /* wanted, health, weapon */
+    #hud-wanted { margin-top: 8px; font-size: 26px; line-height: 1; letter-spacing: 2px; white-space: nowrap; }
+    #hud-wanted i { font-style: normal; color: rgba(255,255,255,0.16); -webkit-text-stroke: 1px rgba(0,0,0,0.55); }
+    #hud-wanted i.on { color: #fff; }
+    #hud-wanted.search i.on { animation: hud-blink .5s steps(1) infinite; }
+    @keyframes hud-blink { 50% { color: rgba(255,255,255,0.5); } }
+    #hud-ammo { margin-top: 8px; font: italic 900 24px/1 Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif; opacity: 0; transition: opacity .3s; }
+    #hud-ammo.show { opacity: 1; }
+    #hud-ammo small { font: 600 11px system-ui, sans-serif; letter-spacing: 0.18em; opacity: 0.8; margin-right: 6px; font-style: normal; }
+    #hud-ammo.reload b { color: #ffcf5a; }
+    #hud-health { position: absolute; left: 26px; bottom: 11px; width: 236px; height: 8px; background: rgba(10,10,12,0.75); border-radius: 4px; overflow: hidden; }
+    #hud-health i { display: block; height: 100%; width: 100%; background: linear-gradient(#7fe08c, #3fae55); transition: width .25s; }
+    #hud-health.low i { background: linear-gradient(#ff7a6a, #d23a2c); }
+    #hud-cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid rgba(255,255,255,0.9); border-radius: 50%;
+                 box-shadow: 0 0 2px #000, inset 0 0 2px #000; opacity: 0; transition: opacity .12s; box-sizing: border-box; }
+    #hud-cross.show { opacity: 0.95; }
+    #hud-cross::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #fff; }
+    #hud-hurt { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(190,0,0,0.75) 100%); opacity: 0; transition: opacity .5s; }
+    #hud-bust { position: absolute; left: 50%; bottom: 26%; width: 180px; margin-left: -90px; text-align: center; font-size: 12px; letter-spacing: 0.2em; opacity: 0; transition: opacity .2s; }
+    #hud-bust.show { opacity: 1; }
+    #hud-bust div { height: 5px; margin-top: 5px; background: rgba(10,10,12,0.7); border-radius: 3px; overflow: hidden; }
+    #hud-bust div i { display: block; height: 100%; width: 0; background: #3d8bff; }
+    #hud-banner { position: absolute; inset: 0; display: grid; place-content: center; font: italic 900 110px/1 Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+                  letter-spacing: 0.02em; opacity: 0; transform: scale(1.25); transition: opacity .6s, transform 1.2s; background: rgba(0,0,0,0); }
+    #hud-banner.show { opacity: 1; transform: none; background: rgba(0,0,0,0.28); }
+    #hud-banner.wasted { color: #c8231c; -webkit-text-stroke: 3px #1b0201; }
+    #hud-banner.busted { color: #f2f2f2; -webkit-text-stroke: 3px #0c1a3a; }
   </style>
 </head>
 <body>
@@ -60,7 +87,14 @@
   </div>
   <div id="hud-root">
     <canvas id="minimap" style="opacity:0.94"></canvas>
-    <div id="hud-top"><div id="hud-clock">17:36</div><div id="hud-weather">Clear</div></div>
+    <div id="hud-top"><div id="hud-clock">17:36</div><div id="hud-weather">Clear</div>
+      <div id="hud-wanted"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+      <div id="hud-ammo"><small>PISTOL</small><b>12</b> / <span>84</span></div></div>
+    <div id="hud-health"><i></i></div>
+    <div id="hud-cross"></div>
+    <div id="hud-bust">ARREST<div><i></i></div></div>
+    <div id="hud-hurt"></div>
+    <div id="hud-banner"></div>
     <div id="hud-speed"><b>0</b><span>KM/H</span></div>
     <div id="hud-cruise"><kbd>C</kbd>CRUISE</div>
     <div id="hud-zone"></div>
@@ -70,6 +104,7 @@
       <b>Car</b> &nbsp; <kbd>W</kbd> accelerate &nbsp; <kbd>S</kbd> brake / reverse &nbsp; <kbd>A</kbd><kbd>D</kbd> steer &nbsp; <kbd>Space</kbd> handbrake<br />
       <kbd>E</kbd> get out &nbsp; <kbd>H</kbd> horn &nbsp; <kbd>R</kbd> flip upright &nbsp; <kbd>C</kbd> cruise (drives itself) &nbsp; <kbd>V</kbd> in-car / chase view<br />
       <b>On foot</b> &nbsp; <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk &nbsp; <kbd>Shift</kbd> run &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>E</kbd> get in a car<br />
+      <b>Pistol</b> &nbsp; right mouse aim &nbsp; left mouse fire &nbsp; <kbd>R</kbd> reload &nbsp; crimes bring the police: lose them out of sight<br />
       Click to capture the mouse, then move it to look &nbsp; wheel zoom<br />
       <kbd>T</kbd> +1 hour &nbsp; <kbd>Y</kbd> change weather &nbsp; <kbd>F1</kbd> show / hide this card
     </div>
