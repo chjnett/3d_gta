@@ -1,0 +1,163 @@
+{
+  "load": {
+    "world": "garage",
+    "vehicles": 6
+  },
+  "initial": {
+    "invalid": 0,
+    "actors": [
+      {
+        "id": "astra",
+        "kind": "car",
+        "y": -0.026343567371368407
+      },
+      {
+        "id": "vela",
+        "kind": "car",
+        "y": -0.026343567371368407
+      },
+      {
+        "id": "strada",
+        "kind": "bike",
+        "y": -0.026343984603881834
+      },
+      {
+        "id": "tempest",
+        "kind": "bike",
+        "y": -0.026343984603881834
+      },
+      {
+        "id": "aero",
+        "kind": "plane",
+        "y": -0.00017011165618896484
+      },
+      {
+        "id": "sora",
+        "kind": "plane",
+        "y": -0.00016868114471435547
+      }
+    ],
+    "colliders": 53
+  },
+  "driving": [
+    {
+      "id": "astra",
+      "moved": 33.59621149243239,
+      "speed": 23.10110036373285,
+      "turned": 0.5366849465496303,
+      "exitMoving": false,
+      "stoppedExit": true,
+      "mode": "foot"
+    },
+    {
+      "id": "vela",
+      "moved": 31.99491028625218,
+      "speed": 21.658985343006638,
+      "turned": 0.5262377961885241,
+      "exitMoving": false,
+      "stoppedExit": true,
+      "mode": "foot"
+    },
+    {
+      "id": "strada",
+      "moved": 43.51141563383767,
+      "speed": 31.117222244769955,
+      "turned": 1.0243979551238178,
+      "exitMoving": false,
+      "stoppedExit": true,
+      "mode": "foot"
+    },
+    {
+      "id": "tempest",
+      "moved": 49.780861947196414,
+      "speed": 34.27534542115649,
+      "turned": 1.0094878731303651,
+      "exitMoving": false,
+      "stoppedExit": true,
+      "mode": "foot"
+    }
+  ],
+  "doors": {
+    "closed": [
+      0.000031642694205598117,
+      0.000031642694205598117,
+      0.000031642694205598117,
+      0.00005621954068912223
+    ],
+    "blocked": true,
+    "open": true
+  },
+  "flights": [
+    {
+      "id": "aero",
+      "taxi": 45.740959167751384,
+      "altitude": 68.9405746459961,
+      "speed": 50.083673805672845,
+      "exitInAir": false,
+      "position": [
+        46.01203155517578,
+        69.10896301269531,
+        1166.317138671875
+      ]
+    },
+    {
+      "id": "sora",
+      "taxi": 44.20299530047769,
+      "altitude": 84.07933807373047,
+      "speed": 47.53138346951872,
+      "exitInAir": false,
+      "position": [
+        45.995574951171875,
+        84.26244354248047,
+        1145.9658203125
+      ]
+    }
+  ],
+  "persist": {
+    "name": "한강 컬렉션",
+    "selected": "vela",
+    "colors": {
+      "astra": "#d4a33b",
+      "vela": "#274e76",
+      "strada": "#c8231b",
+      "tempest": "#285782",
+      "aero": "#c6ced2",
+      "sora": "#234d65"
+    }
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "left": 1094,
+      "right": 1412,
+      "scroll": 1440
+    },
+    {
+      "width": 390,
+      "left": 56,
+      "right": 374,
+      "scroll": 390
+    },
+    {
+      "width": 320,
+      "left": 16,
+      "right": 304,
+      "scroll": 320
+    }
+  ],
+  "circuit": [
+    {
+      "spec": "Astra V12",
+      "speed": 17.332131974386545,
+      "ai": 5,
+      "finite": true
+    },
+    {
+      "spec": "Vela E",
+      "speed": 17.581661635888093,
+      "ai": 5,
+      "finite": true
+    }
+  ],
+  "errors": []
+}

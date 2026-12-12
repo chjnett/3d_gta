@@ -1,0 +1,41 @@
+{
+  "provenance": "Original Blender geometry, observational manufacturer photo references only; no external meshes redistributed",
+  "sharedTextures": "data/circuit/assets.json (CC0 scans and HDRI)",
+  "files": [
+    {
+      "path": "src/public/models/garage/sora.glb",
+      "bytes": 602768,
+      "sha256": "19afca3911a6f738ceb617f10a4cdb7ce4769e6fa869f265b66aaa4897a3f462"
+    },
+    {
+      "path": "src/public/models/garage/estate.glb",
+      "bytes": 954988,
+      "sha256": "e94bf7d5650c532592eed56d1c81c0e514732c613ea8c1f2e95465ad58f2da9a"
+    },
+    {
+      "path": "src/public/models/garage/aero.glb",
+      "bytes": 598584,
+      "sha256": "8efe4f3785d730bc5d0ac19af7018b65724f7f32b79a90fa74ec34dca6b68ed7"
+    },
+    {
+      "path": "src/public/models/garage/vela.glb",
+      "bytes": 1460808,
+      "sha256": "1b4d8a7d82bbf33e63460c3b83c540f1b09d2fd43bf130907d83d56c0c0d2e00"
+    },
+    {
+      "path": "src/public/models/garage/strada.glb",
+      "bytes": 628372,
+      "sha256": "1bc55295dee655104a2f72b13a0cded33d0ca2b5e57bc890ed0bbe56946fe6c7"
+    },
+    {
+      "path": "src/public/models/garage/tempest.glb",
+      "bytes": 639488,
+      "sha256": "66fa235a68097bd7b2059d17aa8b540e5d7aa06ec62c62e98653a366c6a7cecf"
+    },
+    {
+      "path": "src/public/models/garage/astra.glb",
+      "bytes": 1505992,
+      "sha256": "053cc676290df7a31ac6fa4f69fa8166d950ecc7d8da74d0e709417818ef1cf0"
+    }
+  ]
+}

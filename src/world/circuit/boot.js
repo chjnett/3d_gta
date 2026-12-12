@@ -13,6 +13,7 @@ import {createRaceHud} from './hud.js';
 import {ao} from 'three/addons/tsl/display/GTAONode.js';
 import {denoise} from 'three/addons/tsl/display/DenoiseNode.js';
 import {vec4} from 'three/tsl';
+import {vehicleById,readSettings} from '../garage/catalog.js';
 
 export async function bootCircuit({params}){
   const began=performance.now(),loader=createLoader({stages:{light:['자연광과 반사 환경',400],land:['서킷과 피트 구성',1200],life:['GT 차량과 레이스 준비',700],shaders:['광원과 재질 준비',2500]},done:'BAEGUN CIRCUIT'});
@@ -24,9 +25,12 @@ export async function bootCircuit({params}){
     const track=createCircuitTrack(),physics=await createPhysics();
     await loader.stage('land');const environment=await createCircuitScene({scene,physics,track,renderer,skipKit:params.get('kit')==='0'});
     await loader.stage('life');const spawn=await loadRaceCars();
+    const owned=vehicleById(params.get('garageCar')),garageCar=owned?.kind==='car'?owned:null;
+    const playerSpawn=garageCar?await loadRaceCars({url:`./models/garage/${garageCar.id}.glb`,spec:garageCar.spec}):spawn;
     const drivers=[['ai-1','J. PARK',0xe6e8df,.95],['ai-2','M. KIM',0x235c85,.92],['ai-3','S. LEE',0xe5ad2a,.89],['ai-4','Y. CHOI',0x446048,.87],['ai-5','A. HAN',0x55535f,.85],['player','PLAYER',0xb91e14,1]];
     const cars=drivers.map(([id,name,color,skill],i)=>{
-      const car=spawn({physics,scene,color,track,id,name,s:track.length-18-Math.floor(i/2)*10,offset:(i%2?1:-1)*3.1});car.skill=skill;car.grid={s:car.s,offset:car.offset};return car;
+      const chosen=id==='player'&&garageCar;
+      const car=(chosen?playerSpawn:spawn)({physics,scene,color:chosen?readSettings().colors[garageCar.id]:color,track,id,name,s:track.length-18-Math.floor(i/2)*10,offset:(i%2?1:-1)*3.1});car.skill=skill;car.grid={s:car.s,offset:car.offset};return car;
     }),player=cars.find(c=>c.id==='player');
     const race=createRaceSession({length:track.length,laps:3,contestants:cars.map(c=>({id:c.id,name:c.name}))});
     const input=createInput(renderer.domElement),audio=createAudio(),rig=createCameraRig({camera,physics});rig.state.yaw=player.yaw+Math.PI;rig.state.mode=params.get('view')==='first'?'first':'third';rig.state.carDist=7.2;rig.state.pitch=-.16;
@@ -74,7 +78,7 @@ export async function bootCircuit({params}){
       rig.input(input,dt);
       if(!paused)physics.step(dt);
       const first=rig.state.mode==='first';player.cockpit(first);
-      rig.update(dt,{position:player.position,quaternion:player.quaternion,yaw:player.yaw,inCar:true,speed:player.speed,vel:player.phys.body.linvel(),steer:player.phys.steer,eye:{x:.35,y:1.05,z:-.18},roadView:true,ignore:cars.map(c=>c.phys.body.handle)});
+      rig.update(dt,{position:player.position,quaternion:player.quaternion,yaw:player.yaw,inCar:true,speed:player.speed,vel:player.phys.body.linvel(),steer:player.phys.steer,eye:garageCar?.eye||{x:.35,y:1.05,z:-.18},roadView:true,ignore:cars.map(c=>c.phys.body.handle)});
       environment.update(player.position);
       const velocity=player.phys.body.linvel(),slip=Math.abs(velocity.x*Math.cos(player.yaw)-velocity.z*Math.sin(player.yaw));
       audio.update(paused?0:dt,{speed:player.speed,inCar:true,throttle:player.phys.input.throttle,slip,rain:0,inCity:0});

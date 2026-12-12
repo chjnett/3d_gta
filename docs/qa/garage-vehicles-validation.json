@@ -1,0 +1,1390 @@
+{
+  "generator": "tools/blender/garage_vehicles.py",
+  "coordinates": "metres; glTF +Y up, +Z front; Blender (x,-z,y)",
+  "original_geometry": true,
+  "references_observational_only": [
+    "https://www.lamborghini.com/models/revuelto",
+    "https://www.ducati.com/gb/en/bikes/panigale/panigale-v4/design"
+  ],
+  "assets": {
+    "astra": {
+      "triangles": 32964,
+      "mesh_count": 32,
+      "bytes": 1505992,
+      "bounds": {
+        "min": [
+          -1.1549999713897705,
+          0,
+          -2.4000000953674316
+        ],
+        "max": [
+          1.1549999713897705,
+          1.2095762491226196,
+          2.380000114440918
+        ],
+        "size": [
+          2.309999942779541,
+          1.2095762491226196,
+          4.78000020980835
+        ]
+      },
+      "nodes": [
+        "SM_astra_root",
+        "steeringw",
+        "wheel_lf",
+        "wheel_lr",
+        "wheel_rf",
+        "wheel_rr"
+      ],
+      "materials": [
+        "paint",
+        "MAT_carbon",
+        "MAT_rubber",
+        "MAT_brushed_alloy",
+        "MAT_forged_graphite",
+        "MAT_ceramic_disc",
+        "MAT_caliper",
+        "MAT_leather",
+        "MAT_tinted_glass",
+        "MAT_intake",
+        "MAT_LED",
+        "MAT_tail_LED",
+        "MAT_accent",
+        "MAT_fork_titanium"
+      ],
+      "budget_triangles": 90000,
+      "normal_validation": {
+        "closed_primitives_recalculated": 285,
+        "open_faces_reoriented": 18,
+        "inward_exterior_faces": 0,
+        "body_shading": "smooth with 48-degree sharp creases",
+        "roof": "closed 28mm shell; outward top and underside",
+        "three_frontside_check": true,
+        "roof_top_rays": [
+          {
+            "origin": [
+              -0.5,
+              3,
+              -0.4
+            ],
+            "point": [
+              -0.5,
+              1.190000057220459,
+              -0.4
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -0.5,
+              3,
+              -0.2
+            ],
+            "point": [
+              -0.5,
+              1.190000057220459,
+              -0.2
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -0.5,
+              3,
+              0
+            ],
+            "point": [
+              -0.5,
+              1.190000057220459,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0,
+              3,
+              -0.4
+            ],
+            "point": [
+              0,
+              1.190000057220459,
+              -0.4
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0,
+              3,
+              -0.2
+            ],
+            "point": [
+              0,
+              1.1900000572204588,
+              -0.2
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0,
+              3,
+              0
+            ],
+            "point": [
+              0,
+              1.1900000572204588,
+              0
+            ],
+            "normal": [
+              0,
+              0.9999999999999999,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0.5,
+              3,
+              -0.4
+            ],
+            "point": [
+              0.5,
+              1.1900000572204588,
+              -0.4
+            ],
+            "normal": [
+              0,
+              0.9999999999999999,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0.5,
+              3,
+              -0.2
+            ],
+            "point": [
+              0.5,
+              1.1900000572204588,
+              -0.2
+            ],
+            "normal": [
+              0,
+              0.9999999999999999,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0.5,
+              3,
+              0
+            ],
+            "point": [
+              0.5,
+              1.1900000572204588,
+              0
+            ],
+            "normal": [
+              0,
+              0.9999999999999999,
+              0
+            ]
+          }
+        ],
+        "windscreen_frontside_hit": true,
+        "finite_unit_normals": true,
+        "triangles_with_opposed_vertex_normals": 0,
+        "smooth_shaded_triangles": 10452,
+        "nondegenerate_triangles_checked": 31108
+      },
+      "three_gltfloader": {
+        "revision": "187",
+        "loaded": true,
+        "triangles": 32964,
+        "mesh_count": 32,
+        "bounds": {
+          "min": [
+            -1.1549999713897705,
+            0,
+            -2.4000000953674316
+          ],
+          "max": [
+            1.1549999713897705,
+            1.2095762491226196,
+            2.380000114440918
+          ],
+          "size": [
+            2.309999942779541,
+            1.2095762491226196,
+            4.78000020980835
+          ]
+        },
+        "animation_nodes": {
+          "wheel_lf": {
+            "world_position": [
+              -0.8600000143051147,
+              0.3499999940395355,
+              1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_lf_MAT_brushed_alloy",
+              "SM_wheel_lf_MAT_ceramic_disc",
+              "SM_wheel_lf_MAT_intake",
+              "SM_wheel_lf_rim",
+              "SM_wheel_lf_tire"
+            ],
+            "parent": "SM_astra_root"
+          },
+          "wheel_rf": {
+            "world_position": [
+              0.8600000143051147,
+              0.3499999940395355,
+              1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_rf_MAT_brushed_alloy",
+              "SM_wheel_rf_MAT_ceramic_disc",
+              "SM_wheel_rf_MAT_intake",
+              "SM_wheel_rf_rim",
+              "SM_wheel_rf_tire"
+            ],
+            "parent": "SM_astra_root"
+          },
+          "wheel_lr": {
+            "world_position": [
+              -0.8600000143051147,
+              0.3499999940395355,
+              -1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_lr_MAT_brushed_alloy",
+              "SM_wheel_lr_MAT_ceramic_disc",
+              "SM_wheel_lr_MAT_intake",
+              "SM_wheel_lr_rim",
+              "SM_wheel_lr_tire"
+            ],
+            "parent": "SM_astra_root"
+          },
+          "wheel_rr": {
+            "world_position": [
+              0.8600000143051147,
+              0.3499999940395355,
+              -1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_rr_MAT_brushed_alloy",
+              "SM_wheel_rr_MAT_ceramic_disc",
+              "SM_wheel_rr_MAT_intake",
+              "SM_wheel_rr_rim",
+              "SM_wheel_rr_tire"
+            ],
+            "parent": "SM_astra_root"
+          },
+          "steeringw": {
+            "world_position": [
+              -0.4000000059604645,
+              0.7599999904632568,
+              0.3799999952316284
+            ],
+            "children": [
+              "SM_steering_rim",
+              "SM_steeringw_MAT_brushed_alloy"
+            ],
+            "parent": "SM_astra_root"
+          }
+        },
+        "materials": {
+          "MAT_brushed_alloy": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 1,
+            "roughness": 0.25,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_caliper": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.4000000059604645,
+            "roughness": 0.30000001192092896,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_carbon": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.44999998807907104,
+            "roughness": 0.28999999165534973,
+            "clearcoat": 0.699999988079071,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_intake": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.699999988079071,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_leather": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.6499999761581421,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_LED": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.20000000298023224,
+            "roughness": 0.17000000178813934,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_tail_LED": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.20000000298023224,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_tinted_glass": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.07999999821186066,
+            "roughness": 0.07999999821186066,
+            "clearcoat": 1,
+            "transparent": true,
+            "opacity": 0.30000001192092896
+          },
+          "paint": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.3199999928474426,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 1,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_accent": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.6000000238418579,
+            "roughness": 0.2199999988079071,
+            "clearcoat": 0.800000011920929,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_ceramic_disc": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.800000011920929,
+            "roughness": 0.47999998927116394,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_forged_graphite": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.8999999761581421,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 0.4000000059604645,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_rubber": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.8500000238418579,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          }
+        },
+        "finite_geometry": true,
+        "rotation_pivot_check": true
+      }
+    },
+    "vela": {
+      "triangles": 32224,
+      "mesh_count": 32,
+      "bytes": 1460808,
+      "bounds": {
+        "min": [
+          -1.1549999713897705,
+          0,
+          -2.375
+        ],
+        "max": [
+          1.1549999713897705,
+          1.1901581287384033,
+          2.380000114440918
+        ],
+        "size": [
+          2.309999942779541,
+          1.1901581287384033,
+          4.755000114440918
+        ]
+      },
+      "nodes": [
+        "SM_vela_root",
+        "steeringw",
+        "wheel_lf",
+        "wheel_lr",
+        "wheel_rf",
+        "wheel_rr"
+      ],
+      "materials": [
+        "paint",
+        "MAT_carbon.001",
+        "MAT_rubber.001",
+        "MAT_brushed_alloy.001",
+        "MAT_forged_graphite.001",
+        "MAT_ceramic_disc.001",
+        "MAT_caliper.001",
+        "MAT_leather.001",
+        "MAT_tinted_glass.001",
+        "MAT_intake.001",
+        "MAT_LED.001",
+        "MAT_tail_LED.001",
+        "MAT_accent.001",
+        "MAT_fork_titanium.001"
+      ],
+      "budget_triangles": 90000,
+      "normal_validation": {
+        "closed_primitives_recalculated": 278,
+        "open_faces_reoriented": 30,
+        "inward_exterior_faces": 0,
+        "body_shading": "smooth with 48-degree sharp creases",
+        "roof": "closed 28mm shell; outward top and underside",
+        "three_frontside_check": true,
+        "roof_top_rays": [
+          {
+            "origin": [
+              -0.5,
+              3,
+              -0.4
+            ],
+            "point": [
+              -0.5,
+              1.169999957084656,
+              -0.4
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -0.5,
+              3,
+              -0.2
+            ],
+            "point": [
+              -0.5,
+              1.1699999570846558,
+              -0.2
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              -0.5,
+              3,
+              0
+            ],
+            "point": [
+              -0.5,
+              1.169999957084656,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0,
+              3,
+              -0.4
+            ],
+            "point": [
+              0,
+              1.1699999570846558,
+              -0.4
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0,
+              3,
+              -0.2
+            ],
+            "point": [
+              0,
+              1.169999957084656,
+              -0.2
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0,
+              3,
+              0
+            ],
+            "point": [
+              0,
+              1.1699999570846558,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0.5,
+              3,
+              -0.4
+            ],
+            "point": [
+              0.5,
+              1.1699999570846558,
+              -0.4
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0.5,
+              3,
+              -0.2
+            ],
+            "point": [
+              0.5,
+              1.1699999570846558,
+              -0.2
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "origin": [
+              0.5,
+              3,
+              0
+            ],
+            "point": [
+              0.5,
+              1.1699999570846558,
+              0
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "windscreen_frontside_hit": true,
+        "finite_unit_normals": true,
+        "triangles_with_opposed_vertex_normals": 0,
+        "smooth_shaded_triangles": 10318,
+        "nondegenerate_triangles_checked": 30368
+      },
+      "three_gltfloader": {
+        "revision": "187",
+        "loaded": true,
+        "triangles": 32224,
+        "mesh_count": 32,
+        "bounds": {
+          "min": [
+            -1.1549999713897705,
+            0,
+            -2.375
+          ],
+          "max": [
+            1.1549999713897705,
+            1.1901581287384033,
+            2.380000114440918
+          ],
+          "size": [
+            2.309999942779541,
+            1.1901581287384033,
+            4.755000114440918
+          ]
+        },
+        "animation_nodes": {
+          "wheel_lf": {
+            "world_position": [
+              -0.8600000143051147,
+              0.3499999940395355,
+              1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_lf_MAT_brushed_alloy001",
+              "SM_wheel_lf_MAT_ceramic_disc001",
+              "SM_wheel_lf_MAT_intake001",
+              "SM_wheel_lf_rim001",
+              "SM_wheel_lf_tire001"
+            ],
+            "parent": "SM_vela_root"
+          },
+          "wheel_rf": {
+            "world_position": [
+              0.8600000143051147,
+              0.3499999940395355,
+              1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_rf_MAT_brushed_alloy001",
+              "SM_wheel_rf_MAT_ceramic_disc001",
+              "SM_wheel_rf_MAT_intake001",
+              "SM_wheel_rf_rim001",
+              "SM_wheel_rf_tire001"
+            ],
+            "parent": "SM_vela_root"
+          },
+          "wheel_lr": {
+            "world_position": [
+              -0.8600000143051147,
+              0.3499999940395355,
+              -1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_lr_MAT_brushed_alloy001",
+              "SM_wheel_lr_MAT_ceramic_disc001",
+              "SM_wheel_lr_MAT_intake001",
+              "SM_wheel_lr_rim001",
+              "SM_wheel_lr_tire001"
+            ],
+            "parent": "SM_vela_root"
+          },
+          "wheel_rr": {
+            "world_position": [
+              0.8600000143051147,
+              0.3499999940395355,
+              -1.399999976158142
+            ],
+            "children": [
+              "SM_wheel_rr_MAT_brushed_alloy001",
+              "SM_wheel_rr_MAT_ceramic_disc001",
+              "SM_wheel_rr_MAT_intake001",
+              "SM_wheel_rr_rim001",
+              "SM_wheel_rr_tire001"
+            ],
+            "parent": "SM_vela_root"
+          },
+          "steeringw": {
+            "world_position": [
+              -0.4000000059604645,
+              0.7599999904632568,
+              0.3799999952316284
+            ],
+            "children": [
+              "SM_steering_rim001",
+              "SM_steeringw_MAT_brushed_alloy001"
+            ],
+            "parent": "SM_vela_root"
+          }
+        },
+        "materials": {
+          "MAT_brushed_alloy.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 1,
+            "roughness": 0.25,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_caliper.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.4000000059604645,
+            "roughness": 0.30000001192092896,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_carbon.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.44999998807907104,
+            "roughness": 0.28999999165534973,
+            "clearcoat": 0.699999988079071,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_intake.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.699999988079071,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_leather.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.6499999761581421,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_LED.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.20000000298023224,
+            "roughness": 0.17000000178813934,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_tail_LED.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.20000000298023224,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_tinted_glass.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.07999999821186066,
+            "roughness": 0.07999999821186066,
+            "clearcoat": 1,
+            "transparent": true,
+            "opacity": 0.30000001192092896
+          },
+          "paint": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.3199999928474426,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 1,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_accent.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.6000000238418579,
+            "roughness": 0.2199999988079071,
+            "clearcoat": 0.800000011920929,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_ceramic_disc.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.800000011920929,
+            "roughness": 0.47999998927116394,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_forged_graphite.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.8999999761581421,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 0.4000000059604645,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_rubber.001": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.8500000238418579,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          }
+        },
+        "finite_geometry": true,
+        "rotation_pivot_check": true
+      }
+    },
+    "strada": {
+      "triangles": 15948,
+      "mesh_count": 28,
+      "bytes": 628372,
+      "bounds": {
+        "min": [
+          -0.39500001072883606,
+          -2.9802322387695312e-8,
+          -1.0700000524520874
+        ],
+        "max": [
+          0.39500001072883606,
+          1.2100000381469727,
+          1.0700000524520874
+        ],
+        "size": [
+          0.7900000214576721,
+          1.210000067949295,
+          2.140000104904175
+        ]
+      },
+      "nodes": [
+        "SM_strada_root",
+        "wheel_r",
+        "wheel_f",
+        "steer"
+      ],
+      "materials": [
+        "paint",
+        "MAT_carbon.002",
+        "MAT_rubber.002",
+        "MAT_brushed_alloy.002",
+        "MAT_forged_graphite.002",
+        "MAT_ceramic_disc.002",
+        "MAT_caliper.002",
+        "MAT_leather.002",
+        "MAT_tinted_glass.002",
+        "MAT_intake.002",
+        "MAT_LED.002",
+        "MAT_tail_LED.002",
+        "MAT_accent.002",
+        "MAT_fork_titanium.002"
+      ],
+      "budget_triangles": 45000,
+      "normal_validation": {
+        "closed_primitives_recalculated": 142,
+        "open_faces_reoriented": 120,
+        "inward_exterior_faces": 0,
+        "body_shading": "smooth with 48-degree sharp creases",
+        "roof": null,
+        "three_frontside_check": true,
+        "roof_top_rays": [],
+        "windscreen_frontside_hit": true,
+        "finite_unit_normals": true,
+        "triangles_with_opposed_vertex_normals": 0,
+        "smooth_shaded_triangles": 7046,
+        "nondegenerate_triangles_checked": 14892
+      },
+      "rider_seat": {
+        "local_position": [
+          0,
+          0.82,
+          -0.1
+        ],
+        "rider_added_by_parent": true
+      },
+      "three_gltfloader": {
+        "revision": "187",
+        "loaded": true,
+        "triangles": 15948,
+        "mesh_count": 28,
+        "bounds": {
+          "min": [
+            -0.39500001072883606,
+            -2.9802322387695312e-8,
+            -1.0700000524520874
+          ],
+          "max": [
+            0.39500001072883606,
+            1.2100000381469727,
+            1.0700000524520874
+          ],
+          "size": [
+            0.7900000214576721,
+            1.210000067949295,
+            2.140000104904175
+          ]
+        },
+        "animation_nodes": {
+          "wheel_f": {
+            "world_position": [
+              0,
+              0.32999998331069946,
+              0.7400000095367432
+            ],
+            "children": [
+              "SM_wheel_f_MAT_brushed_alloy002",
+              "SM_wheel_f_MAT_ceramic_disc002",
+              "SM_wheel_f_MAT_intake002",
+              "SM_wheel_f_rim",
+              "SM_wheel_f_tire"
+            ],
+            "parent": "steer"
+          },
+          "wheel_r": {
+            "world_position": [
+              0,
+              0.33000001311302185,
+              -0.7400000095367432
+            ],
+            "children": [
+              "SM_wheel_r_MAT_brushed_alloy002",
+              "SM_wheel_r_MAT_ceramic_disc002",
+              "SM_wheel_r_MAT_intake002",
+              "SM_wheel_r_rim",
+              "SM_wheel_r_tire"
+            ],
+            "parent": "SM_strada_root"
+          },
+          "steer": {
+            "world_position": [
+              0,
+              0.9100000262260437,
+              0.4000000059604645
+            ],
+            "children": [
+              "SM_instrument_TFT",
+              "SM_steer_MAT_brushed_alloy002",
+              "SM_steer_MAT_caliper002",
+              "SM_steer_MAT_carbon002",
+              "SM_steer_MAT_fork_titanium002",
+              "SM_steer_MAT_rubber002",
+              "SM_TFT_lit",
+              "wheel_f"
+            ],
+            "parent": "SM_strada_root"
+          }
+        },
+        "materials": {
+          "MAT_tinted_glass.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.07999999821186066,
+            "roughness": 0.07999999821186066,
+            "clearcoat": 1,
+            "transparent": true,
+            "opacity": 0.30000001192092896
+          },
+          "MAT_fork_titanium.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.8500000238418579,
+            "roughness": 0.25,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_leather.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.6499999761581421,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_brushed_alloy.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 1,
+            "roughness": 0.25,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_caliper.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.4000000059604645,
+            "roughness": 0.30000001192092896,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_carbon.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.44999998807907104,
+            "roughness": 0.28999999165534973,
+            "clearcoat": 0.699999988079071,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_forged_graphite.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.8999999761581421,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 0.4000000059604645,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_intake.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.699999988079071,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_LED.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.20000000298023224,
+            "roughness": 0.17000000178813934,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "paint": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.3199999928474426,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 1,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_tail_LED.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.20000000298023224,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_rubber.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.8500000238418579,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_accent.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.6000000238418579,
+            "roughness": 0.2199999988079071,
+            "clearcoat": 0.800000011920929,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_ceramic_disc.002": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.800000011920929,
+            "roughness": 0.47999998927116394,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          }
+        },
+        "finite_geometry": true,
+        "rotation_pivot_check": true
+      }
+    },
+    "tempest": {
+      "triangles": 16268,
+      "mesh_count": 29,
+      "bytes": 639488,
+      "bounds": {
+        "min": [
+          -0.39500001072883606,
+          -2.9802322387695312e-8,
+          -1.0700000524520874
+        ],
+        "max": [
+          0.39500001072883606,
+          1.2100000381469727,
+          1.0700000524520874
+        ],
+        "size": [
+          0.7900000214576721,
+          1.210000067949295,
+          2.140000104904175
+        ]
+      },
+      "nodes": [
+        "SM_tempest_root",
+        "wheel_r",
+        "wheel_f",
+        "steer"
+      ],
+      "materials": [
+        "paint",
+        "MAT_carbon.003",
+        "MAT_rubber.003",
+        "MAT_brushed_alloy.003",
+        "MAT_forged_graphite.003",
+        "MAT_ceramic_disc.003",
+        "MAT_caliper.003",
+        "MAT_leather.003",
+        "MAT_tinted_glass.003",
+        "MAT_intake.003",
+        "MAT_LED.003",
+        "MAT_tail_LED.003",
+        "MAT_accent.003",
+        "MAT_fork_titanium.003"
+      ],
+      "budget_triangles": 45000,
+      "normal_validation": {
+        "closed_primitives_recalculated": 148,
+        "open_faces_reoriented": 82,
+        "inward_exterior_faces": 0,
+        "body_shading": "smooth with 48-degree sharp creases",
+        "roof": null,
+        "three_frontside_check": true,
+        "roof_top_rays": [],
+        "windscreen_frontside_hit": true,
+        "finite_unit_normals": true,
+        "triangles_with_opposed_vertex_normals": 0,
+        "smooth_shaded_triangles": 7222,
+        "nondegenerate_triangles_checked": 15212
+      },
+      "rider_seat": {
+        "local_position": [
+          0,
+          0.82,
+          -0.1
+        ],
+        "rider_added_by_parent": true
+      },
+      "three_gltfloader": {
+        "revision": "187",
+        "loaded": true,
+        "triangles": 16268,
+        "mesh_count": 29,
+        "bounds": {
+          "min": [
+            -0.39500001072883606,
+            -2.9802322387695312e-8,
+            -1.0700000524520874
+          ],
+          "max": [
+            0.39500001072883606,
+            1.2100000381469727,
+            1.0700000524520874
+          ],
+          "size": [
+            0.7900000214576721,
+            1.210000067949295,
+            2.140000104904175
+          ]
+        },
+        "animation_nodes": {
+          "wheel_f": {
+            "world_position": [
+              0,
+              0.32999998331069946,
+              0.7400000095367432
+            ],
+            "children": [
+              "SM_wheel_f_MAT_brushed_alloy003",
+              "SM_wheel_f_MAT_ceramic_disc003",
+              "SM_wheel_f_MAT_intake003",
+              "SM_wheel_f_rim001",
+              "SM_wheel_f_tire001"
+            ],
+            "parent": "steer"
+          },
+          "wheel_r": {
+            "world_position": [
+              0,
+              0.33000001311302185,
+              -0.7400000095367432
+            ],
+            "children": [
+              "SM_wheel_r_MAT_brushed_alloy003",
+              "SM_wheel_r_MAT_ceramic_disc003",
+              "SM_wheel_r_MAT_intake003",
+              "SM_wheel_r_rim001",
+              "SM_wheel_r_tire001"
+            ],
+            "parent": "SM_tempest_root"
+          },
+          "steer": {
+            "world_position": [
+              0,
+              0.9100000262260437,
+              0.4000000059604645
+            ],
+            "children": [
+              "SM_instrument_TFT001",
+              "SM_steer_MAT_brushed_alloy003",
+              "SM_steer_MAT_caliper003",
+              "SM_steer_MAT_carbon003",
+              "SM_steer_MAT_fork_titanium003",
+              "SM_steer_MAT_rubber003",
+              "SM_TFT_lit001",
+              "wheel_f"
+            ],
+            "parent": "SM_tempest_root"
+          }
+        },
+        "materials": {
+          "MAT_tinted_glass.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.07999999821186066,
+            "roughness": 0.07999999821186066,
+            "clearcoat": 1,
+            "transparent": true,
+            "opacity": 0.30000001192092896
+          },
+          "MAT_fork_titanium.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.8500000238418579,
+            "roughness": 0.25,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_leather.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.6499999761581421,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_accent.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.6000000238418579,
+            "roughness": 0.2199999988079071,
+            "clearcoat": 0.800000011920929,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_brushed_alloy.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 1,
+            "roughness": 0.25,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_caliper.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.4000000059604645,
+            "roughness": 0.30000001192092896,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_carbon.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.44999998807907104,
+            "roughness": 0.28999999165534973,
+            "clearcoat": 0.699999988079071,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_forged_graphite.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.8999999761581421,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 0.4000000059604645,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_intake.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.699999988079071,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_LED.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.20000000298023224,
+            "roughness": 0.17000000178813934,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "paint": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.3199999928474426,
+            "roughness": 0.23000000417232513,
+            "clearcoat": 1,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_tail_LED.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.20000000298023224,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_rubber.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0,
+            "roughness": 0.8500000238418579,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          },
+          "MAT_ceramic_disc.003": {
+            "type": "MeshPhysicalMaterial",
+            "metalness": 0.800000011920929,
+            "roughness": 0.47999998927116394,
+            "clearcoat": 0,
+            "transparent": false,
+            "opacity": 1
+          }
+        },
+        "finite_geometry": true,
+        "rotation_pivot_check": true
+      }
+    }
+  },
+  "blend_bytes": 1271313,
+  "combined_bytes": 5505973,
+  "validation": {
+    "tool": "Actual Three.js GLTFLoader r187",
+    "passed": true,
+    "errors": [],
+    "checked_at": "2026-12-12T14:48:21.140Z",
+    "checks": [
+      "GLB parse",
+      "finite geometry and transforms",
+      "exact animation node names",
+      "wheel axle world positions",
+      "wheel rotation around axle",
+      "front fork and front wheel steering hierarchy",
+      "floor Y0 within 1 micrometre",
+      "exact paint and clearcoat",
+      "transparent tinted glass",
+      "triangle budgets",
+      "combined storage budget",
+      "Outward closed primitive normals",
+      "Direction-checked open skins and mirrored panels",
+      "Single-sided roof raycasts from above",
+      "Single-sided outward windscreen raycasts",
+      "Unit vertex normals agree with triangle winding",
+      "Smooth shading with preserved sharp crease edges"
+    ]
+  }
+}

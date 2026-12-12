@@ -1,0 +1,216 @@
+{
+  "generator": "tools/blender/private_garage.py",
+  "blender_version": "5.3.0",
+  "coordinate_system": "+Y up / +Z front, meters",
+  "bounds_game": {
+    "min": [
+      -24.149999618530273,
+      -0.30000001192092896,
+      -18.0
+    ],
+    "max": [
+      65.0,
+      18.149999618530273,
+      18.130001068115234
+    ]
+  },
+  "triangles": 8160,
+  "mesh_count": 560,
+  "node_count": 565,
+  "collision_count": 53,
+  "sizes_bytes": {
+    "glb": 954988,
+    "compressed_blend": 330333
+  },
+  "checks": {
+    "geometry_clearances": true,
+    "door_panel_closed_bounds": true,
+    "finite_transforms": true,
+    "triangle_budget": true,
+    "combined_size_under_10MB": true,
+    "required_roots": true,
+    "collision_meshes_exported": true,
+    "no_reserved_pivot_property": true,
+    "all_meshes_have_uvs": true,
+    "door_local_coordinates": true
+  },
+  "clearance_obstructions": {
+    "drive_1": [],
+    "drive_2": [],
+    "drive_3": [],
+    "hangar_front": [],
+    "pedestrian_passage": []
+  },
+  "door_panel_local_bounds": {
+    "door_1": {
+      "min_game_y": 0.0,
+      "max_game_y": 4.999999523162842
+    },
+    "door_2": {
+      "min_game_y": 0.0,
+      "max_game_y": 4.999999523162842
+    },
+    "door_3": {
+      "min_game_y": 0.0,
+      "max_game_y": 4.999999523162842
+    },
+    "hangar_door": {
+      "min_game_y": 0.0,
+      "max_game_y": 9.0
+    }
+  },
+  "door_roots": [
+    {
+      "name": "door_1",
+      "translation": [
+        -14,
+        5.150000095367432,
+        14
+      ],
+      "extras": {
+        "closed_game_y": 0.0,
+        "open_game_y": 5.15,
+        "asset_pivot_description": "Bottom centre; children local Y 0..5; translate root vertically in game Y."
+      }
+    },
+    {
+      "name": "door_2",
+      "translation": [
+        0,
+        5.150000095367432,
+        14
+      ],
+      "extras": {
+        "closed_game_y": 0.0,
+        "open_game_y": 5.15,
+        "asset_pivot_description": "Bottom centre; children local Y 0..5; translate root vertically in game Y."
+      }
+    },
+    {
+      "name": "door_3",
+      "translation": [
+        14,
+        5.150000095367432,
+        14
+      ],
+      "extras": {
+        "closed_game_y": 0.0,
+        "open_game_y": 5.15,
+        "asset_pivot_description": "Bottom centre; children local Y 0..5; translate root vertically in game Y."
+      }
+    },
+    {
+      "name": "garage_sign",
+      "translation": [
+        0,
+        5.800000190734863,
+        14.149999618530273
+      ],
+      "extras": {
+        "asset_pivot_description": "Panel centre; face normal game +Z; 10m by 1m."
+      }
+    },
+    {
+      "name": "hangar_door",
+      "translation": [
+        46,
+        9.149999618530273,
+        18
+      ],
+      "extras": {
+        "closed_game_y": 0.0,
+        "open_game_y": 9.15,
+        "asset_pivot_description": "Bottom centre; local panel Y 0..9; slides upward in game Y."
+      }
+    }
+  ],
+  "drive_openings": [
+    {
+      "x": -14,
+      "width": 9,
+      "z": 14,
+      "clear_height": 5
+    },
+    {
+      "x": 0,
+      "width": 9,
+      "z": 14,
+      "clear_height": 5
+    },
+    {
+      "x": 14,
+      "width": 9,
+      "z": 14,
+      "clear_height": 5
+    }
+  ],
+  "hangar_opening": {
+    "x": [
+      29,
+      63
+    ],
+    "z": 18,
+    "clear_height": 9.1
+  },
+  "pedestrian_connection": {
+    "x": [
+      23.6,
+      27.4
+    ],
+    "z": [
+      -12,
+      -8
+    ]
+  },
+  "display_centres": [
+    [
+      -17,
+      0,
+      0
+    ],
+    [
+      -6,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      0
+    ],
+    [
+      17,
+      0,
+      0
+    ]
+  ],
+  "aircraft_bays": [
+    [
+      38,
+      0,
+      -1
+    ],
+    [
+      54,
+      0,
+      -1
+    ]
+  ],
+  "materials": [
+    "MAT_Steel",
+    "MAT_Glass",
+    "MAT_Ivory",
+    "MAT_Brass",
+    "MAT_Concrete",
+    "MAT_Leather",
+    "MAT_Inlay",
+    "MAT_Emissive",
+    "MAT_Wood"
+  ],
+  "notes": [
+    "Roof and raised doors are physically present; open door sections extend above roofs.",
+    "All COLBOX_ geometry is intentionally exported visible for runtime hiding.",
+    "No floor collider; parent supplies ground and vehicles/aircraft.",
+    "Concrete UV coordinates are projected in meters."
+  ]
+}

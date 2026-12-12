@@ -1,4 +1,5 @@
 export const MAPS=[
+  {id:'garage',name:'나의 차고',region:'프라이빗 모터 에스테이트',type:'컬렉션',world:'garage',description:'슈퍼카 2대, 슈퍼바이크 2대, 비행기 2대가 있는 개인 차고입니다. 시험 도로와 활주로에서 직접 타고 달리거나 비행하세요.',image:'garage',alt:'개인 차고 안에 전시된 슈퍼카와 슈퍼바이크 컬렉션 게임 화면'},
   {id:'circuit',name:'백운 서킷',region:'모터스포츠 파크',type:'레이스',world:'circuit',description:'2.60 km 산악 서킷에서 AI 드라이버 5명과 3랩 스프린트를 펼칩니다. 레이스 사양 GT 차량과 실사 PBR 노면을 적용했습니다.',image:'circuit',alt:'백운 서킷의 GT 레이스 차량과 피트, 실사 재질의 서킷 게임 화면'},
   {id:'classic',name:'기존 도시',region:'서울 오픈월드',type:'도시',world:'classic',description:'도심과 주택가, 한강을 오가며 자유롭게 달리는 기존 도시입니다.',image:'classic',alt:'기존 서울 도시에서 빨간 스포츠카로 주행하는 게임 화면'},
   {id:'wonhyo',name:'원효대교',region:'한강 교량',type:'교량',world:'han',bridge:'원효대교',description:'한강 위 도로를 운전석 시점으로 달립니다. 도로를 오가는 차량과 경찰 추격도 만날 수 있습니다.',image:'wonhyo',alt:'게임 속 원효대교의 차선과 한강 교량 도로'},
@@ -16,13 +17,14 @@ export function mapHref(map){
   return `?${query}`;
 }
 export function mapForParams(params){
+  if(params.get('world')==='garage')return MAPS.find(m=>m.world==='garage');
   if(params.get('world')==='circuit')return MAPS.find(m=>m.world==='circuit');
   if(params.get('world')==='han')return MAPS.find(m=>m.world==='han'&&(params.has('district')?m.district===params.get('district'):m.bridge===(params.get('bridge')||'원효대교')));
   return MAPS.find(m=>m.world==='classic');
 }
 export function shouldShowMapMenu(params){
   if(params.get('menu')==='1')return true;
-  if(['classic','han','circuit'].includes(params.get('world')))return false;
+  if(['classic','han','circuit','garage'].includes(params.get('world')))return false;
   // Existing capture/test links stay playable; the bare URL opens the selector.
   return !['start','car','color','seed','traffic','buses','peds','radius','hud','proccars','cruise','capture','view','hero','reflect','time','weather','daylength'].some(key=>params.has(key));
 }

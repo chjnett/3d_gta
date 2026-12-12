@@ -1,5 +1,16 @@
 # SEOUL 서울 (port-solana)
 
+## Private Garage — 나의 차고
+
+Choose **나의 차고** in the launcher or [open your garage](http://127.0.0.1:5175/?world=garage).
+Two Blender supercars, two superbikes and two flyable aircraft live in a private
+gallery and hangar, with a test loop and runway outside. Select and drive, walk
+and board with E, change view with V, and recover with R. Rename the garage and
+repaint your collection; preferences save in this browser. Either supercar can
+also enter the AI circuit. [Controls, models and verification](docs/PRIVATE_GARAGE.md).
+
+![Private garage collection](docs/qa/garage-collection.jpg)
+
 ## Baegun Circuit — GT Sprint
 
 Select **백운 서킷** in the launcher or [open the race](http://127.0.0.1:5175/?world=circuit).
@@ -17,7 +28,7 @@ Press Enter to start, WASD to drive, V for cockpit/chase and R to recover.
 ## Map selection
 
 Open [the game](http://127.0.0.1:5175/) to choose a starting map before the 3D
-engine loads: Baegun Circuit, the existing city, five Han River bridges, the Korean
+engine loads: your private garage, Baegun Circuit, the existing city, five Han River bridges, the Korean
 neighborhood, or the waterfront. Each has a game preview. Click **주행 시작** to play and
 **맵 선택** in the game to return. Your last selection is remembered locally.
 Existing direct game links continue to work. [Details](docs/MAP_SELECTION.md).

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "aero",
+    "triangles": 13154,
+    "bytes": 598584,
+    "originalDesign": true,
+    "forward": "+Z",
+    "groundY": 0
+  },
+  {
+    "id": "sora",
+    "triangles": 12514,
+    "bytes": 602768,
+    "originalDesign": true,
+    "forward": "+Z",
+    "groundY": 0
+  }
+]

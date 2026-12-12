@@ -1,0 +1,15 @@
+{
+  "tests": {
+    "passed": 60,
+    "failed": 0,
+    "command": "node --test tools/garage-assets.test.mjs tools/garage.test.mjs tools/circuit-assets.test.mjs tools/circuit-race.test.mjs tools/circuit-track.test.mjs tools/map-menu.test.mjs tools/police-tactics.test.mjs tools/traffic-boarding.test.mjs tools/gis/*.test.mjs"
+  },
+  "browser": "docs/qa/garage-check.json (all six vehicles, boarding, doors, storage, three widths, two circuit handoffs; no page errors)",
+  "camera": "docs/qa/garage-camera-check.json (both aircraft chase distance >16m)",
+  "menu": "docs/qa/map-menu-ui-check.json (10 destinations; keyboard, responsive, storage disabled)",
+  "productionBundle": {
+    "passed": true,
+    "copyPublicDir": false,
+    "reason": "Avoid duplicating existing public assets on nearly full disk; deploy must include src/public"
+  }
+}

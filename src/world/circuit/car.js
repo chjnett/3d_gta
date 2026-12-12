@@ -5,8 +5,8 @@ import {createVehiclePhysics} from '../../vehicles/vehiclePhysics.js';
 
 export const RACE_SPEC={name:'Rosso GT',mass:1380,half:[.96,.29,2.2],cy:.52,com:.32,wheelZ:1.35,track:.83,radius:.34,engine:16000,brake:105,grip:4.2,top:78,steer:.48,aero:2.3,armor:1.2};
 const moving=['wheel_lf','wheel_rf','wheel_lr','wheel_rr','steeringw'];
-export async function loadRaceCars(){
-  const source=(await new GLTFLoader().loadAsync('./models/circuit/rosso-gt.glb')).scene;source.updateMatrixWorld(true);
+export async function loadRaceCars({url='./models/circuit/rosso-gt.glb',spec=RACE_SPEC}={}){
+  const source=(await new GLTFLoader().loadAsync(url)).scene;source.updateMatrixWorld(true);
   const groups=new Map(),origins={};
   source.traverse(o=>{
     if(!o.isMesh)return;
@@ -36,7 +36,7 @@ export async function loadRaceCars(){
       if(m.name==='lamp_red')tails.push(m);
       const mesh=new THREE.Mesh(b.geometry,m);mesh.castShadow=!m.transparent;mesh.receiveShadow=true;(pivots[b.part]||root).add(mesh);materials.push(m);
     }
-    const p=track.frame(s,offset),phys=createVehiclePhysics(physics,RACE_SPEC,{x:p.x,y:p.y+.16,z:p.z,yaw:p.yaw});
+    const p=track.frame(s,offset),phys=createVehiclePhysics(physics,spec,{x:p.x,y:p.y+.16,z:p.z,yaw:p.yaw});
     const car={id,name,root,phys,position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),yaw:p.yaw,s,offset,stuck:0,materials,
       get speed(){return phys.speed();},
       sync(){
