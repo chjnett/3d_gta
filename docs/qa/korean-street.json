@@ -1,0 +1,48 @@
+{
+  "url": "http://localhost:5174/?world=han&district=street",
+  "viewport": [
+    1280,
+    720
+  ],
+  "medianFrameMs": 16.5,
+  "p95FrameMs": 22.700000002980232,
+  "backend": "WebGPU",
+  "drawCalls": 2922,
+  "triangles": 4778367,
+  "geometries": 130,
+  "textures": 30,
+  "mode": "car",
+  "car": "Rosso V8",
+  "pos": [
+    -1477.915771484375,
+    0.013656437397003174,
+    -2350.526611328125
+  ],
+  "gis": {
+    "roads": 6558,
+    "buildings": 13849,
+    "waterAreas": 31,
+    "parks": 155,
+    "chunks": 382,
+    "openWaterRings": 0,
+    "bridges": {
+      "마포대교": 11,
+      "원효대교": 13,
+      "한강대교": 2,
+      "동작대교": 20,
+      "반포대교": 10
+    },
+    "limitations": [
+      "No DEM: flat terrain and estimated deck heights.",
+      "Grade-separated graph deliberately disconnects layer changes until ramp reconciliation.",
+      "Road widths and missing building heights estimated from tags."
+    ]
+  },
+  "drive": {
+    "distance": 19.66189463201811,
+    "speed": 15.176772217285983,
+    "y": 0.012138724327087402,
+    "roadHeight": 0.42
+  },
+  "errors": []
+}

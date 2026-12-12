@@ -1,9 +1,10 @@
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { uniform, positionWorld, sin, vec3 } from 'three/tsl';
+import { positionWorld, sin, vec3, attribute, fract, floor, step, max, normalWorld } from 'three/tsl';
 import { skyReflection } from '../../vehicles/carModel.js';
 import { roadRibbon } from './provider.js';
 import { g } from '../../lib/globals.js';
+import { createKoreanEnvironment } from './koreanEnvironment.js';
 
 const polygon = ring => new THREE.Shape(ring.map(p => new THREE.Vector2(p[0], -p[1])));
 function contains(p, ring) {
@@ -22,7 +23,7 @@ function ribbonGeometry(r) {
   return g;
 }
 
-export function createRealScene({ scene, physics, provider, atmosphere }) {
+export function createRealScene({ scene, physics, provider, atmosphere, koreanKit }) {
   const { RAPIER, world } = physics;
   const materials = {
     road: new THREE.MeshStandardMaterial({ color: 0x42474a, roughness: 0.94, side: THREE.DoubleSide }),
@@ -31,6 +32,14 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
     rail: new THREE.MeshStandardMaterial({ color: 0x9ba3a7, metalness: 0.6, roughness: 0.42 }),
     line: new THREE.MeshBasicMaterial({ color: 0xe3dfc9 }),
   };
+  // Fine masonry courses over the low-rise brick meshes, with plain concrete on towers/roofs.
+  const facade=new THREE.MeshStandardNodeMaterial({roughness:.87});
+  const row=floor(positionWorld.y.div(.22));
+  const horizontal=step(fract(positionWorld.y.div(.22)),.055);
+  const vertical=step(fract(positionWorld.x.add(positionWorld.z).div(.48).add(fract(row.mul(.5)))),.045);
+  const mortar=max(horizontal,vertical).mul(attribute('aOld','float')).mul(normalWorld.y.abs().oneMinus());
+  facade.colorNode=attribute('color','vec3').mul(mortar.mul(-.27).add(1));
+  materials.building=facade;
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(24000, 18000), new THREE.MeshStandardMaterial({ color: 0x858b77, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.07; ground.receiveShadow = true; scene.add(ground);
   // Real river boundaries and islands; sky reflection only in this first data integration.
@@ -48,6 +57,8 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
   }
   const water = new THREE.Mesh(mergeGeometries(waterGeo), waterMat); water.name = 'han-river-osm'; scene.add(water); waterGeo.forEach(g => g.dispose());
   let key = '', group = null, bodies = [], loaded = {};
+  const korean = createKoreanEnvironment({scene,provider,assets:koreanKit});
+  let detailX=Infinity,detailZ=Infinity;
   const collider = geometry => {
     // Exact same triangle mesh as the visible road/building, no snapped or parallel proxy road.
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
@@ -56,12 +67,17 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
   };
   function update(focus) {
     const next = `${Math.floor(focus.x / provider.chunkSize)},${Math.floor(focus.z / provider.chunkSize)}`;
-    if (next === key) return;
+    if (next === key) {
+      if(Math.hypot(focus.x-detailX,focus.z-detailZ)>90){korean.rebuild(focus,provider.indicesNear(focus.x,focus.z,2));detailX=focus.x;detailZ=focus.z;}
+      return;
+    }
     key = next;
     if (group) { scene.remove(group); group.traverse(o => o.geometry?.dispose()); }
     bodies.forEach(b => world.removeRigidBody(b)); bodies = [];
     group = new THREE.Group(); group.name = 'real-world-near-chunks'; scene.add(group);
     const near = provider.indicesNear(focus.x, focus.z, 2);
+    korean.rebuild(focus,near);
+    detailX=focus.x;detailZ=focus.z;
     loaded = Object.fromEntries(Object.entries(near).map(([k, v]) => [k, v.size]));
     const batches = { road: [], building: [], park: [], rail: [], line: [] };
     for (const i of near.roads) {
@@ -69,7 +85,7 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
       if (r.tunnel) continue; // No fabricated surface connection for tunnels.
       batches.road.push(ribbonGeometry(r));
       // Centre line follows the same real polyline (lane splits/intersection markings are a later pass).
-      batches.line.push(ribbonGeometry({ ...r, width: 0.12, height: r.height + 0.025 }));
+      if(r.width>=6)batches.line.push(ribbonGeometry({ ...r, width: 0.12, height: r.height + 0.025 }));
       if (r.bridge) {
         for (let j = 0; j < r.points.length - 1; j++) {
           const a = r.points[j], b = r.points[j + 1], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
@@ -91,10 +107,11 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
       const b = provider.data.buildings[i];
       const geo = new THREE.ExtrudeGeometry(polygon(b.points), { depth: b.height, bevelEnabled: false });
       geo.rotateX(-Math.PI / 2);
-      const color = new THREE.Color([0xb1b0a5, 0xa8aaa6, 0x9d8c7e, 0x8b999f, 0xb8ae9a][b.id % 5]);
+      const color = new THREE.Color((b.height<27?[0xa16b50,0x9b5a42,0xb39a7e,0xa99172,0x975841]:[0xc5c7c2,0xa9b7bb,0xb5b8b4,0xc7bdab,0x9faeb6])[b.id%5]);
       const colors = new Float32Array(geo.attributes.position.count * 3);
       for (let n = 0; n < colors.length; n += 3) colors.set([color.r, color.g, color.b], n);
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3)); batches.building.push(geo);
+      geo.setAttribute('aOld',new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count).fill(b.height<27?1:0),1));
     }
     for (const i of near.parks) {
       const geo = new THREE.ShapeGeometry(polygon(provider.data.parks[i].points));
@@ -105,7 +122,7 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
       // Normalize indexed/non-indexed geometry before merging the whole active area into one draw per type.
       const normalized = geometries.map(g => {
         const n = g.index ? g.toNonIndexed() : g;
-        for (const a of Object.keys(n.attributes)) if (!['position', 'normal', ...(type === 'building' ? ['color'] : [])].includes(a)) n.deleteAttribute(a);
+        for (const a of Object.keys(n.attributes)) if (!['position', 'normal', ...(type === 'building' ? ['color','aOld'] : [])].includes(a)) n.deleteAttribute(a);
         return n;
       });
       const geo = mergeGeometries(normalized);
@@ -117,5 +134,5 @@ export function createRealScene({ scene, physics, provider, atmosphere }) {
       new Set([...geometries, ...normalized]).forEach(g => g.dispose());
     }
   }
-  return { update, tick(dt) { time.value += dt; }, get loaded() { return loaded; } };
+  return { update, tick(dt) { time.value += dt; }, get loaded() { return loaded; }, koreanStats:korean.stats };
 }

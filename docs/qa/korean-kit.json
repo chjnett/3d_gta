@@ -1,0 +1,35 @@
+{
+  "kiosk": [
+    -2001.0699462890625,
+    0,
+    1225.4599609375
+  ],
+  "korean": {
+    "instances": 2715,
+    "draws": 45,
+    "buildings": 14,
+    "parkProps": 185,
+    "assets": {
+      "window_old": 640,
+      "roofhut": 4,
+      "shopfront": 5,
+      "awning_green": 2,
+      "sign_2": 2,
+      "awning_orange": 3,
+      "sign_3": 1,
+      "ac": 48,
+      "balcony": 60,
+      "sign_5": 1,
+      "sign_1": 1,
+      "tank": 3,
+      "tree": 185,
+      "bench": 30,
+      "streetlamp": 24,
+      "kiosk": 3,
+      "sign_0": 3,
+      "pocha": 3,
+      "sign_8": 3
+    }
+  },
+  "errors": []
+}

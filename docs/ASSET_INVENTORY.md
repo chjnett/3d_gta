@@ -1,5 +1,14 @@
 # Asset inventory
 
+## Korean reference mesh kit
+
+`src/public/models/environment/korean-kit.glb` and `tools/blender/korean-kit.blend`:
+original geometry authored with Blender Python from the user-supplied style sheet.
+15 reusable root assets, merged by material and instanced in the real-map mode.
+Source generator: `tools/blender/korean_kit.py`. No external models or textures
+downloaded. The original reference image is preserved locally and not redistributed.
+See KOREAN_ENVIRONMENT.md for placement, actual-use screenshots and limitations.
+
 | ID | Path / source | Type / licence | Method and changes | Applied / optimisation |
 |---|---|---|---|---|
 | REF-HAN-001 | `data/references/han-river-style-original.png` | User-supplied Gemini reference; redistribution rights not independently verified | Original bytes preserved, 2688×1512; style sheet, not surveyed geometry | Design reference only, not loaded in game |

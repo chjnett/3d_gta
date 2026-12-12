@@ -1,5 +1,18 @@
 # SEOUL 서울 (port-solana)
 
+## Korean environment reference pass
+
+This branch adds Blender-built Korean facade and riverside props based on the
+user's supplied concept sheet. Start the isolated worktree with
+`npm run dev -- --port 5174` and open
+[the Korean neighborhood](http://127.0.0.1:5174/?world=han&district=street) or
+[the bridge](http://127.0.0.1:5174/?world=han).
+
+![Korean neighborhood meshes](docs/qa/korean-street.png)
+![Han River park props](docs/qa/korean-park.png)
+
+See [reference-to-mesh mapping and limitations](docs/KOREAN_ENVIRONMENT.md).
+
 ## PROJECT HAN RIVER — real-map prototype
 
 Run `npm run dev` and open [the Han River mode](http://localhost:5173/?world=han).

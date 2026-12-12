@@ -17,12 +17,13 @@ import { createRain } from '../../render/rain.js';
 import { onVehicleImpact } from '../../vehicles/vehiclePhysics.js';
 import { RealWorldProvider } from './provider.js';
 import { createRealScene } from './scene.js';
+import { loadKoreanKit } from './koreanEnvironment.js';
 
 export async function bootHanRiver({ params, loader, readyResolve }) {
   const started = performance.now();
   await loader.stage('land');
   const provider = await RealWorldProvider.load();
-  const spawn = provider.spawn(params.get('bridge') || '한강대교');
+  const spawn = params.get('district')==='street' ? provider.streetSpawn() : params.get('district')==='waterfront' ? provider.waterfrontSpawn() : provider.spawn(params.get('bridge') || '한강대교');
   const renderer = await createRenderer(); document.body.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(65, 1, 0.12, 18000);
   camera.layers.enable(1);
@@ -35,7 +36,8 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   fitToWindow(renderer, camera, () => lighting.cameraChanged());
   let env = weather.apply(day.update(0)); atmosphere.apply(env); lighting.apply(env);
   const physics = await createPhysics();
-  const world = createRealScene({ scene, physics, provider, atmosphere });
+  const koreanKit=await loadKoreanKit();
+  const world = createRealScene({ scene, physics, provider, atmosphere, koreanKit });
   const focus = new THREE.Vector3(spawn.x, spawn.y, spawn.z); world.update(focus);
   await loader.stage('life');
   const interactions = new Interactions();
@@ -60,11 +62,13 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   const hud = document.createElement('div');
   hud.style.cssText = 'position:fixed;inset:0;pointer-events:none;color:#fff;font:14px system-ui;text-shadow:0 1px 3px #000;z-index:20';
   const top = document.createElement('div'); top.style.cssText = 'position:absolute;top:18px;left:22px;background:#102028c9;padding:12px 16px;border-radius:8px';
-  const title = document.createElement('strong'); title.textContent = 'PROJECT HAN RIVER · ' + (spawn.road.bridgeName || spawn.road.name);
+  const title = document.createElement('strong'); title.textContent = 'PROJECT HAN RIVER · ' + (spawn.road.bridgeName || spawn.road.name || '용산 골목');
   top.append(title, document.createElement('br'));
   const note = document.createElement('small'); note.textContent = '실제 OSM 지도 · Phase 1 / 지형·교량 높이는 근사'; top.append(note);
   const controls = document.createElement('div'); controls.textContent = 'WASD 주행 · Space 브레이크 · V 시점 · E 타기/내리기 · R 복귀 · T 시간 · Y 날씨'; controls.style.marginTop = '6px'; top.append(controls);
   const nav = document.createElement('div'); nav.style.cssText = 'margin-top:6px;pointer-events:auto;display:flex;gap:12px';
+  const street=document.createElement('a');street.textContent='한국형 골목';street.href='?world=han&district=street';street.style.color='#f6d69a';nav.append(street);
+  const waterfront=document.createElement('a');waterfront.textContent='한강 수변';waterfront.href='?world=han&district=waterfront';waterfront.style.color='#f6d69a';nav.append(waterfront);
   for (const [name, count] of Object.entries(provider.data.report.bridges)) {
     if (!count) continue;
     const link = document.createElement('a'); link.textContent = name; link.style.color = '#c5dfb8';

@@ -25,6 +25,51 @@ export class RealWorldProvider {
     return { x: a[0] * 0.75 + b[0] * 0.25, y: road.height + 0.3,
       z: a[1] * 0.75 + b[1] * 0.25, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) + (reverse ? Math.PI : 0), road };
   }
+  streetSpawn() {
+    // Select an actual residential road with nearby low-rise footprints, not an invented showcase street.
+    const candidates=this.data.roads.filter(r=>!r.bridge&&!r.tunnel&&['residential','unclassified'].includes(r.kind));
+    let best=null;
+    for(const road of candidates)for(let i=0;i<road.points.length-1;i++) {
+      const a=road.points[i],b=road.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(length<35)continue;
+      const x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;
+      let nearbyLow=0, nearest=Infinity;
+      for(const index of this.indicesNear(x,z,0).buildings) {
+        const building=this.data.buildings[index];if(building.height<5||building.height>23)continue;
+        const points=building.points.slice(0,-1),cx=points.reduce((s,p)=>s+p[0],0)/points.length,cz=points.reduce((s,p)=>s+p[1],0)/points.length;
+        const area=Math.abs(building.points.slice(0,-1).reduce((s,p,k)=>s+p[0]*building.points[k+1][1]-building.points[k+1][0]*p[1],0))/2;
+        if(area<35||area>550)continue;
+        const d=Math.hypot(cx-x,cz-z);if(d<75)nearbyLow++;nearest=Math.min(nearest,d);
+      }
+      if(nearbyLow<5||nearest>35)continue;
+      const score=Math.hypot(x+1300,z+1900)*.15+nearest*6-Math.min(nearbyLow,12)*20;
+      if(!best||score<best.score)best={score,x,z,road,yaw:Math.atan2(b[0]-a[0],b[1]-a[1])};
+    }
+    if(!best)throw new Error('한국형 골목 미리보기용 실제 도로가 없습니다.');
+    return {...best,y:best.road.height+.3};
+  }
+  waterfrontSpawn() {
+    const centroid = ring => {
+      const points = ring.slice(0, -1);
+      return [points.reduce((sum, p) => sum + p[0], 0) / points.length, points.reduce((sum, p) => sum + p[1], 0) / points.length];
+    };
+    const parkCenters = this.data.parks.map(p => centroid(p.points));
+    const waterCenters = this.data.water.flatMap(w => w.outer.map(centroid));
+    let best = null;
+    for (const road of this.data.roads) {
+      if (road.bridge || road.tunnel || !road.points?.length) continue;
+      for (let i = 0; i < road.points.length - 1; i++) {
+        const a = road.points[i], b = road.points[i + 1];
+        const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
+        const parkDistance = Math.min(...parkCenters.map(([px, pz]) => Math.hypot(px - x, pz - z)), Infinity);
+        const waterDistance = Math.min(...waterCenters.map(([wx, wz]) => Math.hypot(wx - x, wz - z)), Infinity);
+        const score = parkDistance + waterDistance * 0.35 + (road.kind === 'residential' ? 0 : 20);
+        if (!best || score < best.score) best = { score, x, z, road, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) };
+      }
+    }
+    if (!best) throw new Error('한강 수변 진입용 도로를 찾지 못했습니다.');
+    return { ...best, y: best.road.height + .3 };
+  }
   indicesNear(x, z, radius = 2) {
     const cx = Math.floor(x / this.chunkSize), cz = Math.floor(z / this.chunkSize);
     const result = { roads: new Set(), buildings: new Set(), parks: new Set() };
