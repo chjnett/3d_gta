@@ -26,7 +26,7 @@ import { loadHeroModel, loadPeopleModels } from './characters/human.js';
 import { loadSportsCar } from './vehicles/sportsCar.js';
 import { loadGlbCars } from './vehicles/glbCars.js';
 import { createLandmarks } from './render/landmarks.js';
-import { createSubway } from './render/subway.js';
+import { createSubway, loadTrainModel } from './render/subway.js';
 import { createBusStops } from './render/busStops.js';
 import { createRain } from './render/rain.js';
 import { createGrassField } from './render/grassField.js';
@@ -114,6 +114,7 @@ async function boot() {
   scene.add(ocean.mesh);
   createLandmarks({ scene, physics, gen, atmosphere });
   const subway = createSubway({ scene, physics, gen, atmosphere });
+  if (!params.has('proctrain')) loadTrainModel('./models/subway_train.glb').then((geo) => geo && subway.useModel(geo));
   const busStops = createBusStops({ scene, physics, gen, atmosphere, exclude: subway ? subway.blocksStop : null });
   const rain = createRain();
   scene.add(rain.mesh);
