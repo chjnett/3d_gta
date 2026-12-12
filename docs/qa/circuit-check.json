@@ -1,0 +1,6923 @@
+{
+  "load": {
+    "world": "circuit",
+    "ms": 3211,
+    "length": 2598.2995334258076,
+    "drivers": 6
+  },
+  "initial": {
+    "invalidTransforms": 0,
+    "kits": 12,
+    "cars": 6,
+    "track": 2598.2995334258076,
+    "phase": "grid",
+    "shadow": 4096,
+    "trees": 6000,
+    "environment": true,
+    "carTriangles": 77144,
+    "textures": {
+      "asphalt": 2048,
+      "grass": 2048,
+      "gravel": 2048,
+      "concrete": 2048
+    }
+  },
+  "keyboard": {
+    "moved": 22.236950458450103,
+    "speed": 21.250277267507016,
+    "phase": "racing"
+  },
+  "race": [
+    {
+      "phase": "racing",
+      "elapsed": 6.999999999999975,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 123.25049754908378,
+          "speed": 37.812939802426946,
+          "hp": 100,
+          "y": 11.869908332824707,
+          "lateral": -5.28564453125
+        },
+        {
+          "id": "ai-2",
+          "s": 122.46651750471028,
+          "speed": 36.96176402944417,
+          "hp": 100,
+          "y": 11.8709135055542,
+          "lateral": 5.0293121337890625
+        },
+        {
+          "id": "ai-3",
+          "s": 137.72064385700423,
+          "speed": 32.009590875773306,
+          "hp": 100,
+          "y": 11.877470016479492,
+          "lateral": -1.6817626953125
+        },
+        {
+          "id": "ai-4",
+          "s": 133.0009897439727,
+          "speed": 27.124562073553633,
+          "hp": 100,
+          "y": 11.881999969482422,
+          "lateral": 1.6525115966796875
+        },
+        {
+          "id": "ai-5",
+          "s": 91.47553722876319,
+          "speed": 33.65162027245049,
+          "hp": 100,
+          "y": 11.874841690063477,
+          "lateral": -2.00299072265625
+        },
+        {
+          "id": "player",
+          "s": 90.37744596423272,
+          "speed": 29.53938423003703,
+          "hp": 100,
+          "y": 11.879249572753906,
+          "lateral": 1.9091339111328125
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 4.337283057521324,
+          "bestLap": null,
+          "totalTime": 6.999999999999975,
+          "finished": false,
+          "progress": 137.72064385700423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 4.379012406493789,
+          "bestLap": null,
+          "totalTime": 6.999999999999975,
+          "finished": false,
+          "progress": 133.0009897439727
+        },
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 5.17719178305379,
+          "bestLap": null,
+          "totalTime": 6.999999999999975,
+          "finished": false,
+          "progress": 123.25049754908378
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 5.194417866628176,
+          "bestLap": null,
+          "totalTime": 6.999999999999975,
+          "finished": false,
+          "progress": 122.46651750471028
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 3.4156961078497226,
+          "bestLap": null,
+          "totalTime": 6.999999999999975,
+          "finished": false,
+          "progress": 91.47553722876319
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 3.47937052859938,
+          "bestLap": null,
+          "totalTime": 6.999999999999975,
+          "finished": false,
+          "progress": 90.37744596423272
+        }
+      ],
+      "maxLateral": 5.793792724609375,
+      "recoveries": 0
+    },
+    {
+      "phase": "racing",
+      "elapsed": 17.000000000000313,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 519.1571841570981,
+          "speed": 39.596551000408084,
+          "hp": 100,
+          "y": 11.980293273925781,
+          "lateral": -0.9844797530861058
+        },
+        {
+          "id": "ai-2",
+          "s": 429.67476280410165,
+          "speed": 38.44906042507861,
+          "hp": 100,
+          "y": 11.646706581115723,
+          "lateral": -1.20863786341521
+        },
+        {
+          "id": "ai-3",
+          "s": 489.07004930795847,
+          "speed": 37.18662264100975,
+          "hp": 100,
+          "y": 11.683483123779297,
+          "lateral": 2.2571679047448128
+        },
+        {
+          "id": "ai-4",
+          "s": 453.7125153110969,
+          "speed": 16.835589909991036,
+          "hp": 100,
+          "y": 11.621994018554688,
+          "lateral": 5.822989734053808
+        },
+        {
+          "id": "ai-5",
+          "s": 446.53941124913854,
+          "speed": 35.59253407630743,
+          "hp": 100,
+          "y": 11.612724304199219,
+          "lateral": -4.90649430786117
+        },
+        {
+          "id": "player",
+          "s": 407.01536729410554,
+          "speed": 2.6066321182427004,
+          "hp": 94.55511729902756,
+          "y": 12.911710739135742,
+          "lateral": 9.32654543713262
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 15.177191783054127,
+          "bestLap": null,
+          "totalTime": 17.000000000000313,
+          "finished": false,
+          "progress": 519.1571841570981
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 14.337283057521661,
+          "bestLap": null,
+          "totalTime": 17.000000000000313,
+          "finished": false,
+          "progress": 489.07004930795847
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 14.379012406494127,
+          "bestLap": null,
+          "totalTime": 17.000000000000313,
+          "finished": false,
+          "progress": 453.7125153110969
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 13.41569610785006,
+          "bestLap": null,
+          "totalTime": 17.000000000000313,
+          "finished": false,
+          "progress": 446.53941124913854
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 15.194417866628513,
+          "bestLap": null,
+          "totalTime": 17.000000000000313,
+          "finished": false,
+          "progress": 429.67476280410165
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 13.479370528599718,
+          "bestLap": null,
+          "totalTime": 17.000000000000313,
+          "finished": false,
+          "progress": 407.01536729410554
+        }
+      ],
+      "maxLateral": 9.354537980523006,
+      "recoveries": 0
+    },
+    {
+      "phase": "racing",
+      "elapsed": 26.999999999999744,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 773.3924705889194,
+          "speed": 26.94224772019308,
+          "hp": 100,
+          "y": 22.69072723388672,
+          "lateral": -1.0988688450379123
+        },
+        {
+          "id": "ai-2",
+          "s": 520.2333975304236,
+          "speed": 7.743175501709907e-8,
+          "hp": 97.26365216960895,
+          "y": 12.93974781036377,
+          "lateral": -3.2621644351652073
+        },
+        {
+          "id": "ai-3",
+          "s": 740.039654841963,
+          "speed": 19.695232627555292,
+          "hp": 100,
+          "y": 19.920303344726562,
+          "lateral": 1.9614704580702889
+        },
+        {
+          "id": "ai-4",
+          "s": 696.4682064902727,
+          "speed": 24.275300603427823,
+          "hp": 100,
+          "y": 17.17657470703125,
+          "lateral": 3.795433104014957
+        },
+        {
+          "id": "ai-5",
+          "s": 718.9238029378735,
+          "speed": 18.442840718526615,
+          "hp": 100,
+          "y": 18.358076095581055,
+          "lateral": -2.210798452787853
+        },
+        {
+          "id": "player",
+          "s": 457.95687347728153,
+          "speed": 29.772942344820404,
+          "hp": 100,
+          "y": 11.611371040344238,
+          "lateral": -0.0366362380908355
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 25.17719178305356,
+          "bestLap": null,
+          "totalTime": 26.999999999999744,
+          "finished": false,
+          "progress": 773.3924705889194
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 24.337283057521095,
+          "bestLap": null,
+          "totalTime": 26.999999999999744,
+          "finished": false,
+          "progress": 740.039654841963
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 23.41569610784949,
+          "bestLap": null,
+          "totalTime": 26.999999999999744,
+          "finished": false,
+          "progress": 718.9238029378735
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 24.37901240649356,
+          "bestLap": null,
+          "totalTime": 26.999999999999744,
+          "finished": false,
+          "progress": 696.4682064902727
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 25.194417866627944,
+          "bestLap": null,
+          "totalTime": 26.999999999999744,
+          "finished": false,
+          "progress": 520.2333975304236
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 23.479370528599148,
+          "bestLap": null,
+          "totalTime": 26.999999999999744,
+          "finished": false,
+          "progress": 47.66221817984706
+        }
+      ],
+      "maxLateral": 9.347902095860125,
+      "recoveries": 1
+    },
+    {
+      "phase": "racing",
+      "elapsed": 36.999999999999176,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1007.8603562739581,
+          "speed": 22.197006807607746,
+          "hp": 100,
+          "y": 34.74398422241211,
+          "lateral": -0.9668540193208192
+        },
+        {
+          "id": "ai-2",
+          "s": 706.1920904490707,
+          "speed": 22.21204284317551,
+          "hp": 100,
+          "y": 17.64234733581543,
+          "lateral": 0.9976610453288547
+        },
+        {
+          "id": "ai-3",
+          "s": 955.6161761379894,
+          "speed": 26.855552585958563,
+          "hp": 100,
+          "y": 32.96824645996094,
+          "lateral": -1.2819107977167172
+        },
+        {
+          "id": "ai-4",
+          "s": 913.5689188885553,
+          "speed": 17.360426610496052,
+          "hp": 100,
+          "y": 31.056861877441406,
+          "lateral": 4.9684757698001905
+        },
+        {
+          "id": "ai-5",
+          "s": 935.0701926319557,
+          "speed": 18.700207349324565,
+          "hp": 100,
+          "y": 32.12593078613281,
+          "lateral": 1.364524136443233
+        },
+        {
+          "id": "player",
+          "s": 526.302220417283,
+          "speed": -0.0000011764855222135144,
+          "hp": 78.01709689438135,
+          "y": 12.990373611450195,
+          "lateral": -11.068239684534687
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 35.17719178305299,
+          "bestLap": null,
+          "totalTime": 36.999999999999176,
+          "finished": false,
+          "progress": 1007.8603562739581
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 34.33728305752052,
+          "bestLap": null,
+          "totalTime": 36.999999999999176,
+          "finished": false,
+          "progress": 955.6161761379894
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 33.41569610784892,
+          "bestLap": null,
+          "totalTime": 36.999999999999176,
+          "finished": false,
+          "progress": 935.0701926319557
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 34.37901240649299,
+          "bestLap": null,
+          "totalTime": 36.999999999999176,
+          "finished": false,
+          "progress": 913.5689188885553
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 35.194417866627376,
+          "bestLap": null,
+          "totalTime": 36.999999999999176,
+          "finished": false,
+          "progress": 185.9586929186471
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 33.47937052859858,
+          "bestLap": null,
+          "totalTime": 36.999999999999176,
+          "finished": false,
+          "progress": 116.00756511984855
+        }
+      ],
+      "maxLateral": 11.068239684534687,
+      "recoveries": 1
+    },
+    {
+      "phase": "racing",
+      "elapsed": 47.01666666666527,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1210.1410907477048,
+          "speed": 31.002406725325187,
+          "hp": 100,
+          "y": 39.88785171508789,
+          "lateral": -1.0497406261328674
+        },
+        {
+          "id": "ai-2",
+          "s": 927.6532591952837,
+          "speed": 16.751576009737047,
+          "hp": 100,
+          "y": 31.75394058227539,
+          "lateral": 1.776310582282934
+        },
+        {
+          "id": "ai-3",
+          "s": 1152.4368821848498,
+          "speed": 13.723372789330085,
+          "hp": 100,
+          "y": 40.86978530883789,
+          "lateral": -1.5249916678103126
+        },
+        {
+          "id": "ai-4",
+          "s": 1133.2583349634097,
+          "speed": 15.603543573616397,
+          "hp": 100,
+          "y": 40.374412536621094,
+          "lateral": 2.9847066233593504
+        },
+        {
+          "id": "ai-5",
+          "s": 1133.4060483255857,
+          "speed": 14.2888565967496,
+          "hp": 100,
+          "y": 40.3768196105957,
+          "lateral": -4.0993483518840925
+        },
+        {
+          "id": "player",
+          "s": 722.3439209019784,
+          "speed": 19.661270241360782,
+          "hp": 100,
+          "y": 18.57785987854004,
+          "lateral": -0.44309666054082353
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 45.19385844971909,
+          "bestLap": null,
+          "totalTime": 47.01666666666527,
+          "finished": false,
+          "progress": 1210.1410907477048
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 44.35394972418662,
+          "bestLap": null,
+          "totalTime": 47.01666666666527,
+          "finished": false,
+          "progress": 1152.4368821848498
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 43.43236277451502,
+          "bestLap": null,
+          "totalTime": 47.01666666666527,
+          "finished": false,
+          "progress": 1133.4060483255857
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 44.39567907315909,
+          "bestLap": null,
+          "totalTime": 47.01666666666527,
+          "finished": false,
+          "progress": 1133.2583349634097
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 45.21108453329347,
+          "bestLap": null,
+          "totalTime": 47.01666666666527,
+          "finished": false,
+          "progress": 407.41986166486004
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 43.49603719526468,
+          "bestLap": null,
+          "totalTime": 47.01666666666527,
+          "finished": false,
+          "progress": 196.0417004846954
+        }
+      ],
+      "maxLateral": 11.068239684534687,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 57.016666666664705,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1552.4470075598156,
+          "speed": 21.356513653045006,
+          "hp": 100,
+          "y": 27.70949363708496,
+          "lateral": -1.4418680129960288
+        },
+        {
+          "id": "ai-2",
+          "s": 1142.6194195477583,
+          "speed": 14.105803185536935,
+          "hp": 100,
+          "y": 40.66476821899414,
+          "lateral": 0.36796087676771333
+        },
+        {
+          "id": "ai-3",
+          "s": 1461.8184166199885,
+          "speed": 37.24363930034476,
+          "hp": 100,
+          "y": 31.514122009277344,
+          "lateral": -1.1595305273793022
+        },
+        {
+          "id": "ai-4",
+          "s": 1397.1478413776376,
+          "speed": 36.5360378382122,
+          "hp": 100,
+          "y": 33.980159759521484,
+          "lateral": 2.2624602216694845
+        },
+        {
+          "id": "ai-5",
+          "s": 1418.1196295475997,
+          "speed": 35.05592239456496,
+          "hp": 100,
+          "y": 33.253692626953125,
+          "lateral": -4.999809898325744
+        },
+        {
+          "id": "player",
+          "s": 952.143533280896,
+          "speed": 26.203455661135013,
+          "hp": 100,
+          "y": 32.838470458984375,
+          "lateral": -0.1252583641380529
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 55.19385844971852,
+          "bestLap": null,
+          "totalTime": 57.016666666664705,
+          "finished": false,
+          "progress": 1552.4470075598156
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 54.35394972418605,
+          "bestLap": null,
+          "totalTime": 57.016666666664705,
+          "finished": false,
+          "progress": 1461.8184166199885
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 53.43236277451445,
+          "bestLap": null,
+          "totalTime": 57.016666666664705,
+          "finished": false,
+          "progress": 1418.1196295475997
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 54.39567907315852,
+          "bestLap": null,
+          "totalTime": 57.016666666664705,
+          "finished": false,
+          "progress": 1397.1478413776376
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 55.211084533292905,
+          "bestLap": null,
+          "totalTime": 57.016666666664705,
+          "finished": false,
+          "progress": 622.3860220173347
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 53.49603719526411,
+          "bestLap": null,
+          "totalTime": 57.016666666664705,
+          "finished": false,
+          "progress": 425.841312863613
+        }
+      ],
+      "maxLateral": 5.652992440408361,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 67.01666666666414,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1759.648271771929,
+          "speed": 26.64102034770866,
+          "hp": 100,
+          "y": 22.009784698486328,
+          "lateral": -1.1369108137004948
+        },
+        {
+          "id": "ai-2",
+          "s": 1435.612226983627,
+          "speed": 36.8718766209597,
+          "hp": 100,
+          "y": 32.58209991455078,
+          "lateral": 1.078681076387017
+        },
+        {
+          "id": "ai-3",
+          "s": 1680.899928931619,
+          "speed": 15.4750605480595,
+          "hp": 100,
+          "y": 24.742630004882812,
+          "lateral": -0.7217720964952075
+        },
+        {
+          "id": "ai-4",
+          "s": 1649.9665973792135,
+          "speed": 17.200155994827547,
+          "hp": 100,
+          "y": 25.508880615234375,
+          "lateral": 3.757091299310425
+        },
+        {
+          "id": "ai-5",
+          "s": 1663.875551242807,
+          "speed": 13.680899984770832,
+          "hp": 100,
+          "y": 25.24720001220703,
+          "lateral": -3.0555388531612198
+        },
+        {
+          "id": "player",
+          "s": 1162.8280000579998,
+          "speed": 18.42613368972324,
+          "hp": 100,
+          "y": 40.915260314941406,
+          "lateral": -0.22700288615609365
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 65.19385844971795,
+          "bestLap": null,
+          "totalTime": 67.01666666666414,
+          "finished": false,
+          "progress": 1759.648271771929
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 64.35394972418548,
+          "bestLap": null,
+          "totalTime": 67.01666666666414,
+          "finished": false,
+          "progress": 1680.899928931619
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 63.432362774513884,
+          "bestLap": null,
+          "totalTime": 67.01666666666414,
+          "finished": false,
+          "progress": 1663.875551242807
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 64.39567907315795,
+          "bestLap": null,
+          "totalTime": 67.01666666666414,
+          "finished": false,
+          "progress": 1649.9665973792135
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 65.21108453329234,
+          "bestLap": null,
+          "totalTime": 67.01666666666414,
+          "finished": false,
+          "progress": 915.3788294532033
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 63.49603719526354,
+          "bestLap": null,
+          "totalTime": 67.01666666666414,
+          "finished": false,
+          "progress": 636.5257796407168
+        }
+      ],
+      "maxLateral": 5.974976007690452,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 77.01666666666357,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1992.5948440636485,
+          "speed": 32.34124212440709,
+          "hp": 100,
+          "y": 16.66748046875,
+          "lateral": -1.1769627368745343
+        },
+        {
+          "id": "ai-2",
+          "s": 1671.7147559033938,
+          "speed": 13.870787224114071,
+          "hp": 100,
+          "y": 25.04500389099121,
+          "lateral": 2.1410172008338346
+        },
+        {
+          "id": "ai-3",
+          "s": 1909.9352950861594,
+          "speed": 15.859851497475072,
+          "hp": 100,
+          "y": 19.18719482421875,
+          "lateral": -1.8670164672927543
+        },
+        {
+          "id": "ai-4",
+          "s": 1869.402684534086,
+          "speed": 26.356802184583763,
+          "hp": 100,
+          "y": 19.773422241210938,
+          "lateral": 1.3312216615840915
+        },
+        {
+          "id": "ai-5",
+          "s": 1872.9187332345655,
+          "speed": 25.393990228350212,
+          "hp": 100,
+          "y": 19.735872268676758,
+          "lateral": -5.434269117504019
+        },
+        {
+          "id": "player",
+          "s": 1505.138890549958,
+          "speed": 33.25007985317955,
+          "hp": 100,
+          "y": 29.685218811035156,
+          "lateral": -0.048461287948257555
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 75.19385844971738,
+          "bestLap": null,
+          "totalTime": 77.01666666666357,
+          "finished": false,
+          "progress": 1992.5948440636485
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 74.35394972418491,
+          "bestLap": null,
+          "totalTime": 77.01666666666357,
+          "finished": false,
+          "progress": 1909.9352950861594
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 73.43236277451331,
+          "bestLap": null,
+          "totalTime": 77.01666666666357,
+          "finished": false,
+          "progress": 1872.9187332345655
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 74.39567907315738,
+          "bestLap": null,
+          "totalTime": 77.01666666666357,
+          "finished": false,
+          "progress": 1869.402684534086
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 75.21108453329177,
+          "bestLap": null,
+          "totalTime": 77.01666666666357,
+          "finished": false,
+          "progress": 1151.4813583729701
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 73.49603719526297,
+          "bestLap": null,
+          "totalTime": 77.01666666666357,
+          "finished": false,
+          "progress": 978.836670132675
+        }
+      ],
+      "maxLateral": 5.434269117504019,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 87.016666666663,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2252.1938259188873,
+          "speed": 26.499978744342936,
+          "hp": 100,
+          "y": 11.747943878173828,
+          "lateral": -0.756386288246977
+        },
+        {
+          "id": "ai-2",
+          "s": 1903.7807324363475,
+          "speed": 17.009485174424775,
+          "hp": 100,
+          "y": 19.310266494750977,
+          "lateral": 0.5503184580215656
+        },
+        {
+          "id": "ai-3",
+          "s": 2165.6514303662216,
+          "speed": 18.440954973630834,
+          "hp": 100,
+          "y": 11.993258476257324,
+          "lateral": -1.436924566573449
+        },
+        {
+          "id": "ai-4",
+          "s": 2076.509801407623,
+          "speed": 26.833838689640263,
+          "hp": 100,
+          "y": 13.97957706451416,
+          "lateral": 2.4148489842655176
+        },
+        {
+          "id": "ai-5",
+          "s": 2107.6772603693253,
+          "speed": 29.45632563209314,
+          "hp": 100,
+          "y": 13.158403396606445,
+          "lateral": -1.1404725711341555
+        },
+        {
+          "id": "player",
+          "s": 1714.4341310233103,
+          "speed": 28.743177938917366,
+          "hp": 100,
+          "y": 23.551246643066406,
+          "lateral": -0.2845468715574095
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 85.19385844971681,
+          "bestLap": null,
+          "totalTime": 87.016666666663,
+          "finished": false,
+          "progress": 2252.1938259188873
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 84.35394972418435,
+          "bestLap": null,
+          "totalTime": 87.016666666663,
+          "finished": false,
+          "progress": 2165.6514303662216
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 83.43236277451274,
+          "bestLap": null,
+          "totalTime": 87.016666666663,
+          "finished": false,
+          "progress": 2107.6772603693253
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 84.39567907315681,
+          "bestLap": null,
+          "totalTime": 87.016666666663,
+          "finished": false,
+          "progress": 2076.509801407623
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 85.2110845332912,
+          "bestLap": null,
+          "totalTime": 87.016666666663,
+          "finished": false,
+          "progress": 1383.547334905924
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 83.4960371952624,
+          "bestLap": null,
+          "totalTime": 87.016666666663,
+          "finished": false,
+          "progress": 1188.1319106060273
+        }
+      ],
+      "maxLateral": 5.942527346943284,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 97.01666666666243,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2466.5846220084895,
+          "speed": 23.36967093456022,
+          "hp": 100,
+          "y": 11.8837890625,
+          "lateral": -1.3132963820386383
+        },
+        {
+          "id": "ai-2",
+          "s": 2156.4564507869472,
+          "speed": 21.44277570907046,
+          "hp": 100,
+          "y": 12.141375541687012,
+          "lateral": 1.0091078376331233
+        },
+        {
+          "id": "ai-3",
+          "s": 2386.359780327867,
+          "speed": 18.356589888959636,
+          "hp": 100,
+          "y": 11.887495040893555,
+          "lateral": -1.7210952571350946
+        },
+        {
+          "id": "ai-4",
+          "s": 2302.8769117001775,
+          "speed": 16.041789754092978,
+          "hp": 100,
+          "y": 11.889252662658691,
+          "lateral": 3.0207452657095946
+        },
+        {
+          "id": "ai-5",
+          "s": 2321.294181715215,
+          "speed": 21.190198856577492,
+          "hp": 100,
+          "y": 11.886574745178223,
+          "lateral": -1.1616829667414008
+        },
+        {
+          "id": "player",
+          "s": 1949.9077725844827,
+          "speed": 28.012549608044505,
+          "hp": 100,
+          "y": 18.03960418701172,
+          "lateral": 0.20810896368963233
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 95.19385844971625,
+          "bestLap": null,
+          "totalTime": 97.01666666666243,
+          "finished": false,
+          "progress": 2466.5846220084895
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 94.35394972418378,
+          "bestLap": null,
+          "totalTime": 97.01666666666243,
+          "finished": false,
+          "progress": 2386.359780327867
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 93.43236277451217,
+          "bestLap": null,
+          "totalTime": 97.01666666666243,
+          "finished": false,
+          "progress": 2321.294181715215
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 94.39567907315624,
+          "bestLap": null,
+          "totalTime": 97.01666666666243,
+          "finished": false,
+          "progress": 2302.8769117001775
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 95.21108453329063,
+          "bestLap": null,
+          "totalTime": 97.01666666666243,
+          "finished": false,
+          "progress": 1636.2230532565236
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 93.49603719526183,
+          "bestLap": null,
+          "totalTime": 97.01666666666243,
+          "finished": false,
+          "progress": 1423.6055521671997
+        }
+      ],
+      "maxLateral": 4.8096243670910965,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 107.01666666666186,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 198.49379129858607,
+          "speed": 39.65442057231672,
+          "hp": 100,
+          "y": 11.866697311401367,
+          "lateral": -1.17828369140625
+        },
+        {
+          "id": "ai-2",
+          "s": 2380.887212816352,
+          "speed": 20.4569603135966,
+          "hp": 100,
+          "y": 11.886066436767578,
+          "lateral": 0.6838532383796445
+        },
+        {
+          "id": "ai-3",
+          "s": 36.75978536932598,
+          "speed": 37.15646604827883,
+          "hp": 100,
+          "y": 11.870006561279297,
+          "lateral": -1.331329345703125
+        },
+        {
+          "id": "ai-4",
+          "s": 2506.379321138771,
+          "speed": 19.046251668520764,
+          "hp": 100,
+          "y": 11.887781143188477,
+          "lateral": 1.9737876178276892
+        },
+        {
+          "id": "ai-5",
+          "s": 2534.666496146535,
+          "speed": 28.33740853029577,
+          "hp": 100,
+          "y": 11.880699157714844,
+          "lateral": -0.916692962141429
+        },
+        {
+          "id": "player",
+          "s": 2215.364056304441,
+          "speed": 29.094686419089783,
+          "hp": 100,
+          "y": 11.657506942749023,
+          "lateral": 0.2738098043327022
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 5.021496900565239,
+          "bestLap": 100.17236154915044,
+          "totalTime": 107.01666666666186,
+          "finished": false,
+          "progress": 2796.7933247243936
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 0.9963329700532171,
+          "bestLap": 103.35761675412999,
+          "totalTime": 107.01666666666186,
+          "finished": false,
+          "progress": 2635.0593187951335
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 103.4323627745116,
+          "bestLap": null,
+          "totalTime": 107.01666666666186,
+          "finished": false,
+          "progress": 2534.666496146535
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 104.39567907315568,
+          "bestLap": null,
+          "totalTime": 107.01666666666186,
+          "finished": false,
+          "progress": 2506.379321138771
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 105.21108453329006,
+          "bestLap": null,
+          "totalTime": 107.01666666666186,
+          "finished": false,
+          "progress": 1860.6538152859284
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 103.49603719526127,
+          "bestLap": null,
+          "totalTime": 107.01666666666186,
+          "finished": false,
+          "progress": 1689.061835887158
+        }
+      ],
+      "maxLateral": 3.0149131904331283,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 117.0166666666613,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 586.967269010896,
+          "speed": 29.095030379026994,
+          "hp": 100,
+          "y": 13.263880729675293,
+          "lateral": -1.4415060178719648
+        },
+        {
+          "id": "ai-2",
+          "s": 22.888483819749126,
+          "speed": 38.14850062376587,
+          "hp": 100,
+          "y": 11.868772506713867,
+          "lateral": 0.9886016845703125
+        },
+        {
+          "id": "ai-3",
+          "s": 409.1916290120744,
+          "speed": 37.231852070929506,
+          "hp": 100,
+          "y": 11.716670989990234,
+          "lateral": -1.2263978580150001
+        },
+        {
+          "id": "ai-4",
+          "s": 251.57393653208965,
+          "speed": 36.400100432253595,
+          "hp": 100,
+          "y": 11.870941162109375,
+          "lateral": 2.42108154296875
+        },
+        {
+          "id": "ai-5",
+          "s": 288.2643181899616,
+          "speed": 35.58218764461072,
+          "hp": 100,
+          "y": 11.871950149536133,
+          "lateral": -1.1781158447265625
+        },
+        {
+          "id": "player",
+          "s": 2439.3552271162343,
+          "speed": 26.091752745222035,
+          "hp": 100,
+          "y": 11.882292747497559,
+          "lateral": 0.11391566415320949
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 15.02149690056467,
+          "bestLap": 100.17236154915044,
+          "totalTime": 117.0166666666613,
+          "finished": false,
+          "progress": 3185.2668024367035
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 10.996332970052649,
+          "bestLap": 103.35761675412999,
+          "totalTime": 117.0166666666613,
+          "finished": false,
+          "progress": 3007.491162437882
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 8.099155401143932,
+          "bestLap": 105.33320737336712,
+          "totalTime": 117.0166666666613,
+          "finished": false,
+          "progress": 2886.563851615769
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 6.912292789395835,
+          "bestLap": 107.48338628375927,
+          "totalTime": 117.0166666666613,
+          "finished": false,
+          "progress": 2849.873469957897
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 113.4960371952607,
+          "bestLap": null,
+          "totalTime": 117.0166666666613,
+          "finished": false,
+          "progress": 1913.0530066989513
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 0.6069866704807652,
+          "bestLap": null,
+          "totalTime": 117.0166666666613,
+          "finished": false,
+          "progress": 22.888483819749126
+        }
+      ],
+      "maxLateral": 3.1110835313712,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 127.01666666666073,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 816.4250129981319,
+          "speed": 18.33164842407568,
+          "hp": 100,
+          "y": 26.048555374145508,
+          "lateral": -1.647734649349109
+        },
+        {
+          "id": "ai-2",
+          "s": 407.5368881556342,
+          "speed": 38.45315710565365,
+          "hp": 100,
+          "y": 11.721097946166992,
+          "lateral": 1.1294087055623347
+        },
+        {
+          "id": "ai-3",
+          "s": 703.3168640046247,
+          "speed": 22.789147314183257,
+          "hp": 100,
+          "y": 17.499717712402344,
+          "lateral": -1.3296716598757248
+        },
+        {
+          "id": "ai-4",
+          "s": 603.7262528927704,
+          "speed": 24.15403793246315,
+          "hp": 100,
+          "y": 13.715983390808105,
+          "lateral": 1.744607375468325
+        },
+        {
+          "id": "ai-5",
+          "s": 622.2845194767342,
+          "speed": 18.635881773871002,
+          "hp": 100,
+          "y": 14.309179306030273,
+          "lateral": -1.659351000333679
+        },
+        {
+          "id": "player",
+          "s": 166.31312158210176,
+          "speed": 41.67243032943219,
+          "hp": 100,
+          "y": 11.863883018493652,
+          "lateral": 0.0004425048828125
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 25.021496900564102,
+          "bestLap": 100.17236154915044,
+          "totalTime": 127.01666666666073,
+          "finished": false,
+          "progress": 3414.7245464239395
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 20.99633297005208,
+          "bestLap": 103.35761675412999,
+          "totalTime": 127.01666666666073,
+          "finished": false,
+          "progress": 3301.6163974304322
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 18.099155401143364,
+          "bestLap": 105.33320737336712,
+          "totalTime": 127.01666666666073,
+          "finished": false,
+          "progress": 3220.5840529025418
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 16.912292789395266,
+          "bestLap": 107.48338628375927,
+          "totalTime": 127.01666666666073,
+          "finished": false,
+          "progress": 3202.025786318578
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 10.606986670480197,
+          "bestLap": null,
+          "totalTime": 127.01666666666073,
+          "finished": false,
+          "progress": 407.5368881556342
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 4.021149332563539,
+          "bestLap": null,
+          "totalTime": 127.01666666666073,
+          "finished": false,
+          "progress": 166.31312158210176
+        }
+      ],
+      "maxLateral": 2.6984739826952175,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 137.01666666666785,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1039.993937624763,
+          "speed": 14.337241568823318,
+          "hp": 100,
+          "y": 36.068485260009766,
+          "lateral": -0.4141478809145929
+        },
+        {
+          "id": "ai-2",
+          "s": 703.3592865433711,
+          "speed": 23.025982622146238,
+          "hp": 100,
+          "y": 17.500957489013672,
+          "lateral": 1.0308408843183707
+        },
+        {
+          "id": "ai-3",
+          "s": 924.8916586460969,
+          "speed": 16.638105070120623,
+          "hp": 100,
+          "y": 31.618635177612305,
+          "lateral": -0.5264701393945441
+        },
+        {
+          "id": "ai-4",
+          "s": 814.0271201478772,
+          "speed": 17.52307800953263,
+          "hp": 100,
+          "y": 25.878999710083008,
+          "lateral": 1.7441635585535598
+        },
+        {
+          "id": "ai-5",
+          "s": 835.9889307490794,
+          "speed": 22.028315361837496,
+          "hp": 100,
+          "y": 27.28272247314453,
+          "lateral": -1.2998349065618775
+        },
+        {
+          "id": "player",
+          "s": 575.9148459287057,
+          "speed": 31.87433747842249,
+          "hp": 100,
+          "y": 12.999846458435059,
+          "lateral": -0.21297296286442435
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 35.02149690057122,
+          "bestLap": 100.17236154915044,
+          "totalTime": 137.01666666666785,
+          "finished": false,
+          "progress": 3638.2934710505706
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 30.9963329700592,
+          "bestLap": 103.35761675412999,
+          "totalTime": 137.01666666666785,
+          "finished": false,
+          "progress": 3523.1911920719044
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 28.099155401150483,
+          "bestLap": 105.33320737336712,
+          "totalTime": 137.01666666666785,
+          "finished": false,
+          "progress": 3434.288464174887
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 26.912292789402386,
+          "bestLap": 107.48338628375927,
+          "totalTime": 137.01666666666785,
+          "finished": false,
+          "progress": 3412.326653573685
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 20.606986670487316,
+          "bestLap": null,
+          "totalTime": 137.01666666666785,
+          "finished": false,
+          "progress": 703.3592865433711
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 14.021149332570658,
+          "bestLap": null,
+          "totalTime": 137.01666666666785,
+          "finished": false,
+          "progress": 575.9148459287057
+        }
+      ],
+      "maxLateral": 2.5374850960831474,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 147.0166666666758,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1269.8024360101654,
+          "speed": 28.143521121185874,
+          "hp": 100,
+          "y": 37.84889221191406,
+          "lateral": -1.398529187676168
+        },
+        {
+          "id": "ai-2",
+          "s": 925.0315715556035,
+          "speed": 16.8923597962657,
+          "hp": 100,
+          "y": 31.626800537109375,
+          "lateral": 1.830837187140101
+        },
+        {
+          "id": "ai-3",
+          "s": 1136.4018217077273,
+          "speed": 14.935301693530501,
+          "hp": 100,
+          "y": 40.47834396362305,
+          "lateral": -1.8235181921479153
+        },
+        {
+          "id": "ai-4",
+          "s": 1037.904687763857,
+          "speed": 13.951475332562998,
+          "hp": 100,
+          "y": 35.964481353759766,
+          "lateral": 3.6989699630297967
+        },
+        {
+          "id": "ai-5",
+          "s": 1049.2830020033525,
+          "speed": 15.396106436595566,
+          "hp": 100,
+          "y": 36.552886962890625,
+          "lateral": -0.7239056382015099
+        },
+        {
+          "id": "player",
+          "s": 811.166097085355,
+          "speed": 19.112825907940532,
+          "hp": 100,
+          "y": 25.670711517333984,
+          "lateral": -0.2650170774472969
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 45.02149690057918,
+          "bestLap": 100.17236154915044,
+          "totalTime": 147.0166666666758,
+          "finished": false,
+          "progress": 3868.101969435973
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 40.99633297006716,
+          "bestLap": 103.35761675412999,
+          "totalTime": 147.0166666666758,
+          "finished": false,
+          "progress": 3734.701355133535
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 38.09915540115844,
+          "bestLap": 105.33320737336712,
+          "totalTime": 147.0166666666758,
+          "finished": false,
+          "progress": 3647.58253542916
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 36.912292789410344,
+          "bestLap": 107.48338628375927,
+          "totalTime": 147.0166666666758,
+          "finished": false,
+          "progress": 3636.2042211896646
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 30.606986670495274,
+          "bestLap": null,
+          "totalTime": 147.0166666666758,
+          "finished": false,
+          "progress": 925.0315715556035
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 24.021149332578617,
+          "bestLap": null,
+          "totalTime": 147.0166666666758,
+          "finished": false,
+          "progress": 811.166097085355
+        }
+      ],
+      "maxLateral": 3.6989699630297967,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 157.01666666668376,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1585.920919658428,
+          "speed": 16.47000435725328,
+          "hp": 100,
+          "y": 26.525588989257812,
+          "lateral": -1.7357367259812801
+        },
+        {
+          "id": "ai-2",
+          "s": 1140.5692977424696,
+          "speed": 14.34459848798861,
+          "hp": 100,
+          "y": 40.60650634765625,
+          "lateral": 0.4185319902043154
+        },
+        {
+          "id": "ai-3",
+          "s": 1422.231311599241,
+          "speed": 35.88358643277461,
+          "hp": 100,
+          "y": 33.10110855102539,
+          "lateral": -1.31521225356196
+        },
+        {
+          "id": "ai-4",
+          "s": 1249.6055375313008,
+          "speed": 29.334864806989387,
+          "hp": 100,
+          "y": 38.52857208251953,
+          "lateral": 2.2276880627834172
+        },
+        {
+          "id": "ai-5",
+          "s": 1276.9540032648301,
+          "speed": 26.68489453044095,
+          "hp": 100,
+          "y": 37.62620162963867,
+          "lateral": -1.3741220751706402
+        },
+        {
+          "id": "player",
+          "s": 1039.7484185493126,
+          "speed": 14.7706197582086,
+          "hp": 100,
+          "y": 36.05495834350586,
+          "lateral": 0.7778236156062965
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 55.02149690058714,
+          "bestLap": 100.17236154915044,
+          "totalTime": 157.01666666668376,
+          "finished": false,
+          "progress": 4184.2204530842355
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 50.996332970075116,
+          "bestLap": 103.35761675412999,
+          "totalTime": 157.01666666668376,
+          "finished": false,
+          "progress": 4020.5308450250486
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 48.0991554011664,
+          "bestLap": 105.33320737336712,
+          "totalTime": 157.01666666668376,
+          "finished": false,
+          "progress": 3875.2535366906377
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 46.9122927894183,
+          "bestLap": 107.48338628375927,
+          "totalTime": 157.01666666668376,
+          "finished": false,
+          "progress": 3847.9050709571084
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 40.60698667050323,
+          "bestLap": null,
+          "totalTime": 157.01666666668376,
+          "finished": false,
+          "progress": 1140.5692977424696
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 34.021149332586575,
+          "bestLap": null,
+          "totalTime": 157.01666666668376,
+          "finished": false,
+          "progress": 1039.7484185493126
+        }
+      ],
+      "maxLateral": 3.7367152268539536,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 167.01666666669172,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1799.0130266710485,
+          "speed": 17.409915154731756,
+          "hp": 100,
+          "y": 20.816192626953125,
+          "lateral": -0.5628070493881119
+        },
+        {
+          "id": "ai-2",
+          "s": 1430.2838182797732,
+          "speed": 36.380344892645596,
+          "hp": 100,
+          "y": 32.792457580566406,
+          "lateral": 1.0514128391960427
+        },
+        {
+          "id": "ai-3",
+          "s": 1665.9886275833778,
+          "speed": 13.9589178086422,
+          "hp": 100,
+          "y": 25.197721481323242,
+          "lateral": -0.2452262645642224
+        },
+        {
+          "id": "ai-4",
+          "s": 1564.1752892915465,
+          "speed": 16.409758335364778,
+          "hp": 100,
+          "y": 27.252281188964844,
+          "lateral": 1.6925919235138005
+        },
+        {
+          "id": "ai-5",
+          "s": 1580.5648227067613,
+          "speed": 14.834910616098995,
+          "hp": 100,
+          "y": 26.675363540649414,
+          "lateral": -1.8613996860203375
+        },
+        {
+          "id": "player",
+          "s": 1272.6086673715017,
+          "speed": 28.727870667757756,
+          "hp": 100,
+          "y": 37.759883880615234,
+          "lateral": -0.22273445472922132
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 65.0214969005951,
+          "bestLap": 100.17236154915044,
+          "totalTime": 167.01666666669172,
+          "finished": false,
+          "progress": 4397.312560096856
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 60.996332970083074,
+          "bestLap": 103.35761675412999,
+          "totalTime": 167.01666666669172,
+          "finished": false,
+          "progress": 4264.288161009185
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 58.09915540117436,
+          "bestLap": 105.33320737336712,
+          "totalTime": 167.01666666669172,
+          "finished": false,
+          "progress": 4178.864356132569
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 56.91229278942626,
+          "bestLap": 107.48338628375927,
+          "totalTime": 167.01666666669172,
+          "finished": false,
+          "progress": 4162.474822717354
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 50.60698667051119,
+          "bestLap": null,
+          "totalTime": 167.01666666669172,
+          "finished": false,
+          "progress": 1430.2838182797732
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 44.02114933259453,
+          "bestLap": null,
+          "totalTime": 167.01666666669172,
+          "finished": false,
+          "progress": 1272.6086673715017
+        }
+      ],
+      "maxLateral": 2.607309762194368,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 177.01666666669968,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2043.8943721022397,
+          "speed": 22.248117947563912,
+          "hp": 100,
+          "y": 14.983926773071289,
+          "lateral": -1.5890308534356774
+        },
+        {
+          "id": "ai-2",
+          "s": 1669.5132188805155,
+          "speed": 13.900854629332684,
+          "hp": 100,
+          "y": 25.107402801513672,
+          "lateral": 2.150938026528323
+        },
+        {
+          "id": "ai-3",
+          "s": 1890.2002323936022,
+          "speed": 21.202053720547667,
+          "hp": 100,
+          "y": 19.525840759277344,
+          "lateral": -1.6481856512297477
+        },
+        {
+          "id": "ai-4",
+          "s": 1773.3173778068294,
+          "speed": 22.455482623764826,
+          "hp": 100,
+          "y": 21.573383331298828,
+          "lateral": 2.6629536583873517
+        },
+        {
+          "id": "ai-5",
+          "s": 1787.69112530026,
+          "speed": 17.40547498486828,
+          "hp": 100,
+          "y": 21.136430740356445,
+          "lateral": -0.9174856039494728
+        },
+        {
+          "id": "player",
+          "s": 1590.109200241569,
+          "speed": 18.084945366787462,
+          "hp": 100,
+          "y": 26.42140007019043,
+          "lateral": -0.3967811819078403
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 75.02149690060305,
+          "bestLap": 100.17236154915044,
+          "totalTime": 177.01666666669968,
+          "finished": false,
+          "progress": 4642.193905528047
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 70.99633297009103,
+          "bestLap": 103.35761675412999,
+          "totalTime": 177.01666666669968,
+          "finished": false,
+          "progress": 4488.49976581941
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 68.09915540118232,
+          "bestLap": 105.33320737336712,
+          "totalTime": 177.01666666669968,
+          "finished": false,
+          "progress": 4385.9906587260675
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 66.91229278943422,
+          "bestLap": 107.48338628375927,
+          "totalTime": 177.01666666669968,
+          "finished": false,
+          "progress": 4371.616911232637
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 60.60698667051915,
+          "bestLap": null,
+          "totalTime": 177.01666666669968,
+          "finished": false,
+          "progress": 1669.5132188805155
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 54.02114933260249,
+          "bestLap": null,
+          "totalTime": 177.01666666669968,
+          "finished": false,
+          "progress": 1590.109200241569
+        }
+      ],
+      "maxLateral": 4.1871328077292915,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 187.01666666670764,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2291.2235884260836,
+          "speed": 16.759210717693353,
+          "hp": 100,
+          "y": 11.88426399230957,
+          "lateral": -0.46809127562721475
+        },
+        {
+          "id": "ai-2",
+          "s": 1901.2330890516605,
+          "speed": 17.822249085656214,
+          "hp": 100,
+          "y": 19.3555908203125,
+          "lateral": 0.581971949882018
+        },
+        {
+          "id": "ai-3",
+          "s": 2142.2358664921876,
+          "speed": 25.375863853163477,
+          "hp": 100,
+          "y": 12.401421546936035,
+          "lateral": -1.2670240257412493
+        },
+        {
+          "id": "ai-4",
+          "s": 1995.04716950717,
+          "speed": 31.183703159453266,
+          "hp": 100,
+          "y": 16.588428497314453,
+          "lateral": 2.4156082290091287
+        },
+        {
+          "id": "ai-5",
+          "s": 2017.969091732255,
+          "speed": 26.118012547868652,
+          "hp": 100,
+          "y": 15.840555191040039,
+          "lateral": -1.3527282639928577
+        },
+        {
+          "id": "player",
+          "s": 1808.2660228090917,
+          "speed": 18.69189340288176,
+          "hp": 100,
+          "y": 20.594572067260742,
+          "lateral": 0.5036094074738755
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 85.02149690061101,
+          "bestLap": 100.17236154915044,
+          "totalTime": 187.01666666670764,
+          "finished": false,
+          "progress": 4889.523121851891
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 80.99633297009899,
+          "bestLap": 103.35761675412999,
+          "totalTime": 187.01666666670764,
+          "finished": false,
+          "progress": 4740.535399917995
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 78.09915540119027,
+          "bestLap": 105.33320737336712,
+          "totalTime": 187.01666666670764,
+          "finished": false,
+          "progress": 4616.268625158063
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 76.91229278944218,
+          "bestLap": 107.48338628375927,
+          "totalTime": 187.01666666670764,
+          "finished": false,
+          "progress": 4593.346702932978
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 70.6069866705271,
+          "bestLap": null,
+          "totalTime": 187.01666666670764,
+          "finished": false,
+          "progress": 1901.2330890516605
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 64.02114933261045,
+          "bestLap": null,
+          "totalTime": 187.01666666670764,
+          "finished": false,
+          "progress": 1808.2660228090917
+        }
+      ],
+      "maxLateral": 3.456921957579034,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 197.0166666667156,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2504.510872035612,
+          "speed": 19.281339303646703,
+          "hp": 100,
+          "y": 11.887632369995117,
+          "lateral": -1.512964932948792
+        },
+        {
+          "id": "ai-2",
+          "s": 2153.2436468452115,
+          "speed": 22.301526443765837,
+          "hp": 100,
+          "y": 12.196869850158691,
+          "lateral": 1.0303376692858426
+        },
+        {
+          "id": "ai-3",
+          "s": 2362.7406031149876,
+          "speed": 25.470617795532853,
+          "hp": 100,
+          "y": 11.882012367248535,
+          "lateral": -1.5782331808395786
+        },
+        {
+          "id": "ai-4",
+          "s": 2237.3642989518567,
+          "speed": 29.117613350310748,
+          "hp": 100,
+          "y": 11.69551944732666,
+          "lateral": 3.18933101548573
+        },
+        {
+          "id": "ai-5",
+          "s": 2263.140615497595,
+          "speed": 22.739557548742546,
+          "hp": 100,
+          "y": 11.793067932128906,
+          "lateral": -0.7352735235480947
+        },
+        {
+          "id": "player",
+          "s": 2058.5718894433803,
+          "speed": 23.885501459943235,
+          "hp": 100,
+          "y": 14.511438369750977,
+          "lateral": -0.25498346333845784
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 95.02149690061897,
+          "bestLap": 100.17236154915044,
+          "totalTime": 197.0166666667156,
+          "finished": false,
+          "progress": 5102.81040546142
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 90.99633297010695,
+          "bestLap": 103.35761675412999,
+          "totalTime": 197.0166666667156,
+          "finished": false,
+          "progress": 4961.040136540795
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 88.09915540119823,
+          "bestLap": 105.33320737336712,
+          "totalTime": 197.0166666667156,
+          "finished": false,
+          "progress": 4861.440148923402
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 86.91229278945013,
+          "bestLap": 107.48338628375927,
+          "totalTime": 197.0166666667156,
+          "finished": false,
+          "progress": 4835.663832377664
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 80.60698667053506,
+          "bestLap": null,
+          "totalTime": 197.0166666667156,
+          "finished": false,
+          "progress": 2153.2436468452115
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 74.0211493326184,
+          "bestLap": null,
+          "totalTime": 197.0166666667156,
+          "finished": false,
+          "progress": 2058.5718894433803
+        }
+      ],
+      "maxLateral": 3.18933101548573,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 207.01666666672355,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 274.0715456127,
+          "speed": 39.6544244001357,
+          "hp": 100,
+          "y": 11.866697311401367,
+          "lateral": -1.17828369140625
+        },
+        {
+          "id": "ai-2",
+          "s": 2377.830490578074,
+          "speed": 21.43130436745061,
+          "hp": 100,
+          "y": 11.885337829589844,
+          "lateral": 0.7092788425555159
+        },
+        {
+          "id": "ai-3",
+          "s": 2595.696358221384,
+          "speed": 35.944449774723225,
+          "hp": 100,
+          "y": 11.871467590332031,
+          "lateral": -0.9742815689384373
+        },
+        {
+          "id": "ai-4",
+          "s": 2444.6263058508275,
+          "speed": 24.920918455678414,
+          "hp": 100,
+          "y": 11.883149147033691,
+          "lateral": 2.538947605253658
+        },
+        {
+          "id": "ai-5",
+          "s": 2466.4845010615218,
+          "speed": 22.51670618419454,
+          "hp": 100,
+          "y": 11.88458251953125,
+          "lateral": -1.3233560438278151
+        },
+        {
+          "id": "player",
+          "s": 2304.7487880358767,
+          "speed": 17.461556863698622,
+          "hp": 100,
+          "y": 11.88852310180664,
+          "lateral": 0.5102449886768362
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 6.9257593982848675,
+          "bestLap": 98.09573750234206,
+          "totalTime": 207.01666666672355,
+          "finished": false,
+          "progress": 5470.670612464315
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 100.9963329701149,
+          "bestLap": 103.35761675412999,
+          "totalTime": 207.01666666672355,
+          "finished": false,
+          "progress": 5193.9958916471915
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 98.09915540120619,
+          "bestLap": 105.33320737336712,
+          "totalTime": 207.01666666672355,
+          "finished": false,
+          "progress": 5064.784034487329
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 96.91229278945809,
+          "bestLap": 107.48338628375927,
+          "totalTime": 207.01666666672355,
+          "finished": false,
+          "progress": 5042.925839276635
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 90.60698667054302,
+          "bestLap": null,
+          "totalTime": 207.01666666672355,
+          "finished": false,
+          "progress": 2377.830490578074
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 84.02114933262636,
+          "bestLap": null,
+          "totalTime": 207.01666666672355,
+          "finished": false,
+          "progress": 2304.7487880358767
+        }
+      ],
+      "maxLateral": 3.724105368279409,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 217.0166666667315,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 631.449847267706,
+          "speed": 18.823774242075178,
+          "hp": 100,
+          "y": 14.645193099975586,
+          "lateral": -1.7577907540060522
+        },
+        {
+          "id": "ai-2",
+          "s": 17.286571561014625,
+          "speed": 37.99844791917115,
+          "hp": 100,
+          "y": 11.869091033935547,
+          "lateral": 1.0082550048828125
+        },
+        {
+          "id": "ai-3",
+          "s": 369.3841931171737,
+          "speed": 37.221654433861175,
+          "hp": 100,
+          "y": 11.845612525939941,
+          "lateral": -1.131399607399565
+        },
+        {
+          "id": "ai-4",
+          "s": 137.99224362253426,
+          "speed": 36.400094634657044,
+          "hp": 100,
+          "y": 11.870941162109375,
+          "lateral": 2.4290008544921875
+        },
+        {
+          "id": "ai-5",
+          "s": 170.54466370814316,
+          "speed": 35.58219064821551,
+          "hp": 100,
+          "y": 11.871950149536133,
+          "lateral": -1.1781768798828125
+        },
+        {
+          "id": "player",
+          "s": 2525.639170587201,
+          "speed": 26.946018008559356,
+          "hp": 100,
+          "y": 11.882009506225586,
+          "lateral": 0.19337659238196878
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 16.925759398292826,
+          "bestLap": 98.09573750234206,
+          "totalTime": 217.0166666667315,
+          "finished": false,
+          "progress": 5828.048914119321
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 9.927498113134703,
+          "bestLap": 101.06883485698816,
+          "totalTime": 217.0166666667315,
+          "finished": false,
+          "progress": 5565.983259968789
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 4.7934450855851765,
+          "bestLap": 103.30571031562897,
+          "totalTime": 217.0166666667315,
+          "finished": false,
+          "progress": 5367.143730559758
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 3.794560501379607,
+          "bestLap": 103.11773228808644,
+          "totalTime": 217.0166666667315,
+          "finished": false,
+          "progress": 5334.591310474149
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 0.4598976483531487,
+          "bestLap": 100.14708902219783,
+          "totalTime": 217.0166666667315,
+          "finished": false,
+          "progress": 2615.586104986822
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 1,
+          "completedLaps": 0,
+          "currentLapTime": 94.02114933263432,
+          "bestLap": null,
+          "totalTime": 217.0166666667315,
+          "finished": false,
+          "progress": 2525.639170587201
+        }
+      ],
+      "maxLateral": 3.113106342974714,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 227.01666666673947,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 861.4913990603131,
+          "speed": 29.67915130327012,
+          "hp": 100,
+          "y": 28.610374450683594,
+          "lateral": -0.8575023402511984
+        },
+        {
+          "id": "ai-2",
+          "s": 401.87990743939235,
+          "speed": 38.45232975290216,
+          "hp": 100,
+          "y": 11.741768836975098,
+          "lateral": 1.1391115431744765
+        },
+        {
+          "id": "ai-3",
+          "s": 675.9992147084022,
+          "speed": 25.774227066559867,
+          "hp": 100,
+          "y": 16.33258056640625,
+          "lateral": -1.1301346714673868
+        },
+        {
+          "id": "ai-4",
+          "s": 502.14707409654693,
+          "speed": 36.36834455697444,
+          "hp": 100,
+          "y": 11.783905982971191,
+          "lateral": 2.345041032877963
+        },
+        {
+          "id": "ai-5",
+          "s": 526.7767452231774,
+          "speed": 35.523955101597984,
+          "hp": 100,
+          "y": 12.092832565307617,
+          "lateral": -1.0092187180772652
+        },
+        {
+          "id": "player",
+          "s": 326.960186708302,
+          "speed": 41.66992640721853,
+          "hp": 100,
+          "y": 11.863886833190918,
+          "lateral": -2.4907073974609375
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 26.925759398300784,
+          "bestLap": 98.09573750234206,
+          "totalTime": 227.01666666673947,
+          "finished": false,
+          "progress": 6058.090465911928
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 19.92749811314266,
+          "bestLap": 101.06883485698816,
+          "totalTime": 227.01666666673947,
+          "finished": false,
+          "progress": 5872.598281560017
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 14.793445085593135,
+          "bestLap": 103.30571031562897,
+          "totalTime": 227.01666666673947,
+          "finished": false,
+          "progress": 5723.3758120747925
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 13.794560501387565,
+          "bestLap": 103.11773228808644,
+          "totalTime": 227.01666666673947,
+          "finished": false,
+          "progress": 5698.746140948162
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 10.459897648361107,
+          "bestLap": 100.14708902219783,
+          "totalTime": 227.01666666673947,
+          "finished": false,
+          "progress": 3000.1794408652
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 7.875298153334995,
+          "bestLap": 96.14585117930729,
+          "totalTime": 227.01666666673947,
+          "finished": false,
+          "progress": 2925.2597201341096
+        }
+      ],
+      "maxLateral": 2.519829342712706,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 237.01666666674743,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1076.3768876255072,
+          "speed": 26.562877243485573,
+          "hp": 100,
+          "y": 37.927406311035156,
+          "lateral": -1.5254495043243526
+        },
+        {
+          "id": "ai-2",
+          "s": 697.1241649137496,
+          "speed": 24.60080423225968,
+          "hp": 100,
+          "y": 17.205442428588867,
+          "lateral": -0.11082102077142848
+        },
+        {
+          "id": "ai-3",
+          "s": 906.2710749129224,
+          "speed": 19.756910390788832,
+          "hp": 100,
+          "y": 30.70819091796875,
+          "lateral": -0.6623062948206309
+        },
+        {
+          "id": "ai-4",
+          "s": 743.9892441916318,
+          "speed": 20.426327045016915,
+          "hp": 100,
+          "y": 20.243152618408203,
+          "lateral": 1.990791407703345
+        },
+        {
+          "id": "ai-5",
+          "s": 765.7835709118663,
+          "speed": 25.408077219307188,
+          "hp": 100,
+          "y": 22.057329177856445,
+          "lateral": -1.126320411457321
+        },
+        {
+          "id": "player",
+          "s": 667.9139654323799,
+          "speed": 25.609697145644212,
+          "hp": 100,
+          "y": 16.025766372680664,
+          "lateral": -2.385121220472841
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 36.92575939830874,
+          "bestLap": 98.09573750234206,
+          "totalTime": 237.01666666674743,
+          "finished": false,
+          "progress": 6272.975954477122
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 29.92749811315062,
+          "bestLap": 101.06883485698816,
+          "totalTime": 237.01666666674743,
+          "finished": false,
+          "progress": 6102.870141764537
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 24.793445085601093,
+          "bestLap": 103.30571031562897,
+          "totalTime": 237.01666666674743,
+          "finished": false,
+          "progress": 5962.382637763481
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 23.794560501395523,
+          "bestLap": 103.11773228808644,
+          "totalTime": 237.01666666674743,
+          "finished": false,
+          "progress": 5940.588311043247
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 20.459897648369065,
+          "bestLap": 100.14708902219783,
+          "totalTime": 237.01666666674743,
+          "finished": false,
+          "progress": 3295.423698339557
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 17.875298153342953,
+          "bestLap": 96.14585117930729,
+          "totalTime": 237.01666666674743,
+          "finished": false,
+          "progress": 3266.2134988581874
+        }
+      ],
+      "maxLateral": 4.250596638593499,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 247.01666666675538,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1333.2337392826066,
+          "speed": 38.795467089419525,
+          "hp": 100,
+          "y": 35.939979553222656,
+          "lateral": -1.073202173079237
+        },
+        {
+          "id": "ai-2",
+          "s": 918.8430156426307,
+          "speed": 17.1606312636452,
+          "hp": 100,
+          "y": 31.317764282226562,
+          "lateral": 0.8081722667005427
+        },
+        {
+          "id": "ai-3",
+          "s": 1116.6703255237362,
+          "speed": 21.725127975107974,
+          "hp": 100,
+          "y": 39.74104309082031,
+          "lateral": -1.5839509983209017
+        },
+        {
+          "id": "ai-4",
+          "s": 969.1089765974489,
+          "speed": 29.071783663493473,
+          "hp": 100,
+          "y": 33.44409942626953,
+          "lateral": 2.229044290186631
+        },
+        {
+          "id": "ai-5",
+          "s": 992.1809506369827,
+          "speed": 26.05950205759051,
+          "hp": 100,
+          "y": 34.209999084472656,
+          "lateral": -1.1011032040576545
+        },
+        {
+          "id": "player",
+          "s": 893.7983484897272,
+          "speed": 24.351424760582702,
+          "hp": 100,
+          "y": 30.123207092285156,
+          "lateral": -2.8099514791543285
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 46.9257593983167,
+          "bestLap": 98.09573750234206,
+          "totalTime": 247.01666666675538,
+          "finished": false,
+          "progress": 6529.832806134222
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 39.92749811315858,
+          "bestLap": 101.06883485698816,
+          "totalTime": 247.01666666675538,
+          "finished": false,
+          "progress": 6313.269392375351
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 34.79344508560905,
+          "bestLap": 103.30571031562897,
+          "totalTime": 247.01666666675538,
+          "finished": false,
+          "progress": 6188.780017488598
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 33.79456050140348,
+          "bestLap": 103.11773228808644,
+          "totalTime": 247.01666666675538,
+          "finished": false,
+          "progress": 6165.708043449064
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 30.459897648377023,
+          "bestLap": 100.14708902219783,
+          "totalTime": 247.01666666675538,
+          "finished": false,
+          "progress": 3517.1425490684383
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 27.87529815335091,
+          "bestLap": 96.14585117930729,
+          "totalTime": 247.01666666675538,
+          "finished": false,
+          "progress": 3492.097881915535
+        }
+      ],
+      "maxLateral": 3.635316532583001,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 257.0166666667616,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1629.3024583443212,
+          "speed": 24.195532697216613,
+          "hp": 100,
+          "y": 25.78653335571289,
+          "lateral": -0.6948600569212497
+        },
+        {
+          "id": "ai-2",
+          "s": 1130.0469931069374,
+          "speed": 17.19054762438188,
+          "hp": 100,
+          "y": 40.259788513183594,
+          "lateral": 3.6051103240072306
+        },
+        {
+          "id": "ai-3",
+          "s": 1382.5413517318507,
+          "speed": 37.34400707898004,
+          "hp": 100,
+          "y": 34.45292663574219,
+          "lateral": -1.2017937518176693
+        },
+        {
+          "id": "ai-4",
+          "s": 1165.0793537418658,
+          "speed": 18.003837215301246,
+          "hp": 100,
+          "y": 40.90477752685547,
+          "lateral": 1.9056706746132204
+        },
+        {
+          "id": "ai-5",
+          "s": 1182.457494841453,
+          "speed": 23.05973717371819,
+          "hp": 100,
+          "y": 40.6533317565918,
+          "lateral": -0.9959151799423691
+        },
+        {
+          "id": "player",
+          "s": 1108.579754099479,
+          "speed": 24.622715706243742,
+          "hp": 100,
+          "y": 39.40142059326172,
+          "lateral": -1.9151047243811457
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 56.925759398322896,
+          "bestLap": 98.09573750234206,
+          "totalTime": 257.0166666667616,
+          "finished": false,
+          "progress": 6825.901525195936
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 49.92749811316477,
+          "bestLap": 101.06883485698816,
+          "totalTime": 257.0166666667616,
+          "finished": false,
+          "progress": 6579.140418583465
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 44.79344508561525,
+          "bestLap": 103.30571031562897,
+          "totalTime": 257.0166666667616,
+          "finished": false,
+          "progress": 6379.056561693068
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 43.79456050140968,
+          "bestLap": 103.11773228808644,
+          "totalTime": 257.0166666667616,
+          "finished": false,
+          "progress": 6361.678420593481
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 40.45989764838322,
+          "bestLap": 100.14708902219783,
+          "totalTime": 257.0166666667616,
+          "finished": false,
+          "progress": 3728.346526532745
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 37.87529815335711,
+          "bestLap": 96.14585117930729,
+          "totalTime": 257.0166666667616,
+          "finished": false,
+          "progress": 3706.8792875252866
+        }
+      ],
+      "maxLateral": 3.7253778501180945,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 267.0166666667525,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1840.1885768006823,
+          "speed": 29.14708219035019,
+          "hp": 100,
+          "y": 20.0898380279541,
+          "lateral": -1.4846279431329552
+        },
+        {
+          "id": "ai-2",
+          "s": 1401.352042387034,
+          "speed": 38.14128975913885,
+          "hp": 100,
+          "y": 33.83755874633789,
+          "lateral": 1.104930265215792
+        },
+        {
+          "id": "ai-3",
+          "s": 1650.0597374315885,
+          "speed": 17.288572395489343,
+          "hp": 100,
+          "y": 25.507436752319336,
+          "lateral": -0.5618273876322037
+        },
+        {
+          "id": "ai-4",
+          "s": 1478.2721458942797,
+          "speed": 36.43883567465678,
+          "hp": 100,
+          "y": 30.824729919433594,
+          "lateral": 2.4354962404421188
+        },
+        {
+          "id": "ai-5",
+          "s": 1508.962691665829,
+          "speed": 31.73802694045919,
+          "hp": 100,
+          "y": 29.523324966430664,
+          "lateral": -1.2517596980040906
+        },
+        {
+          "id": "player",
+          "s": 1387.8166614212287,
+          "speed": 41.46397436984094,
+          "hp": 100,
+          "y": 34.27919387817383,
+          "lateral": -2.4221307665318137
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 66.9257593983138,
+          "bestLap": 98.09573750234206,
+          "totalTime": 267.0166666667525,
+          "finished": false,
+          "progress": 7036.787643652297
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 59.92749811315568,
+          "bestLap": 101.06883485698816,
+          "totalTime": 267.0166666667525,
+          "finished": false,
+          "progress": 6846.658804283204
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 54.79344508560615,
+          "bestLap": 103.30571031562897,
+          "totalTime": 267.0166666667525,
+          "finished": false,
+          "progress": 6705.561758517444
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 53.79456050140058,
+          "bestLap": 103.11773228808644,
+          "totalTime": 267.0166666667525,
+          "finished": false,
+          "progress": 6674.871212745895
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 50.459897648374124,
+          "bestLap": 100.14708902219783,
+          "totalTime": 267.0166666667525,
+          "finished": false,
+          "progress": 3999.6515758128417
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 47.87529815334801,
+          "bestLap": 96.14585117930729,
+          "totalTime": 267.0166666667525,
+          "finished": false,
+          "progress": 3986.1161948470362
+        }
+      ],
+      "maxLateral": 3.654947934688613,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 277.0166666667434,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2093.884203837363,
+          "speed": 31.810194972780714,
+          "hp": 100,
+          "y": 13.503337860107422,
+          "lateral": -1.0690396336823373
+        },
+        {
+          "id": "ai-2",
+          "s": 1656.9758538345332,
+          "speed": 15.08483999113068,
+          "hp": 100,
+          "y": 25.390239715576172,
+          "lateral": 0.9937775663979231
+        },
+        {
+          "id": "ai-3",
+          "s": 1863.5997895389155,
+          "speed": 28.15763813661436,
+          "hp": 100,
+          "y": 19.834152221679688,
+          "lateral": -1.5596751713015964
+        },
+        {
+          "id": "ai-4",
+          "s": 1688.4229564699208,
+          "speed": 18.387646840811367,
+          "hp": 100,
+          "y": 24.479496002197266,
+          "lateral": 2.7375196996368496
+        },
+        {
+          "id": "ai-5",
+          "s": 1703.966892729356,
+          "speed": 23.65957901237137,
+          "hp": 100,
+          "y": 23.926029205322266,
+          "lateral": -1.4237765785551775
+        },
+        {
+          "id": "player",
+          "s": 1517.546665186188,
+          "speed": 0.00024000756483573215,
+          "hp": 90.26836052208277,
+          "y": 30.093412399291992,
+          "lateral": -3.038740486794633
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 76.9257593983047,
+          "bestLap": 98.09573750234206,
+          "totalTime": 277.0166666667434,
+          "finished": false,
+          "progress": 7290.483270688978
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 69.92749811314658,
+          "bestLap": 101.06883485698816,
+          "totalTime": 277.0166666667434,
+          "finished": false,
+          "progress": 7060.198856390531
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 64.79344508559706,
+          "bestLap": 103.30571031562897,
+          "totalTime": 277.0166666667434,
+          "finished": false,
+          "progress": 6900.565959580971
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 63.79456050139149,
+          "bestLap": 103.11773228808644,
+          "totalTime": 277.0166666667434,
+          "finished": false,
+          "progress": 6885.022023321536
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 60.45989764836503,
+          "bestLap": 100.14708902219783,
+          "totalTime": 277.0166666667434,
+          "finished": false,
+          "progress": 4255.275387260341
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 57.87529815333892,
+          "bestLap": 96.14585117930729,
+          "totalTime": 277.0166666667434,
+          "finished": false,
+          "progress": 4115.8461986119955
+        }
+      ],
+      "maxLateral": 4.19890137832928,
+      "recoveries": 2
+    },
+    {
+      "phase": "racing",
+      "elapsed": 287.0166666667343,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2326.33695884983,
+          "speed": 24.230765968973355,
+          "hp": 100,
+          "y": 11.884404182434082,
+          "lateral": -1.3564315732736167
+        },
+        {
+          "id": "ai-2",
+          "s": 1876.9246465527185,
+          "speed": 24.127034878644103,
+          "hp": 100,
+          "y": 19.691810607910156,
+          "lateral": -2.1013507069228514
+        },
+        {
+          "id": "ai-3",
+          "s": 2111.301245886877,
+          "speed": 31.671711589169654,
+          "hp": 100,
+          "y": 13.069096565246582,
+          "lateral": -1.1153823718542197
+        },
+        {
+          "id": "ai-4",
+          "s": 1917.5509140812983,
+          "speed": 12.316315229288316,
+          "hp": 100,
+          "y": 19.00550651550293,
+          "lateral": 1.1221906902915653
+        },
+        {
+          "id": "ai-5",
+          "s": 1926.8407117110164,
+          "speed": 17.84284380307037,
+          "hp": 100,
+          "y": 18.746990203857422,
+          "lateral": -1.4539870972737305
+        },
+        {
+          "id": "player",
+          "s": 1668.3155383682379,
+          "speed": 13.983128073021469,
+          "hp": 100,
+          "y": 25.138031005859375,
+          "lateral": 1.0028899144474939
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 86.92575939829561,
+          "bestLap": 98.09573750234206,
+          "totalTime": 287.0166666667343,
+          "finished": false,
+          "progress": 7522.936025701445
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 79.92749811313749,
+          "bestLap": 101.06883485698816,
+          "totalTime": 287.0166666667343,
+          "finished": false,
+          "progress": 7307.900312738492
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 74.79344508558796,
+          "bestLap": 103.30571031562897,
+          "totalTime": 287.0166666667343,
+          "finished": false,
+          "progress": 7123.439778562632
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 73.79456050138239,
+          "bestLap": 103.11773228808644,
+          "totalTime": 287.0166666667343,
+          "finished": false,
+          "progress": 7114.149980932913
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 70.45989764835593,
+          "bestLap": 100.14708902219783,
+          "totalTime": 287.0166666667343,
+          "finished": false,
+          "progress": 4475.224179978526
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 67.87529815332982,
+          "bestLap": 96.14585117930729,
+          "totalTime": 287.0166666667343,
+          "finished": false,
+          "progress": 2749.068329925326
+        }
+      ],
+      "maxLateral": 3.4427409241869906,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 297.0166666667252,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2555.8369663810017,
+          "speed": 34.0412777469854,
+          "hp": 100,
+          "y": 11.874606132507324,
+          "lateral": -0.8297844938365206
+        },
+        {
+          "id": "ai-2",
+          "s": 2124.7480268686404,
+          "speed": 28.24033227053628,
+          "hp": 100,
+          "y": 12.764862060546875,
+          "lateral": -1.3294754640118982
+        },
+        {
+          "id": "ai-3",
+          "s": 2333.6433783570337,
+          "speed": 26.230920192591263,
+          "hp": 100,
+          "y": 11.882650375366211,
+          "lateral": -1.4519923057689448
+        },
+        {
+          "id": "ai-4",
+          "s": 2165.0377509758046,
+          "speed": 18.27692799417237,
+          "hp": 100,
+          "y": 12.002784729003906,
+          "lateral": 1.9172661222820169
+        },
+        {
+          "id": "ai-5",
+          "s": 2180.8870480342603,
+          "speed": 17.232139660005153,
+          "hp": 100,
+          "y": 11.79787826538086,
+          "lateral": -1.7188940168841695
+        },
+        {
+          "id": "player",
+          "s": 1903.0744752791843,
+          "speed": 17.979028453242936,
+          "hp": 100,
+          "y": 19.322696685791016,
+          "lateral": -0.6391194919102933
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 96.92575939828652,
+          "bestLap": 98.09573750234206,
+          "totalTime": 297.0166666667252,
+          "finished": false,
+          "progress": 7752.436033232617
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 89.9274981131284,
+          "bestLap": 101.06883485698816,
+          "totalTime": 297.0166666667252,
+          "finished": false,
+          "progress": 7530.242445208649
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 84.79344508557887,
+          "bestLap": 103.30571031562897,
+          "totalTime": 297.0166666667252,
+          "finished": false,
+          "progress": 7377.486114885875
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 83.7945605013733,
+          "bestLap": 103.11773228808644,
+          "totalTime": 297.0166666667252,
+          "finished": false,
+          "progress": 7361.63681782742
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 80.45989764834684,
+          "bestLap": 100.14708902219783,
+          "totalTime": 297.0166666667252,
+          "finished": false,
+          "progress": 4723.047560294448
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 77.87529815332073,
+          "bestLap": 96.14585117930729,
+          "totalTime": 297.0166666667252,
+          "finished": false,
+          "progress": 2983.8272668362724
+        }
+      ],
+      "maxLateral": 2.9056500261749396,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 307.0166666667161,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 349.7617247482408,
+          "speed": 39.65440601754566,
+          "hp": 100,
+          "y": 11.866599082946777,
+          "lateral": -1.128394959881894
+        },
+        {
+          "id": "ai-2",
+          "s": 2343.7501812118226,
+          "speed": 25.891112474778684,
+          "hp": 100,
+          "y": 11.881462097167969,
+          "lateral": -0.2629555635451697
+        },
+        {
+          "id": "ai-3",
+          "s": 2557.5807869495975,
+          "speed": 34.06282993753669,
+          "hp": 100,
+          "y": 11.874582290649414,
+          "lateral": -0.8430283687886767
+        },
+        {
+          "id": "ai-4",
+          "s": 2386.6911608243054,
+          "speed": 18.05205978537828,
+          "hp": 100,
+          "y": 11.887703895568848,
+          "lateral": 1.3752907269068309
+        },
+        {
+          "id": "ai-5",
+          "s": 2397.679778046034,
+          "speed": 14.862780229056433,
+          "hp": 100,
+          "y": 11.88976764678955,
+          "lateral": -1.877643319712029
+        },
+        {
+          "id": "player",
+          "s": 2164.3154529077174,
+          "speed": 19.67751447227736,
+          "hp": 100,
+          "y": 12.012933731079102,
+          "lateral": -0.24957188075893502
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 99.9274981131193,
+          "bestLap": 101.06883485698816,
+          "totalTime": 307.0166666667161,
+          "finished": false,
+          "progress": 7754.179853801213
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 94.79344508556977,
+          "bestLap": 103.30571031562897,
+          "totalTime": 307.0166666667161,
+          "finished": false,
+          "progress": 7594.278844897649
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 93.7945605013642,
+          "bestLap": 103.11773228808644,
+          "totalTime": 307.0166666667161,
+          "finished": false,
+          "progress": 7583.2902276759205
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 90.45989764833774,
+          "bestLap": 100.14708902219783,
+          "totalTime": 307.0166666667161,
+          "finished": false,
+          "progress": 4942.04971463763
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 87.87529815331163,
+          "bestLap": 96.14585117930729,
+          "totalTime": 307.0166666667161,
+          "finished": false,
+          "progress": 3245.0682444648055
+        }
+      ],
+      "maxLateral": 3.723976674724697,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 317.016666666707,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 673.7501080991756,
+          "speed": 26.23599457472058,
+          "hp": 100,
+          "y": 16.24592399597168,
+          "lateral": -1.120103171918523
+        },
+        {
+          "id": "ai-2",
+          "s": 2567.102734011295,
+          "speed": 35.997684497751095,
+          "hp": 100,
+          "y": 11.87220573425293,
+          "lateral": -0.3778958263403172
+        },
+        {
+          "id": "ai-3",
+          "s": 329.6470588450966,
+          "speed": 37.2163356293814,
+          "hp": 100,
+          "y": 11.869911193847656,
+          "lateral": -1.1774749755859375
+        },
+        {
+          "id": "ai-4",
+          "s": 18.657509516343453,
+          "speed": 36.23040116395906,
+          "hp": 100,
+          "y": 11.871197700500488,
+          "lateral": 2.15093994140625
+        },
+        {
+          "id": "ai-5",
+          "s": 52.84191904392446,
+          "speed": 35.57623460174144,
+          "hp": 100,
+          "y": 11.87195873260498,
+          "lateral": -1.248382568359375
+        },
+        {
+          "id": "player",
+          "s": 2393.307302236264,
+          "speed": 16.728678829948247,
+          "hp": 100,
+          "y": 11.888558387756348,
+          "lateral": -0.6728689257667166
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 100.45989764832865,
+          "bestLap": 100.14708902219783,
+          "totalTime": 317.016666666707,
+          "finished": false,
+          "progress": 5165.402267437103
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 97.87529815330254,
+          "bestLap": 96.14585117930729,
+          "totalTime": 317.016666666707,
+          "finished": false,
+          "progress": 3474.0600937933523
+        }
+      ],
+      "maxLateral": 3.113317674038944,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 327.0166666666979,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 909.5232277461,
+          "speed": 19.27688610453519,
+          "hp": 100,
+          "y": 30.86345672607422,
+          "lateral": -0.6113308926642432
+        },
+        {
+          "id": "ai-2",
+          "s": 310.9077458184488,
+          "speed": 38.330689721107454,
+          "hp": 100,
+          "y": 11.868486404418945,
+          "lateral": -0.394927978515625
+        },
+        {
+          "id": "ai-3",
+          "s": 650.6381774870365,
+          "speed": 20.641646290289543,
+          "hp": 100,
+          "y": 15.388542175292969,
+          "lateral": -1.3671118962077293
+        },
+        {
+          "id": "ai-4",
+          "s": 382.97365121015764,
+          "speed": 36.40990011258881,
+          "hp": 100,
+          "y": 11.809685707092285,
+          "lateral": 2.445890564430057
+        },
+        {
+          "id": "ai-5",
+          "s": 408.93759803302964,
+          "speed": 35.59723522362953,
+          "hp": 100,
+          "y": 11.719633102416992,
+          "lateral": -1.2225035376783844
+        },
+        {
+          "id": "player",
+          "s": 68.43790995140125,
+          "speed": 41.63109479152868,
+          "hp": 100,
+          "y": 11.863954544067383,
+          "lateral": -0.04156494140625
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 9.144103767255217,
+          "bestLap": 100.14708902219783,
+          "totalTime": 327.0166666666979,
+          "finished": false,
+          "progress": 5507.506812670064
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 1.6743195920453786,
+          "bestLap": 96.14585117930729,
+          "totalTime": 327.0166666666979,
+          "finished": false,
+          "progress": 2666.737443377209
+        }
+      ],
+      "maxLateral": 6.0644683837890625,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 337.0166666666888,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1124.4056100966973,
+          "speed": 19.617146726412656,
+          "hp": 100,
+          "y": 40.04826736450195,
+          "lateral": -1.6519198467032732
+        },
+        {
+          "id": "ai-2",
+          "s": 639.0148964131204,
+          "speed": 18.428986632290457,
+          "hp": 100,
+          "y": 14.941964149475098,
+          "lateral": -1.9633202452447187
+        },
+        {
+          "id": "ai-3",
+          "s": 881.571505877786,
+          "speed": 26.706604704209134,
+          "hp": 100,
+          "y": 29.557653427124023,
+          "lateral": -0.7892861528717044
+        },
+        {
+          "id": "ai-4",
+          "s": 675.8018541546003,
+          "speed": 25.519583994461605,
+          "hp": 100,
+          "y": 16.325807571411133,
+          "lateral": 2.4758076846914934
+        },
+        {
+          "id": "ai-5",
+          "s": 696.4123250290054,
+          "speed": 24.155374935821946,
+          "hp": 100,
+          "y": 17.174501419067383,
+          "lateral": -1.2561121639807977
+        },
+        {
+          "id": "player",
+          "s": 485.5462213783421,
+          "speed": 41.65869268478613,
+          "hp": 100,
+          "y": 11.657746315002441,
+          "lateral": -0.10823925578100538
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 19.144103767246122,
+          "bestLap": 100.14708902219783,
+          "totalTime": 337.0166666666888,
+          "finished": false,
+          "progress": 5835.6139632647355
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 11.674319592036284,
+          "bestLap": 96.14585117930729,
+          "totalTime": 337.0166666666888,
+          "finished": false,
+          "progress": 3083.8457548041497
+        }
+      ],
+      "maxLateral": 2.686375255856952,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 347.0166666666797,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1408.76429071249,
+          "speed": 37.985943706389556,
+          "hp": 100,
+          "y": 33.583744049072266,
+          "lateral": -1.2765391364182512
+        },
+        {
+          "id": "ai-2",
+          "s": 862.1199643031314,
+          "speed": 27.38898081472704,
+          "hp": 100,
+          "y": 28.6413631439209,
+          "lateral": -0.14093632628453567
+        },
+        {
+          "id": "ai-3",
+          "s": 1089.8881991209482,
+          "speed": 27.751133426519615,
+          "hp": 100,
+          "y": 38.56623840332031,
+          "lateral": -1.5550363138686074
+        },
+        {
+          "id": "ai-4",
+          "s": 898.6036877754341,
+          "speed": 22.046533922378146,
+          "hp": 100,
+          "y": 30.347820281982422,
+          "lateral": 3.354029161200677
+        },
+        {
+          "id": "ai-5",
+          "s": 917.2157979189769,
+          "speed": 16.56125866924442,
+          "hp": 100,
+          "y": 31.23698616027832,
+          "lateral": -0.5541015999754635
+        },
+        {
+          "id": "player",
+          "s": 754.2417216558424,
+          "speed": 24.486043192014805,
+          "hp": 100,
+          "y": 21.09319496154785,
+          "lateral": -0.02033561093950496
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 29.144103767237027,
+          "bestLap": 100.14708902219783,
+          "totalTime": 347.0166666666797,
+          "finished": false,
+          "progress": 6058.7190311547465
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 21.67431959202719,
+          "bestLap": 96.14585117930729,
+          "totalTime": 347.0166666666797,
+          "finished": false,
+          "progress": 3352.54125508165
+        }
+      ],
+      "maxLateral": 3.354029161200677,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 357.01666666667063,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1664.0674277018234,
+          "speed": 14.203654889664033,
+          "hp": 100,
+          "y": 25.243330001831055,
+          "lateral": -0.26673086072265706
+        },
+        {
+          "id": "ai-2",
+          "s": 1066.5529947922714,
+          "speed": 23.04336799340311,
+          "hp": 100,
+          "y": 37.4434814453125,
+          "lateral": 0.9575710297711293
+        },
+        {
+          "id": "ai-3",
+          "s": 1342.5701854210783,
+          "speed": 37.1392767230429,
+          "hp": 100,
+          "y": 35.667762756347656,
+          "lateral": -1.099679973652587
+        },
+        {
+          "id": "ai-4",
+          "s": 1116.7903574242782,
+          "speed": 21.54345640683359,
+          "hp": 100,
+          "y": 39.74576187133789,
+          "lateral": 1.6026116325502815
+        },
+        {
+          "id": "ai-5",
+          "s": 1126.3856397812956,
+          "speed": 18.201734412440953,
+          "hp": 100,
+          "y": 40.12417221069336,
+          "lateral": -1.6557172567249738
+        },
+        {
+          "id": "player",
+          "s": 995.1177178969347,
+          "speed": 26.05101415530284,
+          "hp": 100,
+          "y": 34.30695343017578,
+          "lateral": 0.09782071904757028
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 39.14410376722793,
+          "bestLap": 100.14708902219783,
+          "totalTime": 357.01666666667063,
+          "finished": false,
+          "progress": 6263.152061643887
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 31.674319592018094,
+          "bestLap": 96.14585117930729,
+          "totalTime": 357.01666666667063,
+          "finished": false,
+          "progress": 3593.4172513227422
+        }
+      ],
+      "maxLateral": 3.7242994209605076,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 367.01666666666154,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1891.6562655895632,
+          "speed": 21.23966278796133,
+          "hp": 100,
+          "y": 19.50519371032715,
+          "lateral": -1.6712862332813865
+        },
+        {
+          "id": "ai-2",
+          "s": 1305.2831891950873,
+          "speed": 33.99177591960855,
+          "hp": 100,
+          "y": 36.76569747924805,
+          "lateral": -0.9615015077071417
+        },
+        {
+          "id": "ai-3",
+          "s": 1627.945533657141,
+          "speed": 24.199426366591045,
+          "hp": 100,
+          "y": 25.80378532409668,
+          "lateral": -0.7203001251242277
+        },
+        {
+          "id": "ai-4",
+          "s": 1359.7784291803755,
+          "speed": 36.492722077790326,
+          "hp": 100,
+          "y": 35.15610885620117,
+          "lateral": 2.486343554494342
+        },
+        {
+          "id": "ai-5",
+          "s": 1392.0705456816795,
+          "speed": 35.715229915098874,
+          "hp": 100,
+          "y": 34.148521423339844,
+          "lateral": -1.2295493468404544
+        },
+        {
+          "id": "player",
+          "s": 1198.7657078769107,
+          "speed": 29.246481276661186,
+          "hp": 100,
+          "y": 40.2365608215332,
+          "lateral": 0.2036586401428415
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 49.14410376721884,
+          "bestLap": 100.14708902219783,
+          "totalTime": 367.01666666666154,
+          "finished": false,
+          "progress": 6501.882256046702
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 41.674319592009,
+          "bestLap": 96.14585117930729,
+          "totalTime": 367.01666666666154,
+          "finished": false,
+          "progress": 3797.0652413027183
+        }
+      ],
+      "maxLateral": 2.7917219644973246,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 377.01666666665244,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2150.152959300126,
+          "speed": 23.67824771935595,
+          "hp": 100,
+          "y": 12.251774787902832,
+          "lateral": -1.3091319324250486
+        },
+        {
+          "id": "ai-2",
+          "s": 1595.3821643455567,
+          "speed": 19.38020516375556,
+          "hp": 100,
+          "y": 26.3054141998291,
+          "lateral": 0.7360260892073514
+        },
+        {
+          "id": "ai-3",
+          "s": 1832.8155077984838,
+          "speed": 26.473404342067035,
+          "hp": 100,
+          "y": 20.183544158935547,
+          "lateral": -1.3796903547488335
+        },
+        {
+          "id": "ai-4",
+          "s": 1629.7816921879557,
+          "speed": 23.662014437326174,
+          "hp": 100,
+          "y": 25.78093719482422,
+          "lateral": 3.3769606799965284
+        },
+        {
+          "id": "ai-5",
+          "s": 1650.9418106759422,
+          "speed": 16.659351657533723,
+          "hp": 100,
+          "y": 25.49339485168457,
+          "lateral": -0.5566979761805064
+        },
+        {
+          "id": "player",
+          "s": 1547.7433833876885,
+          "speed": 23.06220426310903,
+          "hp": 100,
+          "y": 27.89971351623535,
+          "lateral": -0.7308293079119454
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 59.14410376720974,
+          "bestLap": 100.14708902219783,
+          "totalTime": 377.01666666665244,
+          "finished": false,
+          "progress": 6791.981231197172
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 51.674319591999904,
+          "bestLap": 96.14585117930729,
+          "totalTime": 377.01666666665244,
+          "finished": false,
+          "progress": 4146.042916813496
+        }
+      ],
+      "maxLateral": 5.717537365358052,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 387.01666666664335,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2376.280992546398,
+          "speed": 22.126452235209953,
+          "hp": 100,
+          "y": 11.884796142578125,
+          "lateral": -1.641479921389352
+        },
+        {
+          "id": "ai-2",
+          "s": 1802.52746820002,
+          "speed": 16.99063663368569,
+          "hp": 100,
+          "y": 20.72783851623535,
+          "lateral": -0.3095622106096102
+        },
+        {
+          "id": "ai-3",
+          "s": 2078.4373058645697,
+          "speed": 27.532975027990904,
+          "hp": 100,
+          "y": 13.924209594726562,
+          "lateral": -1.1364423727123494
+        },
+        {
+          "id": "ai-4",
+          "s": 1848.1572940470987,
+          "speed": 29.710204379446566,
+          "hp": 100,
+          "y": 19.998126983642578,
+          "lateral": 1.8851155632368022
+        },
+        {
+          "id": "ai-5",
+          "s": 1860.8562647347708,
+          "speed": 28.437251568986802,
+          "hp": 100,
+          "y": 19.862924575805664,
+          "lateral": -1.545567985776823
+        },
+        {
+          "id": "player",
+          "s": 1758.64987046458,
+          "speed": 25.252015473437105,
+          "hp": 100,
+          "y": 22.04383659362793,
+          "lateral": 0.828294380496486
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 69.14410376720065,
+          "bestLap": 100.14708902219783,
+          "totalTime": 387.01666666664335,
+          "finished": false,
+          "progress": 6999.126535051635
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 61.67431959199081,
+          "bestLap": 96.14585117930729,
+          "totalTime": 387.01666666664335,
+          "finished": false,
+          "progress": 4356.949403890388
+        }
+      ],
+      "maxLateral": 4.202422412463874,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 397.01666666663425,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 28.59595763133302,
+          "speed": 39.37078993969325,
+          "hp": 100,
+          "y": 11.867154121398926,
+          "lateral": -1.371490478515625
+        },
+        {
+          "id": "ai-2",
+          "s": 2034.06070654833,
+          "speed": 22.778073988018136,
+          "hp": 100,
+          "y": 15.308483123779297,
+          "lateral": -2.0936171348474706
+        },
+        {
+          "id": "ai-3",
+          "s": 2310.6611079026134,
+          "speed": 17.881927563971484,
+          "hp": 100,
+          "y": 11.888482093811035,
+          "lateral": -0.9080296691881087
+        },
+        {
+          "id": "ai-4",
+          "s": 2077.523456299633,
+          "speed": 27.07868838130755,
+          "hp": 100,
+          "y": 13.950179100036621,
+          "lateral": 2.4217293568518263
+        },
+        {
+          "id": "ai-5",
+          "s": 2102.155953063716,
+          "speed": 31.543346909613504,
+          "hp": 100,
+          "y": 13.292930603027344,
+          "lateral": -1.098126993641282
+        },
+        {
+          "id": "player",
+          "s": 1995.9585066797317,
+          "speed": 31.299151442526707,
+          "hp": 100,
+          "y": 16.559581756591797,
+          "lateral": 1.4122724311160395
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 79.14410376719155,
+          "bestLap": 100.14708902219783,
+          "totalTime": 397.01666666663425,
+          "finished": false,
+          "progress": 7230.659773399945
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 71.67431959198171,
+          "bestLap": 96.14585117930729,
+          "totalTime": 397.01666666663425,
+          "finished": false,
+          "progress": 4594.258040105539
+        }
+      ],
+      "maxLateral": 4.190376489926546,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 407.01666666662516,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 425.36221245724664,
+          "speed": 39.670909170575456,
+          "hp": 100,
+          "y": 11.657977104187012,
+          "lateral": -1.2487815943703457
+        },
+        {
+          "id": "ai-2",
+          "s": 2278.2802041906716,
+          "speed": 18.681028661436027,
+          "hp": 100,
+          "y": 11.851263046264648,
+          "lateral": -0.523833199969703
+        },
+        {
+          "id": "ai-3",
+          "s": 2525.292037258593,
+          "speed": 25.832274310614277,
+          "hp": 100,
+          "y": 11.883021354675293,
+          "lateral": -1.0092309733810643
+        },
+        {
+          "id": "ai-4",
+          "s": 2309.1622864363862,
+          "speed": 17.21521601659481,
+          "hp": 100,
+          "y": 11.888864517211914,
+          "lateral": 3.1645136022363287
+        },
+        {
+          "id": "ai-5",
+          "s": 2322.7320686921094,
+          "speed": 21.79221188763567,
+          "hp": 100,
+          "y": 11.886195182800293,
+          "lateral": -1.2659828759208422
+        },
+        {
+          "id": "player",
+          "s": 2249.0988350452853,
+          "speed": 25.699195704333434,
+          "hp": 100,
+          "y": 11.737373352050781,
+          "lateral": -3.6845312645774557
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 89.14410376718246,
+          "bestLap": 100.14708902219783,
+          "totalTime": 407.01666666662516,
+          "finished": false,
+          "progress": 7474.879271042287
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 81.67431959197262,
+          "bestLap": 96.14585117930729,
+          "totalTime": 407.01666666662516,
+          "finished": false,
+          "progress": 4847.398368471093
+        }
+      ],
+      "maxLateral": 3.723027763875582,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 417.01666666661606,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 719.9577586544233,
+          "speed": 19.315353486109004,
+          "hp": 100,
+          "y": 18.42238426208496,
+          "lateral": -1.578310395149853
+        },
+        {
+          "id": "ai-2",
+          "s": 2484.179210768637,
+          "speed": 18.44568582314478,
+          "hp": 100,
+          "y": 11.887497901916504,
+          "lateral": -2.284749673849793
+        },
+        {
+          "id": "ai-3",
+          "s": 289.91869855436926,
+          "speed": 37.21633269735873,
+          "hp": 100,
+          "y": 11.869911193847656,
+          "lateral": -1.178192138671875
+        },
+        {
+          "id": "ai-4",
+          "s": 2512.2222005962076,
+          "speed": 20.89626406349883,
+          "hp": 100,
+          "y": 11.886680603027344,
+          "lateral": 2.180104705710022
+        },
+        {
+          "id": "ai-5",
+          "s": 2537.0744019583954,
+          "speed": 29.006780292215726,
+          "hp": 100,
+          "y": 11.880047798156738,
+          "lateral": -0.8998466337286151
+        },
+        {
+          "id": "player",
+          "s": 2453.7893161499533,
+          "speed": 26.384236873860882,
+          "hp": 100,
+          "y": 11.881532669067383,
+          "lateral": 2.0285568560887555
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 99.14410376717336,
+          "bestLap": 100.14708902219783,
+          "totalTime": 417.01666666661606,
+          "finished": false,
+          "progress": 7680.778277620252
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 2,
+          "completedLaps": 1,
+          "currentLapTime": 91.67431959196352,
+          "bestLap": 96.14585117930729,
+          "totalTime": 417.01666666661606,
+          "finished": false,
+          "progress": 5052.088849575761
+        }
+      ],
+      "maxLateral": 3.8042043224694684,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 427.01666666660697,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 944.8499064682142,
+          "speed": 23.57335182067912,
+          "hp": 100,
+          "y": 32.55051040649414,
+          "lateral": -1.2142747339944548
+        },
+        {
+          "id": "ai-2",
+          "s": 205.7539994734143,
+          "speed": -1.5002423616932419,
+          "hp": 88.94518346156872,
+          "y": 14.633452415466309,
+          "lateral": 4.6315155029296875
+        },
+        {
+          "id": "ai-3",
+          "s": 629.9997593851585,
+          "speed": 18.32833299853495,
+          "hp": 100,
+          "y": 14.588549613952637,
+          "lateral": -1.7335196216661726
+        },
+        {
+          "id": "ai-4",
+          "s": 262.45518162581993,
+          "speed": 36.400097355443364,
+          "hp": 100,
+          "y": 11.870942115783691,
+          "lateral": 2.421173095703125
+        },
+        {
+          "id": "ai-5",
+          "s": 291.2364328083495,
+          "speed": 35.58218465635324,
+          "hp": 100,
+          "y": 11.871950149536133,
+          "lateral": -1.178131103515625
+        },
+        {
+          "id": "player",
+          "s": 183.45773811701702,
+          "speed": 41.65226498398898,
+          "hp": 100,
+          "y": 11.863910675048828,
+          "lateral": -0.4182281494140625
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 4.479986765203137,
+          "bestLap": 96.14585117930729,
+          "totalTime": 427.01666666660697,
+          "finished": false,
+          "progress": 5380.056804968632
+        }
+      ],
+      "maxLateral": 6.5103759765625,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 437.01666666659787,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1154.8765413536426,
+          "speed": 14.105152026244411,
+          "hp": 100,
+          "y": 40.89603805541992,
+          "lateral": -1.8674725826437737
+        },
+        {
+          "id": "ai-2",
+          "s": 236.45549234597001,
+          "speed": 13.825100506631289,
+          "hp": 100,
+          "y": 11.890941619873047,
+          "lateral": 1.4971466064453125
+        },
+        {
+          "id": "ai-3",
+          "s": 851.1291901351678,
+          "speed": 27.279676822285438,
+          "hp": 100,
+          "y": 28.09749984741211,
+          "lateral": -0.9730314252991024
+        },
+        {
+          "id": "ai-4",
+          "s": 610.5500857228026,
+          "speed": 22.17092480737335,
+          "hp": 100,
+          "y": 13.921293258666992,
+          "lateral": 1.6916239974645613
+        },
+        {
+          "id": "ai-5",
+          "s": 623.8817709870045,
+          "speed": 18.430350237478997,
+          "hp": 100,
+          "y": 14.365097045898438,
+          "lateral": -1.6767378468612937
+        },
+        {
+          "id": "player",
+          "s": 589.0451482139392,
+          "speed": 29.00622995028522,
+          "hp": 100,
+          "y": 13.315509796142578,
+          "lateral": -5.408975544785121
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 14.479986765194042,
+          "bestLap": 96.14585117930729,
+          "totalTime": 437.01666666659787,
+          "finished": false,
+          "progress": 5785.644215065555
+        }
+      ],
+      "maxLateral": 5.408975544785121,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 447.0166666665888,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1481.8794976619183,
+          "speed": 37.21555167035907,
+          "hp": 100,
+          "y": 30.67087745666504,
+          "lateral": -1.1552546275502218
+        },
+        {
+          "id": "ai-2",
+          "s": 581.6607880987062,
+          "speed": 30.06078695199705,
+          "hp": 100,
+          "y": 13.134377479553223,
+          "lateral": 0.9385862305043029
+        },
+        {
+          "id": "ai-3",
+          "s": 1062.6984144731214,
+          "speed": 21.422476148553045,
+          "hp": 100,
+          "y": 37.24876403808594,
+          "lateral": -1.2747457161094813
+        },
+        {
+          "id": "ai-4",
+          "s": 818.4761737466729,
+          "speed": 17.37898811348551,
+          "hp": 100,
+          "y": 26.190399169921875,
+          "lateral": 1.6138077101487038
+        },
+        {
+          "id": "ai-5",
+          "s": 837.8950768326072,
+          "speed": 22.737385698300205,
+          "hp": 100,
+          "y": 27.390701293945312,
+          "lateral": -1.2473738020019638
+        },
+        {
+          "id": "player",
+          "s": 825.8848953795,
+          "speed": 16.408395529644363,
+          "hp": 100,
+          "y": 26.671926498413086,
+          "lateral": -4.785320189470584
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 24.479986765184947,
+          "bestLap": 96.14585117930729,
+          "totalTime": 447.0166666665888,
+          "finished": false,
+          "progress": 6022.483962231116
+        }
+      ],
+      "maxLateral": 5.787876143326697,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 457.0166666665797,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1693.7910387427846,
+          "speed": 21.25230577036803,
+          "hp": 100,
+          "y": 24.28794288635254,
+          "lateral": -1.3154377761812155
+        },
+        {
+          "id": "ai-2",
+          "s": 805.5556683159848,
+          "speed": 18.962077001404282,
+          "hp": 100,
+          "y": 25.25674819946289,
+          "lateral": 1.0633652326373266
+        },
+        {
+          "id": "ai-3",
+          "s": 1303.977594553142,
+          "speed": 33.31850743143496,
+          "hp": 100,
+          "y": 36.80538558959961,
+          "lateral": -1.1266771551758987
+        },
+        {
+          "id": "ai-4",
+          "s": 1042.0411328258815,
+          "speed": 13.817897065145774,
+          "hp": 100,
+          "y": 36.17240524291992,
+          "lateral": 3.706347412670055
+        },
+        {
+          "id": "ai-5",
+          "s": 1050.564983960181,
+          "speed": 15.850146025561454,
+          "hp": 100,
+          "y": 36.62020492553711,
+          "lateral": -0.7937433266804248
+        },
+        {
+          "id": "player",
+          "s": 1039.3971953144473,
+          "speed": 12.889683214884395,
+          "hp": 100,
+          "y": 36.0474967956543,
+          "lateral": -3.4346983355838394
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 34.47998676517585,
+          "bestLap": 96.14585117930729,
+          "totalTime": 457.0166666665797,
+          "finished": false,
+          "progress": 6235.9962621660625
+        }
+      ],
+      "maxLateral": 4.972758926991604,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 467.0166666665706,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 1925.8495592036325,
+          "speed": 18.101290468540665,
+          "hp": 100,
+          "y": 18.775196075439453,
+          "lateral": -1.509990367321534
+        },
+        {
+          "id": "ai-2",
+          "s": 1031.9566654676723,
+          "speed": 14.51975296685096,
+          "hp": 100,
+          "y": 35.6910400390625,
+          "lateral": 1.6907536808134558
+        },
+        {
+          "id": "ai-3",
+          "s": 1601.529899680313,
+          "speed": 21.670476485219734,
+          "hp": 100,
+          "y": 26.18722915649414,
+          "lateral": -1.12554132312982
+        },
+        {
+          "id": "ai-4",
+          "s": 1255.080086935306,
+          "speed": 28.22092828363376,
+          "hp": 100,
+          "y": 38.33980941772461,
+          "lateral": 2.179685480690531
+        },
+        {
+          "id": "ai-5",
+          "s": 1279.242946689934,
+          "speed": 26.99690108100058,
+          "hp": 100,
+          "y": 37.55550003051758,
+          "lateral": -1.355581105326345
+        },
+        {
+          "id": "player",
+          "s": 1268.9912640207199,
+          "speed": 19.359043595021014,
+          "hp": 100,
+          "y": 37.90519332885742,
+          "lateral": -2.882843421223517
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 44.47998676516676,
+          "bestLap": 96.14585117930729,
+          "totalTime": 467.0166666665706,
+          "finished": false,
+          "progress": 6465.5903308723355
+        }
+      ],
+      "maxLateral": 6.347821826897411,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 477.0166666665615,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2188.0677574494466,
+          "speed": 19.61657611746424,
+          "hp": 100,
+          "y": 11.737981796264648,
+          "lateral": -1.5673079055833428
+        },
+        {
+          "id": "ai-2",
+          "s": 1246.951046162435,
+          "speed": 30.531440373224903,
+          "hp": 100,
+          "y": 38.62092208862305,
+          "lateral": 1.1117453849608911
+        },
+        {
+          "id": "ai-3",
+          "s": 1809.6174012803194,
+          "speed": 18.038330060526114,
+          "hp": 100,
+          "y": 20.567237854003906,
+          "lateral": -0.7373764113240926
+        },
+        {
+          "id": "ai-4",
+          "s": 1561.1058651078893,
+          "speed": 17.91604423377802,
+          "hp": 100,
+          "y": 27.372060775756836,
+          "lateral": -5.519857835569013
+        },
+        {
+          "id": "ai-5",
+          "s": 1581.9118543958057,
+          "speed": 14.943800070638542,
+          "hp": 100,
+          "y": 26.63681983947754,
+          "lateral": -1.833367759098824
+        },
+        {
+          "id": "player",
+          "s": 1577.1835290352983,
+          "speed": 16.155017998763707,
+          "hp": 100,
+          "y": 26.780296325683594,
+          "lateral": 1.2807062563732168
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 54.47998676515766,
+          "bestLap": 96.14585117930729,
+          "totalTime": 477.0166666665615,
+          "finished": false,
+          "progress": 6773.782595886913
+        }
+      ],
+      "maxLateral": 5.519857835569013,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 487.0166666665524,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 2410.328630642188,
+          "speed": 16.010087737471093,
+          "hp": 100,
+          "y": 11.889190673828125,
+          "lateral": -1.7270941501895276
+        },
+        {
+          "id": "ai-2",
+          "s": 1568.4695057917615,
+          "speed": 15.9708509263271,
+          "hp": 100,
+          "y": 27.090925216674805,
+          "lateral": 0.7479566226604348
+        },
+        {
+          "id": "ai-3",
+          "s": 2052.207210390331,
+          "speed": 21.50688784590997,
+          "hp": 100,
+          "y": 14.713793754577637,
+          "lateral": -1.533818708473974
+        },
+        {
+          "id": "ai-4",
+          "s": 1762.8049755988095,
+          "speed": 25.312547176474016,
+          "hp": 100,
+          "y": 21.906892776489258,
+          "lateral": 3.9440651704790155
+        },
+        {
+          "id": "ai-5",
+          "s": 1780.9616547883033,
+          "speed": 19.616735430518652,
+          "hp": 100,
+          "y": 21.337039947509766,
+          "lateral": -3.275656867503652
+        },
+        {
+          "id": "player",
+          "s": 1796.6891953508239,
+          "speed": 17.85744904488823,
+          "hp": 100,
+          "y": 20.878849029541016,
+          "lateral": 0.5634496447982219
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 64.47998676514857,
+          "bestLap": 96.14585117930729,
+          "totalTime": 487.0166666665524,
+          "finished": false,
+          "progress": 6993.288262202439
+        }
+      ],
+      "maxLateral": 5.962175901056456,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 497.0166666665433,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 104.07318421524496,
+          "speed": 39.653049730202625,
+          "hp": 100,
+          "y": 11.86669921875,
+          "lateral": -1.168609619140625
+        },
+        {
+          "id": "ai-2",
+          "s": 1780.3365509736577,
+          "speed": 20.408633501631847,
+          "hp": 100,
+          "y": 21.35614585876465,
+          "lateral": 1.363160171729971
+        },
+        {
+          "id": "ai-3",
+          "s": 2293.319911920131,
+          "speed": 16.12373629913135,
+          "hp": 100,
+          "y": 11.887160301208496,
+          "lateral": -0.48348857997140465
+        },
+        {
+          "id": "ai-4",
+          "s": 1982.5074974903737,
+          "speed": 31.708566597215853,
+          "hp": 100,
+          "y": 16.996335983276367,
+          "lateral": 1.2170869570194018
+        },
+        {
+          "id": "ai-5",
+          "s": 2010.8121554506915,
+          "speed": 27.90002041905823,
+          "hp": 100,
+          "y": 16.07554054260254,
+          "lateral": -3.9519171527807684
+        },
+        {
+          "id": "player",
+          "s": 2043.915213173388,
+          "speed": 22.816031964999816,
+          "hp": 100,
+          "y": 14.98328685760498,
+          "lateral": -0.4193560357238276
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 74.47998676513947,
+          "bestLap": 96.14585117930729,
+          "totalTime": 497.0166666665433,
+          "finished": false,
+          "progress": 7240.514280025003
+        }
+      ],
+      "maxLateral": 4.8947903138770075,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 507.0166666665342,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 501.0833886322239,
+          "speed": 39.62262351587309,
+          "hp": 100,
+          "y": 11.769638061523438,
+          "lateral": -1.2389953974633923
+        },
+        {
+          "id": "ai-2",
+          "s": 2013.697540645895,
+          "speed": 27.842889325274676,
+          "hp": 100,
+          "y": 15.979708671569824,
+          "lateral": 1.0370288644514778
+        },
+        {
+          "id": "ai-3",
+          "s": 2501.914765108785,
+          "speed": 18.12633556900598,
+          "hp": 100,
+          "y": 11.888236045837402,
+          "lateral": -1.569999527892461
+        },
+        {
+          "id": "ai-4",
+          "s": 2226.8524428813134,
+          "speed": 30.093283849368312,
+          "hp": 100,
+          "y": 11.669184684753418,
+          "lateral": 1.5111255204876075
+        },
+        {
+          "id": "ai-5",
+          "s": 2260.8949039271884,
+          "speed": 23.36790124456671,
+          "hp": 100,
+          "y": 11.783980369567871,
+          "lateral": -2.6151269592754463
+        },
+        {
+          "id": "player",
+          "s": 2293.7037964635374,
+          "speed": 17.14378490217038,
+          "hp": 100,
+          "y": 11.88695240020752,
+          "lateral": 0.7282391683833797
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 84.47998676513038,
+          "bestLap": 96.14585117930729,
+          "totalTime": 507.0166666665342,
+          "finished": false,
+          "progress": 7490.3028633151525
+        }
+      ],
+      "maxLateral": 4.4796885584591575,
+      "recoveries": 3
+    },
+    {
+      "phase": "racing",
+      "elapsed": 517.0166666665251,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 761.0152808231287,
+          "speed": 25.607851996146145,
+          "hp": 100,
+          "y": 21.657651901245117,
+          "lateral": -1.1354749714201882
+        },
+        {
+          "id": "ai-2",
+          "s": 2262.193572209534,
+          "speed": 23.63819712362875,
+          "hp": 100,
+          "y": 11.788729667663574,
+          "lateral": 1.6292021716720304
+        },
+        {
+          "id": "ai-3",
+          "s": 250.18937177739735,
+          "speed": 37.21633719311624,
+          "hp": 100,
+          "y": 11.869911193847656,
+          "lateral": -1.1781768798828125
+        },
+        {
+          "id": "ai-4",
+          "s": 2435.6983022006953,
+          "speed": 24.054035832758885,
+          "hp": 100,
+          "y": 11.884011268615723,
+          "lateral": 2.6627807591802797
+        },
+        {
+          "id": "ai-5",
+          "s": 2462.001109406726,
+          "speed": 23.50635485347992,
+          "hp": 100,
+          "y": 11.883949279785156,
+          "lateral": -1.2303655594561105
+        },
+        {
+          "id": "player",
+          "s": 2510.2522665295974,
+          "speed": 21.518409589555745,
+          "hp": 100,
+          "y": 11.88625717163086,
+          "lateral": -0.16944011629350747
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 2,
+          "currentLapTime": 94.47998676512128,
+          "bestLap": 96.14585117930729,
+          "totalTime": 517.0166666665251,
+          "finished": false,
+          "progress": 7706.8513333812125
+        }
+      ],
+      "maxLateral": 4.613179691883295,
+      "recoveries": 3
+    },
+    {
+      "phase": "finished",
+      "elapsed": 519.7739655509623,
+      "cars": [
+        {
+          "id": "ai-1",
+          "s": 823.8150623168549,
+          "speed": 18.72940563064933,
+          "hp": 100,
+          "y": 26.542404174804688,
+          "lateral": -1.6533216088917198
+        },
+        {
+          "id": "ai-2",
+          "s": 2314.0095532956657,
+          "speed": 19.153345930173632,
+          "hp": 100,
+          "y": 11.887786865234375,
+          "lateral": 1.3293079969415402
+        },
+        {
+          "id": "ai-3",
+          "s": 353.2362033299132,
+          "speed": 37.2166848760099,
+          "hp": 100,
+          "y": 11.869027137756348,
+          "lateral": -1.1208864618854542
+        },
+        {
+          "id": "ai-4",
+          "s": 2493.8545267287236,
+          "speed": 17.311511363425005,
+          "hp": 100,
+          "y": 11.888474464416504,
+          "lateral": 1.5557740176055574
+        },
+        {
+          "id": "ai-5",
+          "s": 2516.0051312312708,
+          "speed": 22.023528394055873,
+          "hp": 100,
+          "y": 11.885998725891113,
+          "lateral": -1.1943505860524608
+        },
+        {
+          "id": "player",
+          "s": 0.3595432973847892,
+          "speed": 38.255201112034754,
+          "hp": 100,
+          "y": 11.868868827819824,
+          "lateral": 0.1230010986328125
+        }
+      ],
+      "standings": [
+        {
+          "id": "ai-1",
+          "name": "J. PARK",
+          "rank": 1,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 98.09285652346864,
+          "bestLap": 98.09285652346864,
+          "totalTime": 298.1837637919073,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-3",
+          "name": "S. LEE",
+          "rank": 2,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 101.06741137129157,
+          "bestLap": 101.06741137129157,
+          "totalTime": 308.1565799248884,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-5",
+          "name": "A. HAN",
+          "rank": 3,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.30519730605221,
+          "bestLap": 103.30519730605221,
+          "totalTime": 315.52841888719854,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-4",
+          "name": "Y. CHOI",
+          "rank": 4,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.27690627394796,
+          "bestLap": 103.11773228808644,
+          "totalTime": 316.49901243929986,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "ai-2",
+          "name": "M. KIM",
+          "rank": 5,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 103.32881399055452,
+          "bestLap": 100.14708902219783,
+          "totalTime": 421.2013768899972,
+          "finished": true,
+          "progress": 7794.898600277423
+        },
+        {
+          "id": "player",
+          "name": "PLAYER",
+          "rank": 6,
+          "lap": 3,
+          "completedLaps": 3,
+          "currentLapTime": 97.23728564955849,
+          "bestLap": 96.14585117930729,
+          "totalTime": 519.7739655509623,
+          "finished": true,
+          "progress": 7794.898600277423
+        }
+      ],
+      "maxLateral": 2.6844388519030513,
+      "recoveries": 3
+    }
+  ],
+  "errors": []
+}

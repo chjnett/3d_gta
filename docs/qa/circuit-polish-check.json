@@ -1,0 +1,284 @@
+{
+  "surface": {
+    "checked": 6500,
+    "worst": 0.009083151817321777,
+    "at": {
+      "s": 816,
+      "lane": 2,
+      "type": "circuit-asphalt"
+    }
+  },
+  "performance": {
+    "fps": 39.42751251809624,
+    "p95Ms": 33.400000000000546,
+    "drawCalls": 977,
+    "triangles": 2392642,
+    "viewport": [
+      1440,
+      900
+    ],
+    "adapter": "WebGPU"
+  },
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 900,
+      "rects": [
+        {
+          "selector": ".race-heading",
+          "x": 32,
+          "y": 28,
+          "right": 133.140625,
+          "bottom": 93
+        },
+        {
+          "selector": ".race-lap",
+          "x": 657.59375,
+          "y": 24,
+          "right": 782.40625,
+          "bottom": 64
+        },
+        {
+          "selector": ".race-times",
+          "x": 1284.234375,
+          "y": 28,
+          "right": 1408,
+          "bottom": 81
+        },
+        {
+          "selector": ".race-standings",
+          "x": 32,
+          "y": 138,
+          "right": 202,
+          "bottom": 324
+        },
+        {
+          "selector": ".race-map",
+          "x": 18,
+          "y": 650,
+          "right": 248,
+          "bottom": 836
+        },
+        {
+          "selector": ".race-instruments",
+          "x": 1194,
+          "y": 747,
+          "right": 1408,
+          "bottom": 834
+        },
+        {
+          "selector": ".race-controls",
+          "x": 540.0859375,
+          "y": 838,
+          "right": 899.9140625,
+          "bottom": 882
+        },
+        {
+          "selector": ".map-return",
+          "x": 32,
+          "y": 842,
+          "right": 76.859375,
+          "bottom": 886
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "rects": [
+        {
+          "selector": ".race-heading",
+          "x": 24,
+          "y": 28,
+          "right": 125.140625,
+          "bottom": 93
+        },
+        {
+          "selector": ".race-lap",
+          "x": 449.59375,
+          "y": 24,
+          "right": 574.40625,
+          "bottom": 64
+        },
+        {
+          "selector": ".race-times",
+          "x": 868.234375,
+          "y": 28,
+          "right": 992,
+          "bottom": 81
+        },
+        {
+          "selector": ".race-standings",
+          "x": 24,
+          "y": 138,
+          "right": 194,
+          "bottom": 324
+        },
+        {
+          "selector": ".race-map",
+          "x": 18,
+          "y": 518,
+          "right": 248,
+          "bottom": 704
+        },
+        {
+          "selector": ".race-instruments",
+          "x": 786,
+          "y": 615,
+          "right": 1000,
+          "bottom": 702
+        },
+        {
+          "selector": ".race-controls",
+          "x": 437.1015625,
+          "y": 706,
+          "right": 586.8984375,
+          "bottom": 750
+        },
+        {
+          "selector": ".map-return",
+          "x": 32,
+          "y": 710,
+          "right": 76.859375,
+          "bottom": 754
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "rects": [
+        {
+          "selector": ".race-heading",
+          "x": 16,
+          "y": 16,
+          "right": 116.859375,
+          "bottom": 74
+        },
+        {
+          "selector": ".race-lap",
+          "x": 275.421875,
+          "y": 108,
+          "right": 374,
+          "bottom": 138
+        },
+        {
+          "selector": ".race-times",
+          "x": 280.890625,
+          "y": 16,
+          "right": 374,
+          "bottom": 59
+        },
+        {
+          "selector": ".race-standings",
+          "x": 16,
+          "y": 118,
+          "right": 151,
+          "bottom": 280
+        },
+        {
+          "selector": ".race-map",
+          "x": 0,
+          "y": 664,
+          "right": 136,
+          "bottom": 774
+        },
+        {
+          "selector": ".race-instruments",
+          "x": 214,
+          "y": 697,
+          "right": 374,
+          "bottom": 764
+        },
+        {
+          "selector": ".race-controls",
+          "x": 263.953125,
+          "y": 790,
+          "right": 382,
+          "bottom": 834
+        },
+        {
+          "selector": ".map-return",
+          "x": 16,
+          "y": 790,
+          "right": 56.96875,
+          "bottom": 834
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "rects": [
+        {
+          "selector": ".race-heading",
+          "x": 16,
+          "y": 16,
+          "right": 116.859375,
+          "bottom": 74
+        },
+        {
+          "selector": ".race-lap",
+          "x": 205.421875,
+          "y": 108,
+          "right": 304,
+          "bottom": 138
+        },
+        {
+          "selector": ".race-times",
+          "x": 210.890625,
+          "y": 16,
+          "right": 304,
+          "bottom": 59
+        },
+        {
+          "selector": ".race-standings",
+          "x": 16,
+          "y": 118,
+          "right": 151,
+          "bottom": 280
+        },
+        {
+          "selector": ".race-map",
+          "x": 0,
+          "y": 540,
+          "right": 136,
+          "bottom": 650
+        },
+        {
+          "selector": ".race-instruments",
+          "x": 144,
+          "y": 573,
+          "right": 304,
+          "bottom": 640
+        },
+        {
+          "selector": ".race-controls",
+          "x": 193.953125,
+          "y": 666,
+          "right": 312,
+          "bottom": 710
+        },
+        {
+          "selector": ".map-return",
+          "x": 16,
+          "y": 666,
+          "right": 56.96875,
+          "bottom": 710
+        }
+      ]
+    }
+  ],
+  "rightSteering": 3.8538908724774825,
+  "recovery": {
+    "hp": 100,
+    "count": 1
+  },
+  "railImpact": {
+    "hp": 73.6773853262261,
+    "sounds": 2,
+    "rail": true,
+    "maxLateral": 14.949423037187156
+  },
+  "errors": []
+}

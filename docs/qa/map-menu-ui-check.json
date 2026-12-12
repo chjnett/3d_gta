@@ -8,40 +8,46 @@
     {
       "width": 1440,
       "overflow": 0,
-      "rows": 8,
+      "rows": 9,
       "minTarget": 56,
       "image": 1440
     },
     {
       "width": 1024,
       "overflow": 0,
-      "rows": 8,
+      "rows": 9,
       "minTarget": 48,
       "image": 1440
     },
     {
       "width": 768,
       "overflow": 0,
-      "rows": 8,
+      "rows": 9,
       "minTarget": 56,
       "image": 1440
     },
     {
       "width": 390,
       "overflow": 0,
-      "rows": 8,
+      "rows": 9,
       "minTarget": 54,
       "image": 1440
     },
     {
       "width": 320,
       "overflow": 0,
-      "rows": 8,
+      "rows": 9,
       "minTarget": 54,
       "image": 1440
     }
   ],
   "destinations": [
+    {
+      "id": "circuit",
+      "preview": true,
+      "href": "?world=circuit",
+      "runtimeStarted": false
+    },
     {
       "id": "classic",
       "preview": true,

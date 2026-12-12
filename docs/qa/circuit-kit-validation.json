@@ -1,0 +1,465 @@
+{
+  "status": "passed",
+  "generator": "tools/blender/circuit_kit.py",
+  "blender_version": "5.3.0",
+  "units": "metres",
+  "axes": {
+    "up": "+Y",
+    "front": "-Z",
+    "width": "X"
+  },
+  "layout": "Six unassembled groups sharing ground-centred origin under circuit-kit",
+  "root": "circuit-kit",
+  "triangles": 73652,
+  "triangle_budget": 100000,
+  "mesh_objects": 45,
+  "unique_meshes": 22,
+  "glb_bytes": 2293680,
+  "blend_bytes": 504995,
+  "combined_bytes": 2798675,
+  "limits": {
+    "glb_bytes_exclusive": 10000000,
+    "combined_bytes_inclusive": 25000000
+  },
+  "embedded_images": 0,
+  "textures": 0,
+  "backup_files_enabled": false,
+  "uv": "UV_Metres_2m, box projected; one UV unit per two metres",
+  "materials": [
+    {
+      "name": "MAT_Concrete",
+      "base_color": [
+        0.4300000071525574,
+        0.4449999928474426,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_ConcretePale",
+      "base_color": [
+        0.5,
+        0.5099999904632568,
+        0.49000000953674316,
+        1.0
+      ],
+      "roughness": 0.8700000047683716,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_ConcreteWeathered",
+      "base_color": [
+        0.375,
+        0.39500001072883606,
+        0.38999998569488525,
+        1.0
+      ],
+      "roughness": 0.9399999976158142,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_ConcreteEdge",
+      "base_color": [
+        0.5600000023841858,
+        0.5649999976158142,
+        0.5400000214576721,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_Steel",
+      "base_color": [
+        0.11500000208616257,
+        0.14000000059604645,
+        0.1550000011920929,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.7799999713897705
+    },
+    {
+      "name": "MAT_Galvanized",
+      "base_color": [
+        0.47999998927116394,
+        0.5299999713897705,
+        0.550000011920929,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.8199999928474426
+    },
+    {
+      "name": "MAT_RoofSilver",
+      "base_color": [
+        0.6299999952316284,
+        0.6700000166893005,
+        0.6899999976158142,
+        1.0
+      ],
+      "roughness": 0.3199999928474426,
+      "metallic": 0.8399999737739563
+    },
+    {
+      "name": "MAT_Mullion",
+      "base_color": [
+        0.02800000086426735,
+        0.039000000804662704,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.3400000035762787,
+      "metallic": 0.6200000047683716
+    },
+    {
+      "name": "MAT_GlassBlue",
+      "base_color": [
+        0.07500000298023224,
+        0.17499999701976776,
+        0.23499999940395355,
+        1.0
+      ],
+      "roughness": 0.1599999964237213,
+      "metallic": 0.33000001311302185
+    },
+    {
+      "name": "MAT_GlassBlueAlt",
+      "base_color": [
+        0.10000000149011612,
+        0.20499999821186066,
+        0.25999999046325684,
+        1.0
+      ],
+      "roughness": 0.1899999976158142,
+      "metallic": 0.30000001192092896
+    },
+    {
+      "name": "MAT_Shutter",
+      "base_color": [
+        0.44999998807907104,
+        0.49000000953674316,
+        0.5099999904632568,
+        1.0
+      ],
+      "roughness": 0.4300000071525574,
+      "metallic": 0.6800000071525574
+    },
+    {
+      "name": "MAT_Interior",
+      "base_color": [
+        0.04500000178813934,
+        0.052000001072883606,
+        0.054999999701976776,
+        1.0
+      ],
+      "roughness": 0.8700000047683716,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_SeatBlue",
+      "base_color": [
+        0.04500000178813934,
+        0.11999999731779099,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.4699999988079071,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_SeatGray",
+      "base_color": [
+        0.3700000047683716,
+        0.41999998688697815,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_Rubber",
+      "base_color": [
+        0.017000000923871994,
+        0.019999999552965164,
+        0.02199999988079071,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_WhiteSign",
+      "base_color": [
+        0.8899999856948853,
+        0.8999999761581421,
+        0.8700000047683716,
+        1.0
+      ],
+      "roughness": 0.4300000071525574,
+      "metallic": 0.0
+    },
+    {
+      "name": "MAT_LensRed",
+      "base_color": [
+        0.30000001192092896,
+        0.00800000037997961,
+        0.006000000052154064,
+        1.0
+      ],
+      "roughness": 0.23000000417232513,
+      "metallic": 0.15000000596046448
+    },
+    {
+      "name": "MAT_Light",
+      "base_color": [
+        0.800000011920929,
+        0.8500000238418579,
+        0.8500000238418579,
+        1.0
+      ],
+      "roughness": 0.2199999988079071,
+      "metallic": 0.15000000596046448
+    }
+  ],
+  "groups": {
+    "pit_building": {
+      "bounds_m": {
+        "min": [
+          -30.015,
+          0.0,
+          -7.5
+        ],
+        "max": [
+          30.015,
+          9.0,
+          7.5
+        ],
+        "size": [
+          60.03,
+          9.0,
+          15.0
+        ]
+      },
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 15572,
+      "mesh_objects": 15,
+      "unique_meshes": 13,
+      "materials": [
+        "MAT_Concrete",
+        "MAT_ConcreteEdge",
+        "MAT_ConcretePale",
+        "MAT_ConcreteWeathered",
+        "MAT_Galvanized",
+        "MAT_GlassBlue",
+        "MAT_GlassBlueAlt",
+        "MAT_Interior",
+        "MAT_Light",
+        "MAT_Mullion",
+        "MAT_RoofSilver",
+        "MAT_Rubber",
+        "MAT_Shutter",
+        "MAT_Steel"
+      ]
+    },
+    "grandstand": {
+      "bounds_m": {
+        "min": [
+          -32.5,
+          0.0,
+          -9.0
+        ],
+        "max": [
+          32.5,
+          12.0,
+          9.0
+        ],
+        "size": [
+          65.0,
+          12.0,
+          18.0
+        ]
+      },
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 37984,
+      "mesh_objects": 17,
+      "unique_meshes": 4,
+      "materials": [
+        "MAT_Concrete",
+        "MAT_ConcreteEdge",
+        "MAT_ConcretePale",
+        "MAT_ConcreteWeathered",
+        "MAT_Galvanized",
+        "MAT_RoofSilver",
+        "MAT_SeatBlue",
+        "MAT_SeatGray",
+        "MAT_Steel",
+        "MAT_WhiteSign"
+      ]
+    },
+    "timing_gantry": {
+      "bounds_m": {
+        "min": [
+          -12.0,
+          0.0,
+          -1.5
+        ],
+        "max": [
+          12.0,
+          8.0,
+          1.5
+        ],
+        "size": [
+          24.0,
+          8.0,
+          3.0
+        ]
+      },
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 4776,
+      "mesh_objects": 1,
+      "unique_meshes": 1,
+      "materials": [
+        "MAT_ConcreteWeathered",
+        "MAT_Galvanized",
+        "MAT_LensRed",
+        "MAT_Light",
+        "MAT_Mullion",
+        "MAT_RoofSilver",
+        "MAT_Rubber",
+        "MAT_Steel"
+      ]
+    },
+    "marshal_post": {
+      "bounds_m": {
+        "min": [
+          -1.75,
+          0.0,
+          -2.3362
+        ],
+        "max": [
+          2.69,
+          5.3775,
+          2.25
+        ],
+        "size": [
+          4.44,
+          5.3775,
+          4.5862
+        ]
+      },
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2248,
+      "mesh_objects": 2,
+      "unique_meshes": 2,
+      "materials": [
+        "MAT_ConcretePale",
+        "MAT_ConcreteWeathered",
+        "MAT_Galvanized",
+        "MAT_GlassBlue",
+        "MAT_GlassBlueAlt",
+        "MAT_Mullion",
+        "MAT_RoofSilver",
+        "MAT_Steel"
+      ]
+    },
+    "tire_stack": {
+      "bounds_m": {
+        "min": [
+          -1.2,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          1.2,
+          0.9,
+          0.5
+        ],
+        "size": [
+          2.4,
+          0.9,
+          1.0
+        ]
+      },
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 12672,
+      "mesh_objects": 9,
+      "unique_meshes": 1,
+      "materials": [
+        "MAT_Rubber"
+      ]
+    },
+    "distance_board": {
+      "bounds_m": {
+        "min": [
+          -0.65,
+          0.0,
+          -0.175
+        ],
+        "max": [
+          0.65,
+          2.0,
+          0.325
+        ],
+        "size": [
+          1.3,
+          2.0,
+          0.5
+        ]
+      },
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 400,
+      "mesh_objects": 1,
+      "unique_meshes": 1,
+      "materials": [
+        "MAT_ConcreteWeathered",
+        "MAT_Galvanized",
+        "MAT_WhiteSign"
+      ]
+    }
+  },
+  "checks": {
+    "six_required_groups": true,
+    "glb_header_valid": true,
+    "no_embedded_textures": true,
+    "triangles_with_instances_under_budget": true,
+    "glb_under_10MB": true,
+    "combined_under_25MB": true,
+    "material_variation_exported": "Concrete / ConcretePale / ConcreteWeathered / ConcreteEdge",
+    "no_render_generated": true
+  },
+  "notes": [
+    "Glass uses opaque reflective blue PBR for reliable host rendering without transmission sorting.",
+    "Triangle total counts every linked instance, not only unique buffer geometry.",
+    "Construction seams, bevels, roof corrugation, tire grooves are actual geometry.",
+    "Shared seat rows, tires and AC units retain linked mesh data.",
+    "Parent must extract/clone named groups before placing; their bounds overlap intentionally."
+  ]
+}

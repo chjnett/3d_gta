@@ -1,0 +1,13 @@
+{
+  "source": "original project sportscar.glb; no external car mesh redistributed",
+  "objects": 99,
+  "triangles": 110372,
+  "bytes": 2841504,
+  "movingParts": [
+    "wheel_lf",
+    "wheel_rf",
+    "wheel_lr",
+    "wheel_rr",
+    "steeringw"
+  ]
+}

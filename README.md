@@ -1,10 +1,24 @@
 # SEOUL 서울 (port-solana)
 
+## Baegun Circuit — GT Sprint
+
+Select **백운 서킷** in the launcher or [open the race](http://127.0.0.1:5175/?world=circuit).
+Race five AI drivers over three laps of a 2.60 km mountain course. Blender-built
+GT cars and track facilities, 2K scanned PBR surfaces, photographic HDR lighting,
+4096² shadows and denoised contact occlusion give this destination its own graphics.
+Press Enter to start, WASD to drive, V for cockpit/chase and R to recover.
+
+![Baegun Circuit gameplay](docs/qa/circuit-cover.png)
+
+[Watch the 18-second gameplay demo](docs/circuit-demo.mp4) (chase + cockpit, silent)
+· [Controls, assets, performance and verification](docs/BAEGUN_CIRCUIT.md)
+· [References and licences](docs/CIRCUIT_ASSETS.md)
+
 ## Map selection
 
 Open [the game](http://127.0.0.1:5175/) to choose a starting map before the 3D
-engine loads: the existing city, five Han River bridges, the Korean neighborhood,
-or the waterfront. Each has a game preview. Click **주행 시작** to play and
+engine loads: Baegun Circuit, the existing city, five Han River bridges, the Korean
+neighborhood, or the waterfront. Each has a game preview. Click **주행 시작** to play and
 **맵 선택** in the game to return. Your last selection is remembered locally.
 Existing direct game links continue to work. [Details](docs/MAP_SELECTION.md).
 

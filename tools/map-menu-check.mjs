@@ -13,14 +13,14 @@ try{
   page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message);});
   page.on('request',r=>requests.push(r.url()));
   await page.goto(base+'/');await page.locator('#map-menu').waitFor();
-  assert.equal(await page.locator('.map-option').count(),8);
+  assert.equal(await page.locator('.map-option').count(),MAPS.length);
   report.entry=await page.evaluate(()=>({hasGame:!!window.__game,hasReadyHook:!!window.__worldTaste,selected:document.querySelector('#map-menu').dataset.selectedMap}));
   assert.ok(!report.entry.hasGame&&!report.entry.hasReadyHook);
   assert.ok(!requests.some(url=>url.includes('/gameBoot.js')||url.endsWith('.glb')||url.includes('rapier_wasm')),'Engine/models must wait for a map choice');
   await page.keyboard.press('Tab');assert.equal(await page.locator('.menu-skip').evaluate(e=>e===document.activeElement),true);
   await page.locator('[data-map="classic"]').focus();await page.keyboard.press('End');
   assert.equal(await page.locator('#map-menu').getAttribute('data-selected-map'),'waterfront');
-  await page.keyboard.press('Home');assert.equal(await page.locator('#map-menu').getAttribute('data-selected-map'),'classic');
+  await page.keyboard.press('Home');assert.equal(await page.locator('#map-menu').getAttribute('data-selected-map'),MAPS[0].id);
   report.viewports=[];
   for(const [width,height] of [[1440,900],[1024,768],[768,1024],[390,844],[320,720]]){
     await page.setViewportSize({width,height});await page.locator('[data-map="wonhyo"]').click();
@@ -49,10 +49,10 @@ try{
       const g=window.__game;g.pauseLoop(true);g.drive({handbrake:1});
       const v=g.game.vehicle;g.view('third');g.rig.state.carDist=12;g.rig.state.pitch=-.26;g.rig.state.yaw=v.yaw+Math.PI-.5;
       for(let i=0;i<30;i++)g.frame(1/60);
-      return {world:g.provider?'han':'classic',road:g.spawn?.road.name,bridge:g.spawn?.road.bridgeName,position:v.position.toArray(),hasCombat:!!g.combat,hasVehicle:!!v};
+      return {world:g.world==='circuit'?'circuit':g.provider?'han':'classic',road:g.spawn?.road.name,bridge:g.spawn?.road.bridgeName,position:v.position.toArray(),hasCombat:!!g.combat,hasVehicle:!!v};
     });
     assert.equal(state.world,map.world);if(map.bridge)assert.equal(state.bridge,map.bridge);
-    assert.ok(state.hasVehicle&&state.hasCombat&&state.position.every(Number.isFinite));
+    assert.ok(state.hasVehicle&&(map.world==='circuit'||state.hasCombat)&&state.position.every(Number.isFinite));
     const hidden=await page.addStyleTag({content:'#hud-root,.map-return,#wt-loader,body>div[style*="position: fixed"],body>div[style*="position:fixed"]{visibility:hidden!important}'});
     // Real-mode HUD has no ID. Keep the game canvas and hide other body children for the clean preview.
     const clean=await page.addStyleTag({content:'body>div,body>a{visibility:hidden!important}'});
@@ -68,5 +68,5 @@ try{
   assert.match(await blocked.locator('.map-start').getAttribute('href'),/world=classic/);await blocked.close();
   assert.deepEqual(errors,[]);report.errors=errors;
   writeFileSync(`docs/qa/map-menu-${menuOnly?'ui-':''}check.json`,JSON.stringify(report,null,2));
-  console.log(menuOnly?'PASS final menu previews, destinations, keyboard, responsive layout and disabled storage':'PASS menu, all eight game starts, return links, keyboard, responsive layout and disabled storage');
+  console.log(menuOnly?'PASS final menu previews, destinations, keyboard, responsive layout and disabled storage':`PASS menu, all ${MAPS.length} game starts, return links, keyboard, responsive layout and disabled storage`);
 }finally{await browser.close();}

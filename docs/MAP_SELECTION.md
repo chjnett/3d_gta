@@ -6,10 +6,11 @@ selection mark; local Korean type and a full-height game screenshot.
 Voice: short Korean game controls, actual map names, no invented locations or claims.
 
 The root URL opens the map selector before the WebGPU renderer, physics and game
-models are loaded. Select one of eight existing starting locations and click
+models are loaded. Select one of nine starting destinations and click
 "주행 시작". The selected map's own game screenshot is the preview.
 
 - Existing procedural Seoul city.
+- Baegun Circuit: separate physical GT race world, five AI rivals and three laps.
 - Wonhyo, Hangang, Mapo, Dongjak and Banpo bridges in the real-road mode.
 - Korean residential street and Han River waterfront starting areas.
 
@@ -41,8 +42,10 @@ The browser check selects and starts every entry, verifies the actual runtime
 world/spawn, returns to the menu and checks recent selection, keyboard access,
 storage failure, preview images, responsive overflow and deferred game loading.
 
-All eight starts and returns passed in the browser. The final UI check covers
+All eight original starts and returns passed in the browser. The new circuit
+passed a separate complete physical race and UI check. All nine preview URLs
+and menu selections passed. The final UI check covers
 1440, 1024, 768, 390 and 320 px widths, including reduced-motion rendering.
-The game/route unit checks now total 23 passing tests. Screenshots and the two
+The game/route/asset unit checks now total 49 passing tests. Screenshots and the two
 browser reports are under `docs/qa/map-menu-*`. See the separate design audit
 for the marketing checker rules that do not fit this in-game interface.

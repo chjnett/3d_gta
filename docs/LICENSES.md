@@ -27,4 +27,13 @@ verified. It is not a runtime asset. Do not publish this reference file as a
 reusable asset pack without establishing permission.
 
 No Google map/Street View/photogrammetry content was extracted. No paid API,
-paid asset, external texture or DEM data is included in this pass.
+paid asset or DEM data is included.
+
+## Baegun Circuit surfaces and HDRI
+
+The circuit adds thirteen Poly Haven [CC0 assets](https://polyhaven.com/license),
+including 2K scanned surface maps and an HDR sky. Exact source URLs and pinned
+hashes are in `data/circuit/assets.json`; author/reference details are in
+[CIRCUIT_ASSETS.md](CIRCUIT_ASSETS.md). The circuit car, building kit and track
+geometry derive from original project assets and newly authored Blender geometry.
+No external Ferrari mesh, reference photograph or reference video is redistributed.

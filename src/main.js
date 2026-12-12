@@ -12,7 +12,8 @@ if(shouldShowMapMenu(params)){
     const back=document.createElement('a');back.className='map-return';back.href='?menu=1';back.textContent='← 맵 선택';
     document.body.append(back);
   }
-  import('./gameBoot.js').catch(error=>{
+  const runtime=params.get('world')==='circuit'?import('./world/circuit/boot.js').then(m=>m.bootCircuit({params})):import('./gameBoot.js');
+  runtime.catch(error=>{
     document.getElementById('wt-loader')?.remove();
     const message=document.createElement('div');message.id='failure';
     message.textContent=`게임을 불러오지 못했습니다. ${error.message}`;document.body.append(message);
