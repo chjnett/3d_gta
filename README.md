@@ -32,9 +32,9 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 
 ## Driving gameplay
 
-[![▶ Main gameplay demo — 60-second daytime drive](docs/sportscar-preview.gif)](https://raw.githubusercontent.com/chjnett/3d_gta/main/docs/sportscar-day.mp4)
+[![▶ Main gameplay demo — 60-second daytime drive](docs/sportscar-preview.gif)](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/sportscar-day.mp4)
 
-**[▶ Play the main gameplay demo (60 seconds)](https://raw.githubusercontent.com/chjnett/3d_gta/main/docs/sportscar-day.mp4)**
+**[▶ Play the main gameplay demo (60 seconds)](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/sportscar-day.mp4)**
 
 [Daytime driving — 60 seconds](docs/sportscar-day.mp4) ·
 [Police / car-swap demo — 48 seconds](docs/main-demo.mp4) ·
