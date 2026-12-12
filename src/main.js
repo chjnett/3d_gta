@@ -155,6 +155,9 @@ async function boot() {
   // the Blender sports car unless ?car=N picks one of the built-in models
   const sportsOk = !params.has('car') && await loadSportsCar('./models/sportscar.glb');
   const heroCar = vehicles.spawnDynamic({ model: sportsOk ? 'sports' : Number(params.get('car') ?? 1), color: Number(params.get('color') ?? (params.get('car') === '8' ? 100 : 2)), x: spawnNode[0] * BLOCK + 44, y: gen.heightAt(spawnNode[0] * BLOCK + 44, spawnNode[1] * BLOCK - PARK_LANE), z: spawnNode[1] * BLOCK - PARK_LANE, yaw: -Math.PI / 2 });
+  // the muscle car from the character sheet (tools/blender/musclecar.py), parked behind it in dark cherry
+  const muscleX = heroCar.position.x + 7.5;
+  const muscleCar = vehicles.spawnDynamic({ model: 9, color: 11, x: muscleX, y: gen.heightAt(muscleX, heroCar.position.z), z: heroCar.position.z, yaw: -Math.PI / 2 });
   // a delivery scooter at the curb in front of it (more bikes stand in parking slots around the city)
   const heroMoto = await motoModelsReady && vehicles.spawnDynamic({ model: 'scooter', color: 3, x: heroCar.position.x - 6.5, y: gen.heightAt(heroCar.position.x - 6.5, heroCar.position.z), z: heroCar.position.z, yaw: -Math.PI / 2 });
   const traffic = createTraffic({ scene, physics, gen, atmosphere, count: Number(params.get('traffic') || 30), buses: Number(params.get('buses') ?? 6), stopExclude: subway ? subway.blocksStop : null });
@@ -468,6 +471,7 @@ async function boot() {
     },
     enterHeroCar: () => enterVehicle(heroCar),
     enterHeroMoto: () => heroMoto && enterVehicle(heroMoto),
+    enterMuscleCar: () => enterVehicle(muscleCar),
     exitCar: () => { if (game.vehicle) exitVehicle(); },
     cruise: (on = true) => (game.vehicle ? cruise.set(on, game.vehicle) : false),
     view: (mode) => { rig.state.mode = mode; },
