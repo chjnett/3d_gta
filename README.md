@@ -14,6 +14,11 @@ colour and momentum carry over to player control; you can get out and re-enter
 it or return to your sports car. This also works for cars and bikes in the original city.
 [Changes and remaining limits](docs/DRIVING_REALISM.md).
 
+Han River mode now includes police pursuit and player combat. Press **P** for a
+three-star pursuit: cruisers intercept and contain, then officers dismount to
+fight. Exit with **E**, right mouse to aim, left mouse to shoot, **R** to reload.
+[Police tactics, controls and verification](docs/POLICE_COMBAT.md).
+
 ![Driver-seat road view](docs/qa/driving-traffic.png)
 
 ## Korean environment reference pass

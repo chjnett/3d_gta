@@ -11,13 +11,18 @@ import { createGunFx, createPistolMesh, muzzleOf, aimPose, rayVsPerson } from '.
 
 const CLIP = 12, RESERVE = 84, DAMAGE = 34, RANGE = 220;
 
-export function createCombat({ scene, physics, gen, camera, rig, player, peds, input, hud, audio, atmosphere, game, onRespawn }) {
+export function createCombat({ scene, physics, gen, camera, rig, player, peds = {peds:[],panic(){}}, input, hud, audio, atmosphere, game, onRespawn, navigation = null, reportGunfire = false }) {
   const fx = createGunFx(scene);
   const wanted = createWanted();
-  const police = createPolice({ scene, physics, gen, atmosphere, fx, onShot: (from, d) => audio.gunshot?.(d) });
+  const police = createPolice({ scene, physics, gen, atmosphere, fx, navigation, onShot: (from, d) => audio.gunshot?.(d) });
   const gun = createPistolMesh();
   player.human.bones.handR.add(gun);
   gun.visible = false;
+  const viewRoot=new THREE.Group(),viewGun=createPistolMesh();viewRoot.name='player-first-person-pistol';
+  viewRoot.add(viewGun);scene.add(viewRoot);viewRoot.visible=false;
+  viewGun.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,1,0)));
+  viewGun.scale.setScalar(1);
+  viewGun.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.depthTest=false;o.material.depthWrite=false;o.renderOrder=100;o.castShadow=false;}});
 
   const st = {
     health: 100, clip: CLIP, reserve: RESERVE, reload: 0, fireCd: 0, drawn: 0, aim: 0, hurtT: 99,
@@ -29,8 +34,8 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
 
   function crime(type, at) {
     // the same kind of crime counts again only after a beat (a burst of fire is one crime per half second)
-    const now = performance.now();
-    if (type === 'shotsFired' && now - (st.crimeCd[type] ?? 0) < 500) return;
+    const now = game.time*1000;
+    if (type === 'shotsFired' && now - (st.crimeCd[type] ?? -Infinity) < 500) return;
     st.crimeCd[type] = now;
     wanted.crime(CRIME[type], at ?? player.position);
   }
@@ -60,6 +65,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
 
   function finish(kind) {
     st.phase = kind; st.phaseT = 0; st.fall = 0;
+    game.scripted=null;
     hud.banner?.(kind === 'busted' ? 'BUSTED' : 'WASTED', kind);
     audio.sting?.(kind);
     input.enabled = false;
@@ -81,6 +87,11 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     hud.banner?.(null);
     onRespawn?.(kind);
     hud.toast(kind === 'busted' ? '경찰서에서 풀려났습니다' : '병원에서 퇴원했습니다');
+  }
+  function poseViewGun(){
+    viewRoot.position.copy(camera.position);viewRoot.quaternion.copy(camera.quaternion);
+    viewGun.position.set(.2-st.aim*.2,-.18+st.aim*.145,-.48-st.aim*.08+st.recoil*1.5);
+    viewRoot.updateWorldMatrix(true,true);
   }
 
   /** Fire one round along the camera's aim. */
@@ -106,9 +117,8 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
       if (t !== null && t < best) { best = t; hitKind = 'ped'; hitObj = p; }
     }
     end.copy(origin).addScaledVector(dir, best);
-    const muzzle = rig.state.mode === 'first'
-      ? from.copy(camera.position).addScaledVector(dir, 0.5).addScaledVector(up, -0.18)
-      : muzzleOf(gun, from);
+    if(rig.state.mode==='first')poseViewGun();else gun.updateWorldMatrix(true,false);
+    const muzzle = muzzleOf(rig.state.mode==='first'?viewGun:gun,from);
     fx.flash(muzzle);
     fx.tracer(muzzle, end);
     audio.gunshot?.(0);
@@ -131,7 +141,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     // shots with people around are a crime, and send them running
     const near = peds.peds.some((p) => p.state === 'walk' && p.pos.distanceToSquared(player.position) < 35 * 35)
       || police.officers.some((o) => o.state !== 'down' && o.feet.distanceToSquared(player.position) < 50 * 50);
-    if (near) crime('shotsFired');
+    if (near||reportGunfire) crime('shotsFired');
     peds.panic(player.position, 35);
     if (st.clip === 0 && st.reserve > 0) startReload();
   }
@@ -179,7 +189,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
       const lv = inCar ? v.phys.body.linvel() : player.state.vel;
       const out = police.update(dt, {
         stars: wanted.stars, feet: inCar ? v.position : focus, inCar: !!inCar, carPos: inCar ? v.position : null,
-        vel: { x: lv.x, z: lv.z }, speed: inCar ? v.speed : player.state.speed,
+        vel: { x: lv.x, z: lv.z }, speed: inCar ? v.speed : player.state.speed,yaw:inCar?v.yaw:player.state.yaw,
         ignore: [player.body.handle, ...(inCar ? [v.phys.body.handle] : [])],
         camDir: camera.getWorldDirection(new THREE.Vector3()), search: wanted.searching ? wanted.state.lastSeen : null, armed: game.mode === 'foot' && (st.drawn > 0 || st.aim > 0.1), firing: st.drawn > 2.5, busy: st.phase !== 'play' || game.mode === 'metro',
       });
@@ -213,6 +223,9 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
       }
       const onFoot = game.mode === 'foot';
       gun.visible = onFoot && (st.drawn > 0 || st.aim > 0.05 || st.reload > 0);
+      viewRoot.visible=gun.visible&&rig.state.mode==='first'&&st.phase==='play';
+      gun.visible=gun.visible&&rig.state.mode!=='first';
+      if(viewRoot.visible)poseViewGun();
       const h = player.human;
       if (st.phase === 'wasted' && onFoot) {
         // fall flat on your back

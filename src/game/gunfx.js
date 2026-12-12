@@ -4,6 +4,13 @@
 // and the first shot does not stall.
 import * as THREE from 'three/webgpu';
 
+export function hasLineOfSight(physics,from,to,ignore=[]){
+  const x=to.x-from.x,y=to.y-from.y,z=to.z-from.z,d=Math.hypot(x,y,z);
+  if(d<.05)return true;
+  const hit=physics.castRay(from,{x:x/d,y:y/d,z:z/d},d,ignore);
+  return !hit||hit.toi>=d-.03;
+}
+
 const PARK = -5000;
 
 export function createGunFx(scene) {

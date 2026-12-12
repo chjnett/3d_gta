@@ -339,20 +339,23 @@ const weighted = (rng, w) => { let t = rng.next() * w.reduce((a, b) => a + b, 0)
 
 function pedParts(rng, district) {
   const P = [];
+  const police=district==='police';
   const add = (g, bone, hex, rough = 0.8, metal = 0) => P.push(part(g, bone, hex, rough, metal));
   const fem = rng.chance(0.5);
   const heavy = rng.chance(0.16), slim = !heavy && rng.chance(0.3);
   const w = (heavy ? 1.14 : slim ? 0.9 : 1) * (0.96 + rng.next() * 0.08);
   const skin = rng.pick(SKIN), hairCol = rng.chance(0.12) ? 0xb9b2a5 : rng.pick(HAIR);
   let top = TOPS[weighted(rng, WARDROBE[district] ?? WARDROBE.default)];
+  if(police)top='long';
   if (top === 'dress' && !fem) top = 'tee';
-  const shirt = rng.pick(SHIRT), accent = rng.pick(ACCENT);
+  const shirt = police?0x8cb6d3:rng.pick(SHIRT), accent = rng.pick(ACCENT);
   const suitCol = rng.pick(SUIT);
   const beach = district === 'beach';
   let bottom = top === 'suit' ? 'trousers' : top === 'dress' ? 'none'
     : rng.chance(beach ? 0.6 : 0.2) ? 'shorts' : fem && rng.chance(0.22) ? 'skirt' : rng.chance(0.5) ? 'jeans' : 'trousers';
-  const pants = bottom === 'jeans' ? rng.pick([0x3e4b5c, 0x2b3442, 0x23314a, 0x6c7f95, 0x1d1f23]) : top === 'suit' ? suitCol : rng.pick(PANTS);
-  const shoeKind = top === 'suit' ? 'dress' : beach && rng.chance(0.5) ? 'sandal' : rng.chance(0.2) ? 'boot' : 'sneaker';
+  if(police)bottom='trousers';
+  const pants = police?0x192b43:bottom === 'jeans' ? rng.pick([0x3e4b5c, 0x2b3442, 0x23314a, 0x6c7f95, 0x1d1f23]) : top === 'suit' ? suitCol : rng.pick(PANTS);
+  const shoeKind = police?'boot':top === 'suit' ? 'dress' : beach && rng.chance(0.5) ? 'sandal' : rng.chance(0.2) ? 'boot' : 'sneaker';
   const shoeCol = shoeKind === 'dress' ? rng.pick([0x1a1a1a, 0x3a2416]) : rng.pick(SHOES);
   const S = (n) => B[n];
 
@@ -492,12 +495,12 @@ function pedParts(rng, district) {
     }
   }
   // ---- things people carry
-  if (rng.chance(0.14) && top !== 'suit') {   // backpack
+  if (!police && rng.chance(0.14) && top !== 'suit') {   // backpack
     const c = rng.pick([0x1d1d1d, 0x2c4f7c, 0x9b2b2b, 0x3d6b45, 0x5a5048]);
     add(rbox(0.28 * w, 0.36, 0.13, [0, 1.25, -0.17 * w]), S('chest'), c, 0.85);
     add(rbox(0.2 * w, 0.14, 0.05, [0, 1.16, -0.25 * w]), S('chest'), c, 0.85);
     for (const sx of [-1, 1]) add(boxG(0.035, 0.3, 0.012, [sx * 0.1, 1.32, sh * 0.6 + 0.01], 0, 0.08), S('chest'), c, 0.85);
-  } else if (fem && rng.chance(0.3)) {   // shoulder bag at the hip, its strap across the chest
+  } else if (!police && fem && rng.chance(0.3)) {   // shoulder bag at the hip, its strap across the chest
     const c = rng.pick([0x5a3a22, 0x1d1d1d, 0xb23a2e, 0xe8d9a8, 0x7a6b55]);
     add(rbox(0.06, 0.18, 0.24, [-0.2 * w, 1.0, 0]), S('chest'), c, 0.45);
     add(boxG(0.025, 0.56, 0.01, [0, 1.25, sh * 0.62 + 0.01], -0.62), S('chest'), c, 0.45);

@@ -24,7 +24,9 @@ elevation map and complete route network are still pending. See DRIVING_REALISM.
 7. **Water reflection is sky-only.** No true reflected bridge/building image yet;
    water is an opaque first-pass material with subtle animated colour ripples.
 8. **Real-mode systems still pending.** Existing NPC traffic, police, subway and
-   cruise work in procedural mode only. Real mode reuses manual drive and foot controls.
+   cruise were initially procedural-only. The driving branch now connects local
+   traffic, police pursuit and pistol combat to real mode; subway and cruise
+   integration are still pending. See POLICE_COMBAT.md for tested behavior.
 9. **Streaming limits.** Whole dataset loads initially. Active meshes rebuild on
    main thread on 512 m cell changes; far background city is incomplete.
 10. **Data coverage.** Building relations, complex roof forms, terrain, tunnels,

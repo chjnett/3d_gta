@@ -14,13 +14,15 @@ import { loadSportsCar } from '../../vehicles/sportsCar.js';
 import { glassInside } from '../../vehicles/carModel.js';
 import { createAudio } from '../../audio/audio.js';
 import { createRain } from '../../render/rain.js';
-import { onVehicleImpact } from '../../vehicles/vehiclePhysics.js';
+import { createCombat } from '../../game/combat.js';
 import { RealWorldProvider } from './provider.js';
 import { createRealScene } from './scene.js';
 import { loadKoreanKit } from './koreanEnvironment.js';
 import { buildDrivingNetwork } from './roadNetwork.js';
 import { loadGlbCars } from '../../vehicles/glbCars.js';
 import { createRoadTraffic } from './roadTraffic.js';
+import { createPoliceNavigation } from './policeNavigation.js';
+import { createRoadCombatHud } from './combatHud.js';
 
 export async function bootHanRiver({ params, loader, readyResolve }) {
   const started = performance.now();
@@ -53,7 +55,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   let car = vehicles.spawnDynamic({ model: 'sports', x: spawn.x, y: spawn.y, z: spawn.z, yaw: spawn.yaw });
   const player = createPlayer({ physics, scene, spawn }); player.setActive(false);
   vehicles.enter(car);
-  const game = { mode: 'car', vehicle: car, scripted: null, time: 0 };
+  const game = { mode: 'car', vehicle: car, scripted: null, time: 0,timeScale:1 };
   const rig = createCameraRig({ camera, physics }); rig.state.yaw = spawn.yaw + Math.PI;
   rig.state.mode=params.get('view')==='third'?'third':'first';rig.state.pitch=-.035;rig.state.fov=58;camera.fov=58;camera.updateProjectionMatrix();
   await loadGlbCars();
@@ -61,11 +63,6 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   const input = createInput(renderer.domElement), audio = createAudio();
   addEventListener('pointerdown', () => audio.start(), { once: true });
   addEventListener('keydown', () => audio.start(), { once: true });
-  onVehicleImpact((phys, hit) => {
-    if (game.vehicle?.phys !== phys) return;
-    audio.crash(Math.min(30, hit * 2.5), { mass: car.spec.mass, glass: phys.hp < 45 });
-    rig.shake(Math.min(0.5, hit * 0.04));
-  });
   const rain = createRain(); scene.add(rain.mesh);
   document.getElementById('hud-root')?.remove();
   const hud = document.createElement('div');
@@ -75,7 +72,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   top.append(title, document.createElement('br'));
   const roadInfo=document.createElement('div');roadInfo.style.cssText='margin-top:5px;color:#c7d4d2;font-size:13px';top.append(roadInfo);
   const note = document.createElement('small'); note.textContent = 'OSM 도로망 · 교량·접속부 높이는 연결용 근사값';
-  const controls = document.createElement('div'); controls.textContent = 'WASD 주행 · Space 주차브레이크 · V 시점 · E 타기/내리기 · R 복귀 · T 시간 · Y 날씨';controls.style.marginTop='6px';
+  const controls = document.createElement('div'); controls.textContent = 'WASD 이동/주행 · E 타기/내리기 · V 시점 · 차에서 R 복귀 / 도보 R 재장전 · 우클릭 조준 · 좌클릭 발사 · P 경찰 추격 · T 시간 · Y 날씨';controls.style.marginTop='6px';
   const nav = document.createElement('div'); nav.style.cssText = 'margin-top:6px;pointer-events:auto;display:flex;gap:12px';
   const street=document.createElement('a');street.textContent='한국형 골목';street.href='?world=han&district=street';street.style.color='#f6d69a';nav.append(street);
   const waterfront=document.createElement('a');waterfront.textContent='한강 수변';waterfront.href='?world=han&district=waterfront';waterfront.style.color='#f6d69a';nav.append(waterfront);
@@ -93,6 +90,12 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   attribution.style.cssText = 'position:absolute;left:18px;bottom:10px;color:white;pointer-events:auto'; hud.append(attribution);
   const map = document.createElement('canvas'); map.width = 240; map.height = 180;
   map.style.cssText = 'position:absolute;inset:auto;left:18px;bottom:36px;width:240px;height:180px;opacity:1;border:1px solid #8ca4a7;border-radius:8px'; hud.append(map); document.body.append(hud);
+  const combatHud=createRoadCombatHud(hud),navigation=createPoliceNavigation({network,provider});
+  const combat=createCombat({scene,physics,gen:{heightAt:navigation.heightAt},camera,rig,player,input,hud:combatHud,audio,atmosphere,game,navigation,reportGunfire:true,
+    onRespawn(){if(game.mode==='car')exitVehicle();player.teleport(spawn.x,spawn.y+.1,spawn.z);focus.copy(player.position);}
+  });
+  function startPursuit(){if(combat.state.phase==='play'&&combat.wanted.stars===0){combat.setWanted(3);combatHud.toast('경찰 출동 · E로 내려 우클릭 조준 / 좌클릭 발사');}}
+  combatHud.start.addEventListener('click',startPursuit);
   const ctx = map.getContext('2d');
   function minimap() {
     ctx.fillStyle = '#727d6c'; ctx.fillRect(0, 0, 240, 180);
@@ -112,6 +115,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     if(here){ctx.beginPath();here.road.points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Z(p[1])):ctx.moveTo(X(p[0]),Z(p[1])));ctx.stroke();}
     ctx.save();ctx.translate(120,90);ctx.rotate(Math.PI-car.yaw);ctx.fillStyle='#fff';ctx.strokeStyle='#163d4d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(-5,6);ctx.lineTo(5,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
     ctx.fillStyle = 'white'; ctx.fillText('N ↑', 216, 15);
+    for(const b of combat.blips()){ctx.fillStyle=b.color;ctx.fillRect(X(b.x)-3,Z(b.z)-3,6,6);}
     car.visual.setNavigationMap?.(map);
   }
   function reset() {
@@ -140,8 +144,10 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     player.setActive(true,at);player.state.yaw=car.yaw;
   }
   function step(dt) {
+    dt*=game.timeScale;
     game.time += dt; rig.input(input, dt);
-    if (input.pressed('KeyR')) reset();
+    if (input.pressed('KeyR')&&game.mode==='car') reset();
+    if(input.pressed('KeyP'))startPursuit();
     if(input.pressed('F1'))help.style.display=help.style.display==='none'?'block':'none';
     if (input.pressed('KeyT')) { day.hour = (day.hour + 3) % 24; environmentDirty = true; }
     if (input.pressed('KeyY')) { weather.set(weather.name === 'rain' ? 'clear' : 'rain', true); environmentDirty = true; }
@@ -157,21 +163,24 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     }
     else player.input(input, rig.moveYaw);
     focus.copy(game.mode === 'car' ? car.position : player.position); world.update(focus);
+    combat.update(dt,focus);
     physics.step(dt); vehicles.update(focus); player.update(dt);traffic?.update({position:focus});
     const moved=car.position.distanceTo(lastPosition);if(game.mode==='car'&&moved<30)trip+=moved;lastPosition.copy(car.position);
     const driving = game.mode === 'car';
     const nearby=driving?null:interactions.update(player.position);
     prompt.textContent=nearby?.label||'';
     prompt.style.display=nearby?'block':'none';
-    hint.textContent=driving?'W/S 가감속  ·  A/D 조향  ·  E 내리기  ·  V 시점  ·  F1 도움말':'WASD 이동  ·  Shift 달리기  ·  차량 옆에서 E 탑승';
+    hint.textContent=driving?'W/S 가감속 · A/D 조향 · E 내리기 · P 경찰 추격 · F1 도움말':'WASD 이동 · 우클릭 조준 · 좌클릭 발사 · R 재장전 · E 탑승';
     if (car.position.y < -12 || player.position.y < -12) reset();
     car.brake.value = car.phys.input.brake && car.speed > 0.5 ? 1 : 0;
     rig.update(dt, driving ? { position: car.position, quaternion: car.quaternion, yaw: car.yaw, inCar: true, speed: car.speed,
       eye: car.visual.eye, vel: car.phys.body.linvel(), steer: car.phys.steer, ignore: [car.phys.body.handle],roadView:true }
       : { position: player.position, yaw: player.state.yaw, inCar: false, speed: player.state.speed, ignore: [player.body.handle] });
     const human = player.human;
+    human.mesh.visible=rig.state.mode!=='first';
     if (driving) { human.mesh.visible = rig.state.mode !== 'first'; human.mesh.position.set(car.visual.eye.x, car.visual.eye.y - 1.2, car.visual.eye.z - 0.08).applyQuaternion(car.quaternion).add(car.position); human.mesh.quaternion.copy(car.quaternion); human.animate(dt, { sit: 1 }); }
     glassInside.value = driving && rig.state.mode === 'first' ? 1 : 0;
+    combat.animate(dt);
     env = weather.apply(day.update(dt)); atmosphere.apply(env); lighting.apply(env); atmosphere.update(dt, env, environmentDirty); environmentDirty = false;
     world.tick(dt);world.setWet(weather.current.rain); rain.amount.value = weather.current.rain; rain.update();
     audio.update(dt, { speed: car.speed, inCar: driving, throttle: car.phys.input.throttle, rain: weather.current.rain, inCity: 0.5 });
@@ -188,7 +197,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   let last = performance.now();
   const frame = dt => { step(dt); lighting.beforeRender(); post.render(); };
   const loop = () => { const now = performance.now(); frame(Math.min(0.05, (now - last) / 1000)); last = now; };
-  window.__game = { scene, camera, renderer, physics, vehicles, player, game, provider, spawn, rig, world,network,traffic, get trip(){return trip;},
+  window.__game = { scene, camera, renderer, physics, vehicles, player, game, provider, spawn, rig, world,network,traffic,combat, get trip(){return trip;},
     drive: value => { game.scripted = value ? { throttle: 0, brake: 0, steer: 0, handbrake: 0, ...value } : null; },
     pauseLoop: on => { renderer.setAnimationLoop(on ? null : loop); last = performance.now(); }, frame,step,
     view: mode => { rig.state.mode = mode; }, reset };
