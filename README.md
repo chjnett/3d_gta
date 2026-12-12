@@ -8,6 +8,10 @@ and an in-dash OSM map. Run `npm run dev -- --port 5175` and open
 [the driving build](http://127.0.0.1:5175/?world=han&bridge=원효대교).
 
 W/S accelerates/brakes, A/D steers, V changes camera, F1 shows scene links and controls.
+Press E to get out, approach a traffic car and press E at the boarding prompt to
+take its driver's seat. Nearby traffic brakes for you on foot. The same car,
+colour and momentum carry over to player control; you can get out and re-enter
+it or return to your sports car. This also works for cars and bikes in the original city.
 [Changes and remaining limits](docs/DRIVING_REALISM.md).
 
 ![Driver-seat road view](docs/qa/driving-traffic.png)
@@ -34,9 +38,9 @@ existing Rosso V8 and Rapier vehicle physics. Select the five target bridges
 from the in-game links. WASD drives, V changes view, E enters/exits, R returns
 to the starting bridge, T changes time and Y toggles rain.
 
-**Prototype limits:** terrain/deck heights are estimated, approach ramps and
-intersection reconciliation are unfinished, and real-mode NPC traffic is not
-connected yet. This is not the completed geographic MVP.
+**Prototype limits:** terrain/deck heights are estimated, complex junctions remain
+approximate, and real-mode NPC traffic is a small local sample. This is not the
+completed geographic MVP.
 
 [Architecture](docs/ARCHITECTURE.md) · [Plan](docs/IMPLEMENTATION_PLAN.md) ·
 [GIS pipeline](docs/GIS_PIPELINE.md) · [Known issues](docs/KNOWN_ISSUES.md) ·

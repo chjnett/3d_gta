@@ -40,7 +40,7 @@ export function createVehicleSystem({ scene, physics, atmosphere, interactions }
       get speed() { return phys.speed(); },
     };
     v.unregister = interactions.register({
-      position: () => v.position, radius: moto ? 2.2 : 3.2, label: moto ? `Ride the ${spec.name}` : `Get in the ${spec.name}`,
+      position: () => v.position, radius: moto ? 2.2 : 3.2, label: `E  탑승 · ${spec.name}`,
       enabled: () => !v.occupied, action: () => v,
     });
     driven.push(v);

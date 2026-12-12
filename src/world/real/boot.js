@@ -50,14 +50,14 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   const vehicles = createVehicleSystem({ scene, physics, atmosphere, interactions });
   const sports = await loadSportsCar('./models/sportscar.glb');
   if (!sports) throw new Error('스포츠카 모델을 불러오지 못했습니다.');
-  const car = vehicles.spawnDynamic({ model: 'sports', x: spawn.x, y: spawn.y, z: spawn.z, yaw: spawn.yaw });
+  let car = vehicles.spawnDynamic({ model: 'sports', x: spawn.x, y: spawn.y, z: spawn.z, yaw: spawn.yaw });
   const player = createPlayer({ physics, scene, spawn }); player.setActive(false);
   vehicles.enter(car);
   const game = { mode: 'car', vehicle: car, scripted: null, time: 0 };
   const rig = createCameraRig({ camera, physics }); rig.state.yaw = spawn.yaw + Math.PI;
   rig.state.mode=params.get('view')==='third'?'third':'first';rig.state.pitch=-.035;rig.state.fov=58;camera.fov=58;camera.updateProjectionMatrix();
   await loadGlbCars();
-  const traffic=params.get('traffic')==='0'?null:createRoadTraffic({scene,physics,network,spawn});
+  const traffic=params.get('traffic')==='0'?null:createRoadTraffic({scene,physics,network,spawn,vehicles,interactions});
   const input = createInput(renderer.domElement), audio = createAudio();
   addEventListener('pointerdown', () => audio.start(), { once: true });
   addEventListener('keydown', () => audio.start(), { once: true });
@@ -87,6 +87,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   const original = document.createElement('a'); original.textContent = '기존 도시'; original.href = '?'; original.style.color = '#c5dfb8'; nav.append(original);
   const help=document.createElement('div');help.style.display='none';help.append(controls,nav,note);top.append(help);hud.append(top);
   const hint=document.createElement('div');hint.textContent='W/S 가감속  ·  A/D 조향  ·  V 시점  ·  F1 도움말';hint.style.cssText='position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;color:#e0e6df;background:#122126a0;padding:6px 12px;border-radius:6px';hud.append(hint);
+  const prompt=document.createElement('div');prompt.dataset.vehiclePrompt='';prompt.style.cssText='position:absolute;bottom:100px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;background:#122126e8;font-size:17px;display:none';hud.append(prompt);
   const speed = document.createElement('div'); speed.style.cssText = 'position:absolute;right:28px;bottom:36px;font-size:34px;font-weight:700'; hud.append(speed);
   const attribution = document.createElement('a'); attribution.textContent = '© OpenStreetMap contributors · ODbL'; attribution.href = 'https://www.openstreetmap.org/copyright';
   attribution.style.cssText = 'position:absolute;left:18px;bottom:10px;color:white;pointer-events:auto'; hud.append(attribution);
@@ -111,7 +112,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     if(here){ctx.beginPath();here.road.points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Z(p[1])):ctx.moveTo(X(p[0]),Z(p[1])));ctx.stroke();}
     ctx.save();ctx.translate(120,90);ctx.rotate(Math.PI-car.yaw);ctx.fillStyle='#fff';ctx.strokeStyle='#163d4d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(-5,6);ctx.lineTo(5,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
     ctx.fillStyle = 'white'; ctx.fillText('N ↑', 216, 15);
-    car.visual.setNavigationMap(map);
+    car.visual.setNavigationMap?.(map);
   }
   function reset() {
     if (game.mode === 'foot') { game.mode = 'car'; game.vehicle = car; player.setActive(false); vehicles.enter(car); }
@@ -119,9 +120,25 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     car.phys.body.setRotation({ x: 0, y: Math.sin(spawn.yaw / 2), z: 0, w: Math.cos(spawn.yaw / 2) }, true);
     car.phys.body.setLinvel({ x: 0, y: 0, z: 0 }, true); car.phys.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
   }
-  physics.onBeforeStep(dt => { player.step(dt); vehicles.step(dt);traffic?.step(dt,car); });
+  physics.onBeforeStep(dt => { player.step(dt); vehicles.step(dt);traffic?.step(dt,game.mode==='car'?car:{position:player.position,onFoot:true}); });
   let miniTime = 0, environmentDirty = true, trip=0,lastPosition=car.position.clone(),currentRoad=spawn.road;
   const pedals={throttle:0,brake:0,steer:0,handbrake:0};
+  function clearControls(){
+    game.scripted=null;
+    for(const k of Object.keys(pedals))pedals[k]=0;
+    Object.assign(car.phys.input,pedals);
+  }
+  function enterVehicle(v){
+    car=v;vehicles.enter(car);player.setActive(false);game.mode='car';game.vehicle=car;
+    clearControls();lastPosition.copy(car.position);miniTime=1;
+    rig.state.yaw=car.yaw+Math.PI;rig.state.pitch=-.035;
+    prompt.style.display='none';
+  }
+  function exitVehicle(){
+    clearControls();vehicles.exit(car);game.mode='foot';game.vehicle=null;
+    const at=car.position.clone().add(new THREE.Vector3(2.4*Math.cos(car.yaw),.5,-2.4*Math.sin(car.yaw)));
+    player.setActive(true,at);player.state.yaw=car.yaw;
+  }
   function step(dt) {
     game.time += dt; rig.input(input, dt);
     if (input.pressed('KeyR')) reset();
@@ -130,21 +147,23 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     if (input.pressed('KeyY')) { weather.set(weather.name === 'rain' ? 'clear' : 'rain', true); environmentDirty = true; }
     if (input.pressed('KeyH')) audio.horn();
     if (input.pressed('KeyE')) {
-      if (game.mode === 'car') {
-        vehicles.exit(car); game.mode = 'foot'; game.vehicle = null;
-        const at = car.position.clone().add(new THREE.Vector3(2.4 * Math.cos(car.yaw), 0.5, -2.4 * Math.sin(car.yaw))); player.setActive(true, at);
-      } else if (player.position.distanceTo(car.position) < 5) { vehicles.enter(car); player.setActive(false); game.mode = 'car'; game.vehicle = car; }
+      if (game.mode === 'car') exitVehicle();
+      else { const target=interactions.update(player.position)?.action();if(target?.phys)enterVehicle(target); }
     }
     if (game.mode === 'car') {
       const desired=game.scripted||{throttle:input.held('KeyW')||input.held('ArrowUp')?1:0,brake:input.held('KeyS')||input.held('ArrowDown')?1:0,steer:input.axis('KeyD','KeyA')||input.axis('ArrowRight','ArrowLeft'),handbrake:input.held('Space')?1:0};
       for(const k of ['throttle','brake','steer'])pedals[k]+=(desired[k]-pedals[k])*(1-Math.exp(-dt*(k==='brake'?12:k==='steer'?6:4)));
       pedals.handbrake=desired.handbrake;Object.assign(car.phys.input,pedals);
     }
-    else player.input(input, rig.yaw);
+    else player.input(input, rig.moveYaw);
     focus.copy(game.mode === 'car' ? car.position : player.position); world.update(focus);
-    physics.step(dt); vehicles.update(focus); player.update(dt);traffic?.update(car);
-    const moved=car.position.distanceTo(lastPosition);if(moved<30)trip+=moved;lastPosition.copy(car.position);
+    physics.step(dt); vehicles.update(focus); player.update(dt);traffic?.update({position:focus});
+    const moved=car.position.distanceTo(lastPosition);if(game.mode==='car'&&moved<30)trip+=moved;lastPosition.copy(car.position);
     const driving = game.mode === 'car';
+    const nearby=driving?null:interactions.update(player.position);
+    prompt.textContent=nearby?.label||'';
+    prompt.style.display=nearby?'block':'none';
+    hint.textContent=driving?'W/S 가감속  ·  A/D 조향  ·  E 내리기  ·  V 시점  ·  F1 도움말':'WASD 이동  ·  Shift 달리기  ·  차량 옆에서 E 탑승';
     if (car.position.y < -12 || player.position.y < -12) reset();
     car.brake.value = car.phys.input.brake && car.speed > 0.5 ? 1 : 0;
     rig.update(dt, driving ? { position: car.position, quaternion: car.quaternion, yaw: car.yaw, inCar: true, speed: car.speed,
@@ -157,7 +176,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     world.tick(dt);world.setWet(weather.current.rain); rain.amount.value = weather.current.rain; rain.update();
     audio.update(dt, { speed: car.speed, inCar: driving, throttle: car.phys.input.throttle, rain: weather.current.rain, inCity: 0.5 });
     miniTime += dt; if (miniTime > 0.2) { minimap(); miniTime = 0;
-      const here=network.nearest(car.position,provider.indicesNear(car.position.x,car.position.z,1).roads);
+      const here=network.nearest(focus,provider.indicesNear(focus.x,focus.z,1).roads);
       if(here)currentRoad=here.road;
       title.textContent=currentRoad.bridgeName||currentRoad.name||'서울 도로';
       const heading=['북','북동','동','남동','남','남서','서','북서'][Math.round(((Math.PI-car.yaw+Math.PI*2)%(Math.PI*2))/(Math.PI/4))%8];

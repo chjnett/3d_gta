@@ -13,13 +13,14 @@ import { BLOCK, ROAD, LANE, signalState, pickCar } from '../world/gen.js';
 import { GROUP, groups } from '../physics/physics.js';
 import { Rng } from '../lib/core.js';
 import { events } from '../core/events.js';
+import { registerTrafficBoarding } from './trafficBoarding.js';
 
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];     // +x, +z, -x, -z
 const ENTER = ROAD + 2.5;                            // where a car leaves its lane for the intersection curve
 const STOP = ROAD + 5.4;                             // stop line distance from the node
 const MOTO_OFF = LANE + 0.95;                        // bikes ride toward the kerb side of the lane
 
-export function createTraffic({ scene, physics, gen, atmosphere, count = 34, buses = 6, motos = 10, stopExclude = null }) {
+export function createTraffic({ scene, physics, gen, atmosphere, vehicles, interactions, count = 34, buses = 6, motos = 10, stopExclude = null }) {
   const { RAPIER, world } = physics;
   const rng = new Rng(gen.seed * 3 + 1);
   const agents = [];
@@ -73,12 +74,13 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
       const collider = world.createCollider(RAPIER.ColliderDesc.cuboid(spec.half[0], spec.half[1] + 0.1, spec.half[2]).setTranslation(0, spec.cy, 0)
         .setCollisionGroups(groups(GROUP.TRAFFIC)), body);
       const agent = {
-        i, j, d, s, model, spec, visual, body, collider, pos: p, yaw: 0, speed: 8, cruise: 10 + rng.next() * 4,
+        i, j, d, s, model, color, spec, visual, body, collider, pos: p, yaw: 0, speed: 8, cruise: 10 + rng.next() * 4,
         turn: null, wheelSpin: 0, blocked: 0, honked: 0, bus, moto, half: spec.half[2], length: spec.half[2] * 2, radius: moto ? 0.9 : 1.6,
       };
       if (bus) agent.cruise = 9 + rng.next() * 2;
       if (moto) { agent.cruise = 11 + rng.next() * 5; agent.off = MOTO_OFF; agent.lean = 0; agent.lastYaw = null; }
       agent.yaw = Math.atan2(DIRS[d][0], DIRS[d][1]);
+      if (!bus) agent.unregister = registerTrafficBoarding({ agent, interactions, vehicles, pose: () => ({ x: agent.pos.x, y: agent.pos.y, z: agent.pos.z, yaw: agent.yaw }), remove });
       enterEdge(agent);
       agents.push(agent);
       return agent;
@@ -87,6 +89,7 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
   }
 
   function remove(agent) {
+    agent.unregister?.();
     world.removeRigidBody(agent.body);
     group.remove(agent.visual.group);
     agents.splice(agents.indexOf(agent), 1);
@@ -142,6 +145,7 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
     for (const o of obstacles) {
       if (o === a) continue;
       tmp.subVectors(o.pos, a.pos);
+      if (o.onFoot && tmp.lengthSq() < 144) target = 0;
       const ahead = tmp.dot(fwd);
       if (ahead <= 0 || ahead > 22) continue;
       const side = Math.abs(tmp.x * fwd.z - tmp.z * fwd.x);
@@ -236,6 +240,7 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
     /** The player's car hit `agent` hard: it leaves the AI and becomes a physical wreck. */
     wreck(agent, impulse) {
       if (agent.bus) return;   // eleven tonnes: the player's car bounces off
+      agent.unregister?.();
       agents.splice(agents.indexOf(agent), 1);
       agent.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
       const k = agent.moto ? agent.spec.mass / 1400 : 1;

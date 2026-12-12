@@ -1,0 +1,72 @@
+{
+  "traffic": {
+    "count": 12,
+    "moved": 33.55196600546415,
+    "speed": 10.80845264981044
+  },
+  "yield": {
+    "before": 10.811645105646932,
+    "after": 0.00004626799245322305,
+    "prompt": "E  운전석 넘겨받기 · Sedan",
+    "oldHandle": 3e-323,
+    "count": 12,
+    "model": 0,
+    "color": 2
+  },
+  "handoff": {
+    "mode": "car",
+    "model": 0,
+    "color": 2,
+    "dynamic": true,
+    "occupied": true,
+    "count": 11,
+    "oldBodyRemoved": true,
+    "oldVisualRemoved": true,
+    "originalAvailable": true
+  },
+  "drive": {
+    "distance": 20.34896058090509,
+    "speed": 14.287799071519581,
+    "hp": 100,
+    "finite": true
+  },
+  "reentry": {
+    "mode": "car",
+    "same": true,
+    "count": 11,
+    "driven": 2
+  },
+  "original": {
+    "same": true,
+    "mode": "car"
+  },
+  "otherModels": [
+    {
+      "model": 1,
+      "distance": 27.064645630449206,
+      "hp": 100,
+      "finite": true
+    },
+    {
+      "model": 2,
+      "distance": 27.05627773070688,
+      "hp": 100,
+      "finite": true
+    }
+  ],
+  "procedural": {
+    "mode": "car",
+    "model": 3,
+    "expectedModel": 3,
+    "removed": true,
+    "dynamic": true
+  },
+  "motorbike": {
+    "mode": "car",
+    "model": "bike",
+    "expectedModel": "bike",
+    "removed": true,
+    "dynamic": true
+  },
+  "errors": []
+}

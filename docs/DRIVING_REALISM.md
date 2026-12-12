@@ -24,6 +24,12 @@ This pass prioritises the user's requested **driver-seat road experience**.
   road highlight on the OSM minimap. The dashboard screen shows that same map.
 - Small local traffic sample uses the actual OSM ways and permitted directions,
   with nearby-vehicle headway slowing and kinematic collision bodies.
+- E at a nearby traffic vehicle hands its driver's seat to the player. The AI
+  body and interaction are removed once, preserving model, paint and momentum
+  in a dynamic Rapier vehicle. The active vehicle supplies the camera, controls,
+  crash audio and HUD; abandoned cars remain available for re-entry.
+- Traffic brakes near the player on foot to make boarding reachable. Original
+  city cars and motorbikes use the same handoff; buses retain their existing AI.
 
 The map highlight is the **current way**, not a destination route or live Naver
 navigation. No Naver map/Street View imagery or proprietary assets were extracted.
@@ -31,16 +37,24 @@ navigation. No Naver map/Street View imagery or proprietary assets were extracte
 ## Verification
 
 ```bash
-node --test tools/gis/*.test.mjs
+node --test tools/gis/*.test.mjs tools/traffic-boarding.test.mjs
 python3 -m unittest discover -s tools/gis -p 'test_*.py'
 npm run build
 node tools/driving-check.mjs
+node tools/traffic-boarding-check.mjs
 ```
 
 The browser test drives the real Rapier car with throttle/brake/steering inputs,
 not coordinate snapping or teleporting. It follows over 1 km of the through way,
 checks road height and vehicle condition, and separately checks traffic movement.
 Evidence is stored in `docs/qa/driving-check.json` and the driving screenshots.
+
+The boarding check uses E key input to take a moving NPC sedan, drive it with
+the real vehicle controller, exit and re-enter it, and return to the sports car.
+It also checks coupe/SUV driving and original-city car/motorbike handoffs, AI
+body removal and browser errors. Setup teleports the pedestrian beside the
+target; the driving checks advance real physics. Results and screenshots are
+stored under `docs/qa/traffic-boarding-*`.
 
 ## Limits
 

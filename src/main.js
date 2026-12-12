@@ -158,7 +158,7 @@ async function boot() {
   const heroCar = vehicles.spawnDynamic({ model: sportsOk ? 'sports' : Number(params.get('car') ?? 1), color: Number(params.get('color') ?? (params.get('car') === '8' ? 100 : 2)), x: spawnNode[0] * BLOCK + 44, y: gen.heightAt(spawnNode[0] * BLOCK + 44, spawnNode[1] * BLOCK - PARK_LANE), z: spawnNode[1] * BLOCK - PARK_LANE, yaw: -Math.PI / 2 });
   // a delivery scooter at the curb in front of it (more bikes stand in parking slots around the city)
   const heroMoto = await motoModelsReady && vehicles.spawnDynamic({ model: 'scooter', color: 3, x: heroCar.position.x - 6.5, y: gen.heightAt(heroCar.position.x - 6.5, heroCar.position.z), z: heroCar.position.z, yaw: -Math.PI / 2 });
-  const traffic = createTraffic({ scene, physics, gen, atmosphere, count: Number(params.get('traffic') || 30), buses: Number(params.get('buses') ?? 6), stopExclude: subway ? subway.blocksStop : null });
+  const traffic = createTraffic({ scene, physics, gen, atmosphere, vehicles, interactions, count: Number(params.get('traffic') || 30), buses: Number(params.get('buses') ?? 6), stopExclude: subway ? subway.blocksStop : null });
   const cruise = createCruise({ traffic });
   const peds = createPeds({ scene, gen, count: Number(params.get('peds') || 28) });
   const rig = createCameraRig({ camera, physics });
@@ -252,7 +252,7 @@ async function boot() {
     }
     vehicles.step(dt);
     const pv = game.vehicle;
-    const obstacle = pv ? { pos: pv.position, radius: 1.8, length: 4.6, isPlayer: true } : { pos: player.position, radius: 1.2, length: 0.8, isPlayer: true };
+    const obstacle = pv ? { pos: pv.position, radius: 1.8, length: 4.6, isPlayer: true } : { pos: player.position, radius: 1.2, length: 0.8, isPlayer: true, onFoot: game.mode === 'foot' };
     traffic.step(dt, { focus, time: game.time, player: obstacle });
     // the player's car against traffic: hard hits make wrecks
     if (pv) {
