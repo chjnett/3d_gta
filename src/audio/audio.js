@@ -274,22 +274,32 @@ export function createAudio() {
   }
 
   /** A collision: a body thud, a metal crunch with ringing panels, and breaking glass for big hits. */
-  function crash(force = 10) {
+  let lastCrash = -Infinity;
+  function crash(force = 10, { mass = 1400, glass = true, soft = false } = {}) {
     if (!ctx) return;
+    // Coalesce the physics impact and wreck event from the same collision.
+    if (ctx.currentTime - lastCrash < 0.12) return;
+    lastCrash = ctx.currentTime;
     const t = ctx.currentTime, k = clamp(num(force, 10) / 25, 0.12, 1.4);
-    const v = S.voice({ gain: 0.6, send: 0.18 + amb.inCity * 0.2, echo: k > 0.6 ? 0.12 : 0 });
-    S.tone(v, t, 0.35, { freq: 120, freqEnd: 38, gain: 0.8 * k });
+    const pitch = clamp(Math.sqrt(1400 / Math.max(150, num(mass, 1400))), 0.75, 1.6) * rand(0.9, 1.1);
+    const v = S.voice({ gain: 0.6, send: 0.08 + amb.inCity * 0.12, echo: k > 0.8 ? 0.06 : 0 });
+    S.tone(v, t, 0.16 + k * 0.14, { freq: 95 * pitch, freqEnd: 32 * pitch, gain: 0.8 * k });
     S.burst(v, t, 0.22 + 0.25 * k, { kind: 'brown', filter: 'lowpass', freq: 800, freqEnd: 200, gain: 0.9 * k });
+    if (soft) return;
+    // Plastic bumper taps stay short; only larger hits buckle and ring the panels.
+    S.burst(v, t, 0.07, { filter: 'bandpass', freq: 650 * pitch, q: 1.2, gain: 0.35 * k });
+    if (k < 0.32) return;
     const bits = 2 + Math.floor(k * 7);
     for (let i = 0; i < bits; i++) {
       S.burst(v, t + Math.random() * 0.14 * (0.5 + k), rand(0.04, 0.12), { filter: 'bandpass', freq: rand(700, 3400), q: 2.5, gain: rand(0.2, 0.5) * k });
     }
     if (k > 0.25) {
-      for (const fr of [480, 1130, 1790, 2870]) {
-        S.burst(v, t, 0.4 + 0.7 * k, { filter: 'bandpass', freq: fr * rand(0.85, 1.15), q: 28, gain: 1.6 * k * k, attack: 0.002 });
+      for (const fr of [310, 670, 1210, 2190]) {
+        S.burst(v, t + rand(0.003, 0.02), 0.12 + 0.28 * k, { filter: 'bandpass', freq: fr * pitch, q: 7, gain: 0.65 * k * k, attack: 0.002 });
       }
     }
-    if (force > 14) {
+    S.burst(v, t + 0.035, 0.18 + k * 0.18, { kind: 'pink', filter: 'bandpass', freq: 1800 * pitch, freqEnd: 450, q: 0.8, gain: 0.35 * k });
+    if (glass && force > 23) {
       const shards = 6 + Math.floor(k * 18);
       for (let i = 0; i < shards; i++) {
         const t0 = t + 0.02 + Math.random() * 0.4 * Math.random();

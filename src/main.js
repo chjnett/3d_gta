@@ -180,7 +180,7 @@ async function boot() {
   });
   events.on('traffic:honk', () => audio.horn());
   events.on('traffic:wreck', () => { audio.crash(20); rig.shake(0.25); });
-  events.on('ped:knocked', () => audio.crash(8));
+  events.on('ped:knocked', () => audio.crash(8, { soft: true }));
 
   function enterVehicle(v) {
     game.mode = 'car'; game.vehicle = v;

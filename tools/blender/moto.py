@@ -261,6 +261,16 @@ def scooter():
     body.add(box(-0.25, 0.25, 0.55, 1.02, 0.89, 1.34, bevel=0.04, seg=3), 'box')
     body.add(box(-0.252, 0.252, 0.6, 0.97, 1.27, 1.29), 'trim_black')        # lid seam
     body.add(box(-0.05, 0.05, 1.02, 1.035, 1.17, 1.22), 'chrome')             # latch
+    # Non-emissive reflective tape, lid hinges and a tubular box guard.
+    # Keep these in the body mesh to preserve the game's material batching.
+    body.add(box(-0.20, 0.20, 1.021, 1.026, 1.01, 1.045), 'plate')
+    for s in (-1, 1):
+        x = s * 0.252
+        body.add(box(x - 0.003, x + 0.003, 0.64, 0.94, 1.01, 1.045), 'plate')
+        body.add(box(s * 0.15 - 0.025, s * 0.15 + 0.025, 0.545, 0.554, 1.24, 1.31), 'metal')
+        body.add(tube((s * 0.27, 0.58, 0.91), (s * 0.27, 1.04, 0.91), 0.012, 6), 'metal')
+        body.add(tube((s * 0.27, 1.04, 0.91), (s * 0.27, 1.04, 1.12), 0.012, 6), 'metal')
+    body.add(tube((-0.27, 1.04, 0.91), (0.27, 1.04, 0.91), 0.012, 6), 'metal')
     # centre stand
     body.add(tube((0.0, 0.25, 0.2), (0.0, 0.3, 0.03), 0.014, 6), 'trim_black')
 

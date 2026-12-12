@@ -42,7 +42,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     const v = game.mode === 'car' ? game.vehicle : null;
     if (!v || v.phys !== phys) return;
     rig.shake(Math.min(0.6, 0.05 + hit * 0.04));
-    audio.crash?.(Math.min(30, hit * 2.5));
+    audio.crash?.(Math.min(30, hit * 2.5), { mass: v.spec?.mass ?? 1400, glass: phys.hp < 45 });
     if (hit > 7) damage((hit - 7) * 2.2);
     if (phys.hp <= 0 && !st.engineDead) { st.engineDead = true; hud.toast('엔진이 멈췄습니다 — 내려서 다른 차를 구하세요'); }
     else if (phys.hp < 35 && !st.smokeWarned) { st.smokeWarned = true; hud.toast('차가 심하게 부서졌습니다'); }
