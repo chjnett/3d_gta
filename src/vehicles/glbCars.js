@@ -1,5 +1,5 @@
 // The Blender-modelled cars (tools/blender/<name>.py -> public/models/cars/<name>.glb), one per car model index
-// (0 sedan, 1 coupe, 2 SUV, 3 taxi, 4 hatchback, 5 pickup, 6 supercar, 7 van, 8 police). Once loaded they replace
+// (0 sedan, 1 coupe, 2 SUV, 3 taxi, 4 hatchback, 5 pickup, 6 supercar, 7 van, 8 police, 9 muscle car). Once loaded they replace
 // the procedural cars everywhere: traffic, parked cars, the police and any car the player takes.
 //
 // A car is drawn with few meshes, since many are on screen: every opaque material of the glb is merged into one
@@ -15,7 +15,7 @@ import { CAR_SPECS } from './vehiclePhysics.js';
 import { skyReflection, glassMaterial } from './carModel.js';
 import { CAR_COLORS, POLICE_COLOR } from '../world/gen.js';
 
-export const GLB_NAMES = ['sedan', 'coupe', 'suv', 'taxi', 'hatchback', 'pickup', 'supercar', 'van', 'police'];
+export const GLB_NAMES = ['sedan', 'coupe', 'suv', 'taxi', 'hatchback', 'pickup', 'supercar', 'van', 'police', 'musclecar'];
 const WHEELS = ['wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr'];     // physics wheel order: +x front, -x front, +x rear, -x rear
 const DOORS = ['door_dside_f', 'door_pside_f'];
 const MOVING = [...WHEELS, ...DOORS, 'steeringw'];

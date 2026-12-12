@@ -14,6 +14,7 @@ export const CAR_SPECS = [
   { name: 'Supercar', mass: 1350, half: [0.96, 0.27, 2.2], cy: 0.55, wheelZ: 1.38, track: 0.86, radius: 0.35, engine: 14000, brake: 90, grip: 3.5, top: 88, steer: 0.48 },
   { name: 'Van', mass: 2300, half: [0.96, 0.5, 2.45], cy: 0.95, wheelZ: 1.65, track: 0.86, radius: 0.38, engine: 10500, brake: 72, grip: 2.3, top: 40, steer: 0.5 },
   { name: 'Police Cruiser', mass: 1500, half: [0.88, 0.36, 2.25], cy: 0.72, wheelZ: 1.4, track: 0.8, radius: 0.34, engine: 10500, brake: 70, grip: 2.8, top: 60, steer: 0.55 },
+  { name: 'Muscle Car', mass: 1850, half: [0.95, 0.34, 2.48], cy: 0.66, wheelZ: 1.48, track: 0.835, radius: 0.36, engine: 14500, brake: 80, grip: 2.9, top: 78, steer: 0.48 },
 ];
 // Rideable motorbikes: the same ray-cast controller on a narrow track (two wheel pairs ~0.4 m apart), light, with a
 // low centre of mass and an upright spring so the body stays level; the lean is drawn on the visual (vehicles.js).

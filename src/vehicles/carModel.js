@@ -114,6 +114,7 @@ MODELS[7] = { // van: one tall box, panel sides, a sliding door
   wheel: { spokes: 6, w: 0.25 },
 };
 MODELS[8] = { ...MODELS[0], police: true, pushBar: true };   // police cruiser: the sedan with a light bar
+MODELS[9] = { ...MODELS[1] };   // muscle car: only drawn from its glb; the coupe shape stands in if that fails to load
 for (const M of MODELS) {
   if (M.f) continue;
   M.f = { top: curve(M.top), bot: curve(M.bot), half: curve(M.half) };
