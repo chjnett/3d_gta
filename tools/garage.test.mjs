@@ -16,7 +16,7 @@ test('parked road collection stays in its bays for a full minute rather than rev
   const cars=COLLECTION.filter(e=>e.kind!=='plane').map(e=>{const c=createVehiclePhysics(p,e.spec,e.bay);if(e.kind==='bike')c.body.setEnabledRotations(false,true,false,true);Object.assign(c.input,PARKED_ROAD_INPUT);return c;});p.onBeforeStep(d=>cars.forEach(c=>c.step(d)));
   for(let i=0;i<120;i++)p.step(1/60);const positions=cars.map(c=>({...c.body.translation()}));for(let i=0;i<3600;i++)p.step(1/60);
   cars.forEach((c,i)=>{const at=c.body.translation(),before=positions[i];assert(Math.hypot(at.x-before.x,at.z-before.z)<.02,c.spec.name);});cars.forEach(c=>c.dispose());
-  // Rapier 0.21 retains a vehicle-query borrow until process teardown; explicit world.free() throws.
+  p.world.free();
 });
 for(const entry of COLLECTION.filter(e=>e.kind==='plane'))test(`${entry.name} taxis, takes off, banks, brakes and resets without leaving non-finite state`,async()=>{
   const physics=await createPhysics(),{world,RAPIER:R}=physics;world.createCollider(R.ColliderDesc.cuboid(3000,.2,3000).setTranslation(0,-.2,0).setFriction(.9));

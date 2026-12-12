@@ -18,6 +18,9 @@ Race five AI drivers over three laps of a 2.60 km mountain course. Blender-built
 GT cars and track facilities, 2K scanned PBR surfaces, photographic HDR lighting,
 4096² shadows and denoised contact occlusion give this destination its own graphics.
 Press Enter to start, WASD to drive, V for cockpit/chase and R to recover.
+AI now predicts cut-ins, holds its passing lane and recovers into clear space;
+the vehicle centre-of-mass and suspension filters were corrected to reduce
+collision launches. [Fix and verification](docs/RACE_COLLISIONS.md).
 
 ![Baegun Circuit gameplay](docs/qa/circuit-cover.png)
 

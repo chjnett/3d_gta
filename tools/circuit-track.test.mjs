@@ -28,9 +28,6 @@ test('actual track mesh supports a physical racing car and AI completes an entir
     console.log({progress,maxLateral,minHeightError,peakSpeed,hp:car.hp});
     assert.ok(progress>track.length,'AI did not complete a physical lap');assert.ok(maxLateral<track.width/2-1,'AI left the racing surface');assert.ok(minHeightError>-.6,'car fell through the track');assert.ok(car.hp>90,'unprovoked AI damage');
   }finally{
-    // This isolated Node test owns the world until process exit. Rapier 0.21's
-    // explicit world.free() throws after vehicle ray queries; the live game does
-    // not free a running world either. Release the controller and JS geometry.
-    car.dispose();geo.dispose();
+    car.dispose();geo.dispose();world.free();
   }
 });

@@ -8,7 +8,7 @@ import {createAudio} from '../../audio/audio.js';
 import {createCircuitTrack} from './track.js';
 import {createCircuitScene} from './scene.js';
 import {loadRaceCars} from './car.js';
-import {createRaceSession,raceControl} from './raceLogic.js';
+import {createRaceSession,raceControl,findClearRacePose} from './raceLogic.js';
 import {createRaceHud} from './hud.js';
 import {ao} from 'three/addons/tsl/display/GTAONode.js';
 import {denoise} from 'three/addons/tsl/display/DenoiseNode.js';
@@ -30,7 +30,7 @@ export async function bootCircuit({params}){
     const drivers=[['ai-1','J. PARK',0xe6e8df,.95],['ai-2','M. KIM',0x235c85,.92],['ai-3','S. LEE',0xe5ad2a,.89],['ai-4','Y. CHOI',0x446048,.87],['ai-5','A. HAN',0x55535f,.85],['player','PLAYER',0xb91e14,1]];
     const cars=drivers.map(([id,name,color,skill],i)=>{
       const chosen=id==='player'&&garageCar;
-      const car=(chosen?playerSpawn:spawn)({physics,scene,color:chosen?readSettings().colors[garageCar.id]:color,track,id,name,s:track.length-18-Math.floor(i/2)*10,offset:(i%2?1:-1)*3.1});car.skill=skill;car.grid={s:car.s,offset:car.offset};return car;
+      const car=(chosen?playerSpawn:spawn)({physics,scene,color:chosen?readSettings().colors[garageCar.id]:color,track,id,name,s:track.length-18-Math.floor(i/2)*10,offset:(i%2?1:-1)*3.1});car.skill=skill;car.driverState={};car.grid={s:car.s,offset:car.offset};return car;
     }),player=cars.find(c=>c.id==='player');
     const race=createRaceSession({length:track.length,laps:3,contestants:cars.map(c=>({id:c.id,name:c.name}))});
     const input=createInput(renderer.domElement),audio=createAudio(),rig=createCameraRig({camera,physics});rig.state.yaw=player.yaw+Math.PI;rig.state.mode=params.get('view')==='first'?'first':'third';rig.state.carDist=7.2;rig.state.pitch=-.16;
@@ -47,23 +47,33 @@ export async function bootCircuit({params}){
       if(race.phase==='finished')resetRace();
       if(race.phase==='grid')race.start();
     }
-    function resetRace(){race.reset();for(const c of cars)c.reset(c.grid.s,c.grid.offset);scripted=null;paused=false;recoveryCount=0;}
+    function resetRace(){race.reset();for(const c of cars){c.reset(c.grid.s,c.grid.offset);c.driverState={};c.recoverCooldown=0;}scripted=null;paused=false;recoveryCount=0;}
+    function safeRecovery(car,lane){
+      const pose=findClearRacePose({track,s:car.s,preferredLane:lane,others:cars.filter(c=>c!==car).map(c=>({position:c.position,yaw:c.yaw,velocity:c.phys.body.linvel()}))});
+      if(!pose)return false;
+      car.reset(pose.s,pose.offset);car.driverState={};race.resync(car.id,car.s);return true;
+    }
     function recover(){
       if(race.phase!=='racing')return;
-      player.reset(player.s,0);race.resync('player',player.s);recoveryCount++;hud.notice('코스로 복귀했습니다 · 현재 랩은 다시 통과해야 합니다');
+      if(!safeRecovery(player,0)){hud.notice('주변 차량이 지나간 뒤 다시 복귀하세요');return;}
+      recoveryCount++;hud.notice('코스로 복귀했습니다 · 현재 랩은 다시 통과해야 합니다');
     }
     addEventListener('pointerdown',()=>audio.start(),{once:true});addEventListener('keydown',()=>audio.start(),{once:true});
     physics.onBeforeStep(dt=>{
       for(const c of cars){c.sync();const near=track.nearest(c.position,c.s);c.s=near.s;c.lateral=near.lateral;}
-      const samples=cars.map(c=>({id:c.id,s:c.s,lateral:c.lateral,speed:c.speed,yaw:c.yaw,position:c.position}));
+      const samples=cars.map(c=>({id:c.id,s:c.s,lateral:c.lateral,speed:c.speed,yaw:c.yaw,position:c.position,velocity:c.phys.body.linvel()}));
       for(const c of cars){
         let controls={throttle:0,brake:0,steer:0,handbrake:1};
         if(race.phase==='racing'){
           if(c===player)controls=scripted||{throttle:input.held('KeyW')||input.held('ArrowUp')?1:0,brake:input.held('KeyS')||input.held('ArrowDown')?1:0,steer:input.axis('KeyD','KeyA')||input.axis('ArrowRight','ArrowLeft'),handbrake:input.held('Space')?1:0};
           else{
-            controls=raceControl({position:c.position,yaw:c.yaw,speed:c.speed,s:c.s,track,skill:c.skill,lane:c.offset*.38,rivals:samples.filter(r=>r.id!==c.id)});
-            c.stuck=c.speed<1?c.stuck+dt:0;
-            if(c.stuck>7||Math.abs(c.lateral)>22||c.position.y<track.frame(c.s).y-4){c.reset(c.s,Math.sign(c.offset)*1.8);race.resync(c.id,c.s);}
+            controls=raceControl({position:c.position,yaw:c.yaw,speed:c.speed,s:c.s,track,skill:c.skill,lane:c.offset*.38,rivals:samples.filter(r=>r.id!==c.id),state:c.driverState,dt});
+            const q=c.phys.body.rotation(),up=1-2*(q.x*q.x+q.z*q.z);
+            c.stuck=c.speed<1&&(controls.throttle>.25||up<.4)?c.stuck+dt:0;
+            c.recoverCooldown=Math.max(0,(c.recoverCooldown||0)-dt);
+            if(!c.recoverCooldown&&(c.stuck>7||Math.abs(c.lateral)>22||c.position.y<track.frame(c.s).y-4)){
+              safeRecovery(c,Math.sign(c.offset)*1.8);c.recoverCooldown=1;
+            }
           }
         }
         Object.assign(c.phys.input,controls);c.phys.step(dt);

@@ -37,7 +37,8 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
   const inertia = { x: (m / 12) * ((hy * 2) ** 2 + (hz * 2) ** 2) * 1.2, y: (m / 12) * ((hx * 2) ** 2 + (hz * 2) ** 2) * 1.2, z: (m / 12) * ((hx * 2) ** 2 + (hy * 2) ** 2) * 1.2 };
   const collider = world.createCollider(RAPIER.ColliderDesc.roundCuboid(hx - 0.08, hy - 0.08, hz - 0.08, 0.08)
     .setTranslation(0, spec.cy, 0)
-    .setMassProperties(m, { x: 0, y: spec.com ?? 0.42, z: 0.05 }, inertia, { w: 1, x: 0, y: 0, z: 0 })
+    // Rapier expects collider-local COM; the tuning value is chassis/ground-local.
+    .setMassProperties(m, { x: 0, y: (spec.com ?? 0.42) - spec.cy, z: 0.05 }, inertia, { w: 1, x: 0, y: 0, z: 0 })
     .setFriction(0.4).setRestitution(0.1)
     .setCollisionGroups(groups(GROUP.VEHICLE))
     .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS), body);
@@ -56,8 +57,10 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
     ctrl.setWheelFrictionSlip(i, spec.grip);
     ctrl.setWheelSideFrictionStiffness(i, 1.0);
   });
-  // the wheels must not hit the car's own collider or the player capsule
-  const filter = (c) => c.handle !== collider.handle && !(c.collisionGroups() >>> 16 & GROUP.PLAYER);
+  // Suspension rests on scenery, never another car, a pedestrian or a sensor.
+  // Native flags also avoid reading raw collider properties inside Rapier's mutable query callback.
+  const wheelFilter = RAPIER.QueryFilterFlags.EXCLUDE_DYNAMIC
+    | RAPIER.QueryFilterFlags.EXCLUDE_KINEMATIC | RAPIER.QueryFilterFlags.EXCLUDE_SENSORS;
 
   const input = { throttle: 0, brake: 0, steer: 0, handbrake: 0 };
   let steer = 0, prevSpeed = 0, load = 0, hp = 100, hitCd = 0, primed = false;
@@ -109,7 +112,7 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
       ctrl.setWheelFrictionSlip(i, rear && input.handbrake ? grip * 0.45 : grip);
       ctrl.setWheelSideFrictionStiffness(i, rear && input.handbrake ? 0.45 : rear ? powerSlide : 1.0);
     }
-    ctrl.updateVehicle(dt, undefined, undefined, filter);
+    ctrl.updateVehicle(dt, wheelFilter);
     // aero drag and downforce
     const sp2 = lin.x * lin.x + lin.y * lin.y + lin.z * lin.z;
     const sp = Math.sqrt(sp2);

@@ -1,0 +1,20 @@
+{
+  "reproduction": "Six Rapier GT cars on the actual track ribbon; identical AI and native wheel filters, collider-local COM as the single changed parameter",
+  "before": {
+    "seconds": 60,
+    "maxHeight": 3.507902145385742,
+    "maxUpSpeed": 6.167601108551025,
+    "minUp": -1.0000004506472795
+  },
+  "groundOriginComCorrectionOnly": {
+    "seconds": 60,
+    "maxHeight": 0.19829715415538196,
+    "maxUpSpeed": 2.211402654647827,
+    "minUp": 0.9466531944368253
+  },
+  "bodyLocalComMetres": {
+    "before": 0.84,
+    "intended": 0.32
+  },
+  "suspensionQuery": "Previous JavaScript predicate queried raw collision groups inside a mutable Rapier query, raising recursive Rust borrow errors. Replaced with native EXCLUDE_DYNAMIC | EXCLUDE_KINEMATIC | EXCLUDE_SENSORS."
+}

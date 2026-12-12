@@ -1,0 +1,2610 @@
+{
+  "impacts": [
+    {
+      "kind": "rear",
+      "height": 0.9128531646728515,
+      "vertical": 3.749875783920288,
+      "up": 0.8335275228282604,
+      "hp": [
+        59.59960112583687,
+        83.6673641490871
+      ]
+    },
+    {
+      "kind": "offset",
+      "height": 0,
+      "vertical": 0.5907750725746155,
+      "up": 0.9972991585175646,
+      "hp": [
+        60.491037303353814,
+        82.26064111838919
+      ]
+    },
+    {
+      "kind": "head-on",
+      "height": 0,
+      "vertical": 0.770648181438446,
+      "up": 0.9973587496814467,
+      "hp": [
+        76.72002478165544,
+        76.72002472635681
+      ]
+    }
+  ],
+  "race": [
+    {
+      "time": 6.999999999999975,
+      "phase": "racing",
+      "maxHeight": 0.11829654693603509,
+      "minUp": 0.9998757947405336,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 180.638131610217,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 177.8649649836775,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 145.62957618638666,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 126.9935394358181,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 110.08355273422785,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 106.4026264752647,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.1789093017578125,
+          "speed": 39.648292278583085
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.7805023193359375,
+          "speed": 38.43094889383333
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.6097564697265625,
+          "speed": 24.201978181684634
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 4.7169036865234375,
+          "speed": 36.253172264700986
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -2.4409027099609375,
+          "speed": 29.460913655488827
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": -0.770538330078125,
+          "speed": 41.07710534492852
+        }
+      ]
+    },
+    {
+      "time": 17.000000000000313,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.999866378078547,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 573.1388313339426,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 559.9900023909549,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 542.7943844633764,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 472.713543178962,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 447.60843021309984,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 418.7118512585421,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.3722509138888315,
+          "speed": 32.12226447509035
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.8729155255360244,
+          "speed": 34.47902110744309
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -0.1072812286334332,
+          "speed": 32.51799822340275
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.0958413249380703,
+          "speed": 36.396654024793996
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -3.0614518880264607,
+          "speed": 35.52391836625844
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": -5.328243727552565,
+          "speed": 38.10943689671476
+        }
+      ]
+    },
+    {
+      "time": 26.999999999999744,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.995551386152967,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 807.822288626513,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 791.0689382030082,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 785.2133130028647,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 729.5694393824897,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 706.4430266805507,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 679.0699057195657,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.3325886284497543,
+          "speed": 18.904845727867517
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 2.483586563556421,
+          "speed": 24.479907994579797
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 0.5194020803001315,
+          "speed": 22.223253182917443
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": -0.9967323535583021,
+          "speed": 18.043072835752678
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.5317453461982233,
+          "speed": 19.231570970956327
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": -4.8385962733248835,
+          "speed": 24.06300137082677
+        }
+      ]
+    },
+    {
+      "time": 36.999999999999176,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9957524529233073,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 1033.4537217148527,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 1017.878672666036,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 1017.0410576015829,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 947.4574768304979,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 920.6684838443712,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 897.3287005997549,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.6051803988819289,
+          "speed": 14.672529033102007
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 2.7734507118216545,
+          "speed": 19.090783171763146
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 1.5981665992369662,
+          "speed": 22.54792235773191
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.9399604405666843,
+          "speed": 23.93964716052341
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -2.132336570582161,
+          "speed": 16.375124083242667
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": -4.409393329293537,
+          "speed": 19.283773345262745
+        }
+      ]
+    },
+    {
+      "time": 46.99999999999861,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9981084680851057,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 1256.6298129120805,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 1228.8609386890676,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 1216.9651343454107,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 1153.7761166836362,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 1124.9078898732496,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 1099.7989547300094,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.2992640249060137,
+          "speed": 29.155756187348196
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 2.690509573992674,
+          "speed": 31.74903153108736
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 1.099276451276739,
+          "speed": 21.513004249642503
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": -0.6358434142949798,
+          "speed": 13.720404823329773
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.774926607483503,
+          "speed": 18.44113853785221
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": -4.599087299478547,
+          "speed": 33.85540742322539
+        }
+      ]
+    },
+    {
+      "time": 56.99999999999804,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9985933166994503,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 1578.2184374654962,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 1563.6884078693283,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 1547.51678237147,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 1454.8142812943188,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 1392.2923198474755,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 1342.4041159318776,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.8885883968314423,
+          "speed": 15.64147870619825
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": -5.104534621941793,
+          "speed": 22.297421944879652
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 0.4017051898575549,
+          "speed": 37.11201286415111
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.1848342965390652,
+          "speed": 36.395242434745875
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -2.4482764178512557,
+          "speed": 35.715023046440265
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.7267898648536013,
+          "speed": 17.61779810368949
+        }
+      ]
+    },
+    {
+      "time": 66.99999999999747,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9987114802362462,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 1790.968557965749,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 1772.5953849544812,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 1743.482709524642,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 1676.6010556147057,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 1652.5659777042965,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 1620.9914463098867,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.8387449849044442,
+          "speed": 17.835217261641887
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": -2.223560378741421,
+          "speed": 26.989676101822194
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 0.6245860051260566,
+          "speed": 22.106897625985503
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.9125747053141986,
+          "speed": 13.843517447225295
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -0.8693722818667318,
+          "speed": 15.984308311046135
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.3703564972236846,
+          "speed": 23.490006552729152
+        }
+      ]
+    },
+    {
+      "time": 76.9999999999969,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.999170711181734,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 2033.1823555692863,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 2009.0916009264565,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 1952.4579528627137,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 1905.2333883416795,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 1861.0801841999673,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 1819.3916845918184,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.4843260585473583,
+          "speed": 23.306725248967936
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 3.7492395513371943,
+          "speed": 27.824856020856732
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 1.8660096777478086,
+          "speed": 21.34193353094212
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": -1.0936075964600978,
+          "speed": 16.231572149890923
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.473724352412501,
+          "speed": 25.344180670377497
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.2170685602699534,
+          "speed": 29.608134933845353
+        }
+      ]
+    },
+    {
+      "time": 86.99999999999633,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9991572047481044,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 2283.2992474540233,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 2259.727094750212,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 2204.2528982482854,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 2153.4706185057703,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 2097.3981029868637,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 2055.966857005661,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.5453441959804879,
+          "speed": 17.603815348696823
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.29057234753082645,
+          "speed": 25.051424634662673
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 0.8797051233946217,
+          "speed": 22.0538055743345
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.8409917178494426,
+          "speed": 21.9301839559433
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.1008773910123768,
+          "speed": 30.866155743629186
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.6779490117382725,
+          "speed": 24.440694209405315
+        }
+      ]
+    },
+    {
+      "time": 96.99999999999577,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9995558361305868,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 0,
+          "progress": 2495.470290251903,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 0,
+          "progress": 2474.0249737068843,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 0,
+          "progress": 2416.8345337675028,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 2371.3745017471183,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 2318.601654176806,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 2291.9269867792254,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.672258592246562,
+          "speed": 18.01039651947147
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 2.4534809302908984,
+          "speed": 19.461093844102386
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 3.080184733108203,
+          "speed": 16.222862691002966
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.4522485489781133,
+          "speed": 22.95225477929439
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.83512668176422,
+          "speed": 20.15948675920407
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.756807802404209,
+          "speed": 21.515979989802155
+        }
+      ]
+    },
+    {
+      "time": 106.9999999999952,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9999676774076754,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 2853.554417978984,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 2818.693104193097,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 2706.009562974344,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 0,
+          "progress": 2597.6208658676705,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 0,
+          "progress": 2528.4261312656226,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 0,
+          "progress": 2493.540766373376,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.178314208984375,
+          "speed": 39.654419347956356
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.1875,
+          "speed": 38.43695469724429
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 1.396632523418489,
+          "speed": 17.54491120844579
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.324816499803759,
+          "speed": 35.63546466656363
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.6531257603188088,
+          "speed": 26.437964657513547
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.4205322265625,
+          "speed": 41.67253225643017
+        }
+      ]
+    },
+    {
+      "time": 116.99999999999463,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9995483257117698,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 3220.4116441713786,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 3208.33492825312,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 3090.6721721795984,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 2961.689672031673,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 2878.500428626101,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 2829.0154411186304,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.6748619787766863,
+          "speed": 19.721958035277073
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.085601243430074,
+          "speed": 38.41745703443705
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.40704345703125,
+          "speed": 37.21633895612193
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.2344250819592106,
+          "speed": 36.403180663069996
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.1782073974609375,
+          "speed": 35.58234347685843
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.8064892599800615,
+          "speed": 23.570773111395024
+        }
+      ]
+    },
+    {
+      "time": 126.99999999999406,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9958216648276182,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 3446.002866145802,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 3424.9766473291493,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 3345.087735210712,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 3263.357238376977,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 3214.1461096866806,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 3190.3757992208793,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.013861083593228,
+          "speed": 26.75995248134646
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.0436409162942484,
+          "speed": 21.67413104998786
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.5829257190553445,
+          "speed": 21.80499065037458
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.2091064923017636,
+          "speed": 23.710696494512273
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -2.674112825210357,
+          "speed": 20.466747045210578
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.8363381041271196,
+          "speed": 20.084338802152256
+        }
+      ]
+    },
+    {
+      "time": 137.00000000000117,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9958376965829541,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 3662.803678088478,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 3649.297952772852,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 3576.493645608808,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 3488.5351793264663,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 3428.8850278983346,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 3402.652408652696,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.3408031480260854,
+          "speed": 22.624606684069626
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.1300420318819384,
+          "speed": 29.080722313170334
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 0.5837127757946523,
+          "speed": 18.814337803357425
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.586316150893456,
+          "speed": 24.420896370631475
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -2.214142714749274,
+          "speed": 19.896830221407967
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 3.4544714752600463,
+          "speed": 17.146766828680338
+        }
+      ]
+    },
+    {
+      "time": 147.00000000000912,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9974992378381985,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 3913.2187773479873,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 3884.1037414451503,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 3773.9602223519323,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 3702.488529948693,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 3642.84255327725,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 3628.750801733479,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.0688144088867448,
+          "speed": 36.240021131951906
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.3303158455230206,
+          "speed": 21.981844105866063
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": 2.8419160328324926,
+          "speed": 14.528964192282725
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.8061965985137136,
+          "speed": 25.031045918956607
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.437349164438942,
+          "speed": 14.078083754554212
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.237941052261511,
+          "speed": 30.58223838390781
+        }
+      ]
+    },
+    {
+      "time": 157.00000000001708,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9981244044482835,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 4215.279067939588,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 4192.943428186878,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 4108.842349001139,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 3948.1843066023966,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 3867.0213808155104,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 3838.885908993437,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.7902007286953566,
+          "speed": 26.111761982030174
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.1116390824084157,
+          "speed": 31.841989972855508
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.76592831288076,
+          "speed": 31.3045519402271
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.2423617571342929,
+          "speed": 36.4459683651728
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.388033887996171,
+          "speed": 26.617004845471794
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 0.9727555190789325,
+          "speed": 19.755224120858514
+        }
+      ]
+    },
+    {
+      "time": 167.00000000002504,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9983151665424289,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 4425.2565335580675,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 4408.729567503681,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 4310.449104838864,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 4223.461054252478,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 4172.2800298532,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 4158.297894224551,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.2825456769832817,
+          "speed": 25.003881999730147
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.9071534903781753,
+          "speed": 27.036599107390263
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -3.916132150849009,
+          "speed": 12.559478434574359
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.6140695047785312,
+          "speed": 24.696440958790067
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -3.2024305687078316,
+          "speed": 14.975133836641408
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 3.3002936443603943,
+          "speed": 19.242739578790015
+        }
+      ]
+    },
+    {
+      "time": 177.000000000033,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9991084715825407,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 4677.201679997198,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 4653.257932636121,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 4538.250936872636,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 4434.344707684559,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 4378.619669440497,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 4349.4191932511985,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.1161209383177215,
+          "speed": 28.46848976953681
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.2975173904073771,
+          "speed": 24.14418629219075
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.848436183837739,
+          "speed": 28.247930022050088
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.9275634733863929,
+          "speed": 27.21668396290456
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.0005496723828564,
+          "speed": 19.930271972741682
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.8156265697773433,
+          "speed": 23.160032988117017
+        }
+      ]
+    },
+    {
+      "time": 187.00000000004096,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9991942880014202,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 4913.783298388471,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 4896.886704204331,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 4793.098182812322,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 4671.602777565533,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 4605.012379057751,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 4569.989398810007,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.0890333530770948,
+          "speed": 20.001276713509295
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.0087759637727811,
+          "speed": 21.517697658879342
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.567342843348868,
+          "speed": 31.22935412109541
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.1825033433323477,
+          "speed": 26.023939567306307
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.2707214030399163,
+          "speed": 28.799615688214722
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 3.4913356878051838,
+          "speed": 17.048101121893513
+        }
+      ]
+    },
+    {
+      "time": 197.0000000000489,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9991255945818412,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 1,
+          "progress": 5137.933370943831,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 1,
+          "progress": 5107.809265326039,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 1,
+          "progress": 5012.720087209909,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 4904.012878985788,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 4851.443489174645,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 4832.327575751556,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.8543029715113631,
+          "speed": 30.41100179008662
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.8697586454193945,
+          "speed": 18.118662156920575
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.39657819465898,
+          "speed": 29.674571769990912
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.6071579755803702,
+          "speed": 16.478364081602823
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -0.7771801280654105,
+          "speed": 25.4904016348152
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.2687597266192094,
+          "speed": 21.314141891291904
+        }
+      ]
+    },
+    {
+      "time": 207.00000000005687,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9999416061246494,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 5526.512343562386,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 5495.452335645818,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 5297.810260745962,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 1,
+          "progress": 5109.603744879907,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 1,
+          "progress": 5054.753257400007,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 1,
+          "progress": 5031.076633260467,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.1771240234375,
+          "speed": 39.654426567064704
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.1872100830078125,
+          "speed": 38.436600419617
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.992551106884645,
+          "speed": 23.37159188696044
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.0568187599116827,
+          "speed": 20.564671225796953
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.2148012863830084,
+          "speed": 24.16166574813588
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.4205169677734375,
+          "speed": 41.67253226894519
+        }
+      ]
+    },
+    {
+      "time": 217.00000000006483,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9990696149616715,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 5857.55813599705,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 5841.333737080753,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 5682.488923002317,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 5457.590283087386,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 5352.051930523041,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 5321.083206959787,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.179276786721771,
+          "speed": 23.771715204976307
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.084664579478962,
+          "speed": 38.424050780766265
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -5.0128326416015625,
+          "speed": 37.13629590138982
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.177825927734375,
+          "speed": 36.40009346133306
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.178131103515625,
+          "speed": 35.5823481899678
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.6502224971562953,
+          "speed": 18.164507447356243
+        }
+      ]
+    },
+    {
+      "time": 227.0000000000728,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9958080061954186,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 6095.652156196809,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 6069.824531047698,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 5939.821615695906,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 5806.526875527536,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 5708.310019864757,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 5693.893197579517,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.7082437824158234,
+          "speed": 22.542947429655662
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.9667805020781098,
+          "speed": 20.760217843938456
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.970651923119619,
+          "speed": 37.191143265205156
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.7980249876634371,
+          "speed": 22.364452666015683
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.075165539167408,
+          "speed": 35.53719519633815
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.020890146179543,
+          "speed": 24.098104681885037
+        }
+      ]
+    },
+    {
+      "time": 237.00000000008075,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9954790349388714,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 6310.088900548918,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 6294.441733417683,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 6169.768665957312,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 6017.267548432451,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 5956.607666297794,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 5951.75410934053,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.5802821802096405,
+          "speed": 23.02275477517645
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.0968124845793128,
+          "speed": 29.53348099337207
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -4.861189628330607,
+          "speed": 24.54279975966911
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.6830268309230818,
+          "speed": 17.443258746275177
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.1907199043766667,
+          "speed": 22.939540842931773
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.8913288997479003,
+          "speed": 27.074038365909104
+        }
+      ]
+    },
+    {
+      "time": 247.0000000000887,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9956751171809733,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 6585.437503739491,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 6551.431702975406,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 6368.674363586561,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 6238.542060917587,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 6187.3732013330955,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 6149.824740954751,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.2028157745738874,
+          "speed": 39.77972022117688
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.2713138053180857,
+          "speed": 20.906515607389625
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -1.0846062023666239,
+          "speed": 26.445474831367523
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.8882960322320654,
+          "speed": 13.818778863204098
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": 1.505105687788816,
+          "speed": 25.751172219191865
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.57999791071549,
+          "speed": 41.360404639350556
+        }
+      ]
+    },
+    {
+      "time": 257.00000000009493,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9981949467356674,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 6853.251024717446,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 6831.12991348058,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 6701.643590517587,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 6457.3683416396025,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 6381.4178812989285,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 6351.643146091236,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -0.4354808642183272,
+          "speed": 15.245067264849249
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.131585718325796,
+          "speed": 32.998605946812454
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -0.960448527178221,
+          "speed": 24.189704226485688
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.025471288368416,
+          "speed": 27.446600220231346
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -0.019860969146355587,
+          "speed": 13.816757052315268
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.6625759814847556,
+          "speed": 17.746214309876915
+        }
+      ]
+    },
+    {
+      "time": 267.00000000008583,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9987890926849622,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 7076.3257340871605,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 7057.545842282445,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 6904.224453627966,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 6767.860841116635,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 6713.037997469129,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 6659.572186786145,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.600355403396402,
+          "speed": 24.723396966761385
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.8986542640299678,
+          "speed": 25.642055954815135
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -1.2703540148444115,
+          "speed": 27.281951014561507
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 0.6808614828664528,
+          "speed": 15.322029123609465
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -4.788906404051515,
+          "speed": 35.6975697370178
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.8951675386130478,
+          "speed": 29.30080309960711
+        }
+      ]
+    },
+    {
+      "time": 277.00000000007674,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9984754116847393,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 7333.576754836088,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 7305.300204395707,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 7132.589266519449,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 6977.0700284352815,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 6908.263469667147,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 6869.178951968013,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.22844627387881,
+          "speed": 27.144056053616705
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.2211281653957244,
+          "speed": 22.74119284297858
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -1.4406652732751228,
+          "speed": 26.546570945854494
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.3586184816962448,
+          "speed": 20.025517019709646
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.9195716855164777,
+          "speed": 13.828543327614227
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.5653850240522744,
+          "speed": 32.78273661461508
+        }
+      ]
+    },
+    {
+      "time": 287.00000000006764,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.9992096980803713,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 2,
+          "progress": 7560.417222432964,
+          "finished": false
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 7537.438878804699,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 7387.895793896149,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 7204.421078742124,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 7132.629196982865,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 7090.694320468449,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.5963497262359962,
+          "speed": 25.539523626376884
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.9017593813796605,
+          "speed": 20.318748627650898
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -1.5562976196436895,
+          "speed": 22.366644369410846
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.0843869198117815,
+          "speed": 28.73653246965737
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": 0.006751916077863096,
+          "speed": 19.540644382368676
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 1.7244731872936008,
+          "speed": 28.63336120661595
+        }
+      ]
+    },
+    {
+      "time": 297.00000000005855,
+      "phase": "racing",
+      "maxHeight": 0,
+      "minUp": 0.999165880599048,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 3,
+          "progress": 7794.898600277423,
+          "finished": true
+        },
+        {
+          "id": "player",
+          "laps": 2,
+          "progress": 7760.116542445388,
+          "finished": false
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 7608.1201591193085,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 7448.2045473059425,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 7388.157967003875,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 7336.601851879394,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.251220703125,
+          "speed": 38.40673018708788
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 0.7183967660796048,
+          "speed": 16.440896725123327
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -1.817538897902515,
+          "speed": 20.039440950361588
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.578140419677307,
+          "speed": 26.052145482883454
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -1.0362315104786797,
+          "speed": 25.582649374603587
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 3.1282478607100357,
+          "speed": 35.9323773826381
+        }
+      ]
+    },
+    {
+      "time": 297.9189592133156,
+      "phase": "finished",
+      "maxHeight": 0,
+      "minUp": 0.9996480744476166,
+      "recoveries": 0,
+      "standings": [
+        {
+          "id": "ai-1",
+          "laps": 3,
+          "progress": 7794.898600277423,
+          "finished": true
+        },
+        {
+          "id": "player",
+          "laps": 3,
+          "progress": 7794.898600277423,
+          "finished": true
+        },
+        {
+          "id": "ai-2",
+          "laps": 2,
+          "progress": 7626.877512370817,
+          "finished": false
+        },
+        {
+          "id": "ai-4",
+          "laps": 2,
+          "progress": 7469.533047019194,
+          "finished": false
+        },
+        {
+          "id": "ai-3",
+          "laps": 2,
+          "progress": 7410.344278118423,
+          "finished": false
+        },
+        {
+          "id": "ai-5",
+          "laps": 2,
+          "progress": 7357.305838761244,
+          "finished": false
+        }
+      ],
+      "cars": [
+        {
+          "id": "ai-1",
+          "hp": 100,
+          "lateral": -1.31231689453125,
+          "speed": 39.564371641235475
+        },
+        {
+          "id": "ai-2",
+          "hp": 100,
+          "lateral": 1.2720099632036082,
+          "speed": 23.816692884676
+        },
+        {
+          "id": "ai-3",
+          "hp": 100,
+          "lateral": -0.8773705865700765,
+          "speed": 27.850790576640364
+        },
+        {
+          "id": "ai-4",
+          "hp": 100,
+          "lateral": 1.685238858671139,
+          "speed": 19.824054911559315
+        },
+        {
+          "id": "ai-5",
+          "hp": 100,
+          "lateral": -0.09411534596421356,
+          "speed": 19.396233002735904
+        },
+        {
+          "id": "player",
+          "hp": 100,
+          "lateral": 2.5004730224609375,
+          "speed": 38.30027051019762
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

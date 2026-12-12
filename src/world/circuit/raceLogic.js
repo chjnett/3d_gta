@@ -5,8 +5,29 @@ const wrap = (value, length) => ((value % length) + length) % length;
 const signedDistance = (from, to, length) => wrap(to - from + length / 2, length) - length / 2;
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 
-/** Rivals: {s, speed, lateral?, position?, yaw?}; omit the controlled car. */
-export function raceControl({ position, yaw, speed, s, track, skill = 1, lane = 0, rivals = [] }) {
+/** Respawn behind an incident only when the entire car and approaching traffic have room. */
+export function findClearRacePose({track,s,preferredLane=0,others=[]}){
+  const edge=Math.min(4.5,track.width/2-1.5),lanes=[...new Set([clamp(preferredLane,-edge,edge),clamp(-preferredLane,-edge,edge),0,-edge,edge])];
+  for(let back=0;back<=84;back+=12)for(const offset of lanes){
+    const distance=wrap(s-back,track.length),p=track.frame(distance,offset),sin=Math.sin(p.yaw),cos=Math.cos(p.yaw);
+    const blocked=others.some(other=>{
+      const at=other.position;if(!at)return false;const velocity=other.velocity||{},futureY=at.y+finite(velocity.y)*1.2;
+      if(Math.min(Math.abs(at.y-p.y),Math.abs(futureY-p.y))>3)return false;
+      const dx=at.x-p.x,dz=at.z-p.z,lon=dx*sin+dz*cos,lat=dx*cos-dz*sin;
+      const futureLon=lon+(finite(velocity.x)*sin+finite(velocity.z)*cos)*1.2,futureLat=lat+(finite(velocity.x)*cos-finite(velocity.z)*sin)*1.2;
+      const angle=finite(other.yaw,p.yaw)-p.yaw,c=Math.abs(Math.cos(angle)),t=Math.abs(Math.sin(angle));
+      const longClear=3.5+2.5*c+1.1*t,sideClear=1.45+1.1*c+2.5*t;
+      return Math.min(lon,futureLon)<longClear&&Math.max(lon,futureLon)>-longClear&&Math.min(lat,futureLat)<sideClear&&Math.max(lat,futureLat)>-sideClear;
+    });
+    if(!blocked)return{...p,s:distance,offset};
+  }
+  return null;
+}
+
+/** Rivals: {s, speed, lateral?, position?, yaw?, velocity?}; omit the controlled car.
+ * Reuse state between fixed steps to keep a passing decision until the path clears.
+ */
+export function raceControl({ position, yaw, speed, s, track, skill = 1, lane = 0, rivals = [], state, dt = 1 / 60 }) {
   const v = Math.abs(finite(speed));
   const ability = clamp(finite(skill, 1), 0.5, 1.2);
   const distance = wrap(s, track.length);
@@ -36,22 +57,28 @@ export function raceControl({ position, yaw, speed, s, track, skill = 1, lane = 
       const rx = side.x - frame.x, rz = side.z - frame.z;
       rivalLane = ((rival.position.x - frame.x) * rx + (rival.position.z - frame.z) * rz) / (Math.hypot(rx, rz) || 1);
     }
-    const alongSpeed = finite(rival.speed) * (Number.isFinite(rival.yaw)
-      ? Math.cos(rival.yaw - track.frame(wrap(rival.s, track.length)).yaw) : 1);
-    nearby.push({ gap, lateral: rivalLane, speed: alongSpeed });
+    const frame = track.frame(wrap(rival.s, track.length)),side = track.frame(wrap(rival.s, track.length),1);
+    const rx=side.x-frame.x,rz=side.z-frame.z,normal=Math.hypot(rx,rz)||1;
+    const rivalYaw=finite(rival.yaw,frame.yaw),vx=finite(rival.velocity?.x,Math.sin(rivalYaw)*finite(rival.speed)),vz=finite(rival.velocity?.z,Math.cos(rivalYaw)*finite(rival.speed));
+    const alongSpeed=vx*Math.sin(frame.yaw)+vz*Math.cos(frame.yaw),lateralRate=(vx*rx+vz*rz)/normal;
+    const closing=Math.max(0,v-alongSpeed),prediction=clamp((gap-4.8)/Math.max(4,closing),.35,1.25);
+    const futureLane=clamp(rivalLane+lateralRate*prediction,-edge-3,edge+3);
+    const clearance=2.25+Math.min(1.5,2.2*Math.abs(Math.sin(rivalYaw-frame.yaw)));
+    nearby.push({ gap, lateral: rivalLane, low:Math.min(rivalLane,futureLane),high:Math.max(rivalLane,futureLane),clearance,speed: alongSpeed });
   }
+  const laneDistance=(lane,rival)=>Math.max(rival.low-lane,lane-rival.high,0);
 
   // Pick a reachable passing lane, penalising any sweep through a car alongside.
   const laneScore = candidate => {
     let score = Math.abs(candidate - desiredLane) * 0.4 + Math.abs(candidate - lateral) * 0.15;
     for (const rival of nearby) {
       if (rival.gap >= 0) {
-        score += Math.max(0, 3.2 - Math.abs(candidate - rival.lateral)) * 12
+        score += Math.max(0, 3.2 - laneDistance(candidate,rival)) * 12
           * clamp(1 - rival.gap / Math.max(35, v * 2.1), 0, 1);
       }
-      if (rival.gap > -7 && rival.gap < 8
-        && Math.min(lateral, candidate) < rival.lateral + 2.6
-        && Math.max(lateral, candidate) > rival.lateral - 2.6) score += 500;
+      if (rival.gap > -5.5 && rival.gap < 5.5
+        && Math.min(lateral, candidate) < rival.high + rival.clearance
+        && Math.max(lateral, candidate) > rival.low - rival.clearance) score += 500;
     }
     return score;
   };
@@ -63,6 +90,17 @@ export function raceControl({ position, yaw, speed, s, track, skill = 1, lane = 
       const score = laneScore(safeLane);
       if (score < bestScore) { targetLane = safeLane; bestScore = score; }
     }
+  }
+  if(state){
+    const step=clamp(finite(dt,1/60),0,.1);state.hold=Math.max(0,finite(state.hold)-step);
+    const stillPassing=nearby.some(r=>r.gap>-5&&r.gap<Math.max(35,v*2.1)&&laneDistance(desiredLane,r)<r.clearance&&r.speed<v+2);
+    if(Number.isFinite(state.passLane)&&(state.hold>0||stillPassing)&&laneScore(state.passLane)<bestScore+(stillPassing?1.2:8))targetLane=state.passLane;
+    if(Math.abs(targetLane-desiredLane)>1){
+      if(!Number.isFinite(state.passLane)||Math.abs(targetLane-state.passLane)>.25)state.hold=1.4;
+      state.passLane=targetLane;
+    }else if(!state.hold)state.passLane=null;
+    const previous=clamp(finite(state.targetLane,lateral),-edge,edge),change=Math.max(1.5,v*.08)*step;
+    targetLane=clamp(targetLane,previous-change,previous+change);state.targetLane=targetLane;
   }
 
   const target = track.frame(wrap(distance + lookahead, track.length), targetLane);
@@ -88,7 +126,7 @@ export function raceControl({ position, yaw, speed, s, track, skill = 1, lane = 
   for (const rival of nearby) {
     if (rival.gap < -1) continue;
     const pathLane = lateral + (targetLane - lateral) * clamp(rival.gap / lookahead, 0, 1);
-    if (Math.min(Math.abs(rival.lateral - lateral), Math.abs(rival.lateral - pathLane)) > 2.8) continue;
+    if (Math.min(laneDistance(lateral,rival),laneDistance(pathLane,rival)) > rival.clearance) continue;
     const clearance = Math.max(0, rival.gap - 5);
     const leaderSpeed = Math.max(0, rival.speed);
     const safeSpeed = Math.sqrt(leaderSpeed ** 2 + 2 * 7 * Math.max(0, clearance - v * 0.6));
@@ -104,7 +142,7 @@ export function raceControl({ position, yaw, speed, s, track, skill = 1, lane = 
   if (targetSpeed < 0.1 && speed >= 0 && speed <= 1) throttle = 0;
   // Avoid the vehicle's hard-throttle power-slide trigger during cornering.
   if (v > 6 && v < 30 && Math.abs(steer) > 0.35) throttle = Math.min(throttle, 0.78);
-  return { throttle, brake, steer, handbrake: 0, targetSpeed };
+  return { throttle, brake, steer, handbrake: 0, targetSpeed, targetLane };
 }
 
 /** A stable .state plus direct state getters, and start/update/reset methods.

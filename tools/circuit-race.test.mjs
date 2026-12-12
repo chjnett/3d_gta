@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRaceSession, raceControl, formatLapTime } from '../src/world/circuit/raceLogic.js';
+import { createRaceSession, raceControl, formatLapTime,findClearRacePose } from '../src/world/circuit/raceLogic.js';
 
 const LENGTH = 400;
 const contestants = [{ id: 'player', name: 'Player' }, { id: 'rival', name: 'Rival' }];
@@ -406,6 +406,39 @@ test('AI recognises a rival just across the line and keeps passing targets insid
   control(track, { s, lane: 100, rivals: [{ s: 4, speed: 0, lateral: 5 }] });
   assert.ok(offsets.every(offset => Math.abs(offset) <= track.width / 2 - 1.5));
   assertInputs(result);
+});
+
+test('AI keeps driving beside a parallel car instead of braking as though it is a stopped leader',()=>{
+  const result=control(straightTrack(),{speed:25,rivals:[{s:100,speed:25,lateral:2.6,yaw:0}]});
+  assert(result.targetSpeed>=25,`unnecessary side-by-side braking: ${result.targetSpeed}`);assert.equal(result.brake,0);assert(result.steer<=0);
+});
+
+test('AI anticipates a car cutting into its lane before its current position overlaps',()=>{
+  const result=control(straightTrack(),{speed:30,rivals:[{s:108,speed:20,lateral:4,yaw:-.32,velocity:{x:-6.3,y:0,z:19}}]});
+  assert(result.brake>.5,'brake for the projected crossing path');assert.equal(result.throttle,0);
+});
+
+test('AI commits to an overtaking side despite small alternating leader movements',()=>{
+  const state={},steering=[];
+  for(let i=0;i<60;i++)steering.push(control(straightTrack(),{state,dt:1/60,speed:25,rivals:[{s:120,speed:8,lateral:i%2?.04:-.04}]}).steer);
+  const side=Math.sign(steering[0]);assert(side!==0);assert(steering.every(v=>Math.sign(v)===side),'passing side oscillated');
+});
+
+test('an occupied passing corridor cancels the commitment and triggers braking',()=>{
+  const state={targetLane:3.6,passLane:3.6,hold:1};
+  const result=control(straightTrack(),{state,position:{x:3,y:0,z:100},speed:25,rivals:[{s:102,speed:5,lateral:3.6,yaw:0}]});
+  assert(result.targetLane<3.6);assert(result.brake>.5);assert.equal(result.throttle,0);
+});
+
+test('recovery leaves space around occupied cars and searches behind the incident',()=>{
+  const track=straightTrack(),others=[-4.5,0,4.5].map(lateral=>({position:track.frame(100,lateral),yaw:0}));
+  const pose=findClearRacePose({track,s:100,preferredLane:0,others});assert(pose);assert(pose.s<95);assert(Math.abs(pose.offset)<track.width/2-1);
+  for(const other of others)assert(Math.hypot(pose.x-other.position.x,pose.z-other.position.z)>6);
+});
+
+test('recovery waits when the whole nearby track is occupied',()=>{
+  const track=straightTrack(),others=[];for(let s=0;s<=100;s+=3)for(let lateral=-6;lateral<=6;lateral+=2)others.push({position:track.frame(s,lateral),yaw:0});
+  assert.equal(findClearRacePose({track,s:100,preferredLane:0,others}),null);
 });
 
 test('closed-loop bicycle motion follows both bends using physical steering limits', () => {
