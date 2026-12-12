@@ -40,7 +40,6 @@ test('Wonhyo merge posts do not obstruct the through carriageway',()=>{
  const rails=roadDecorations(ramp,n).rail;
  let obstructing=0;
  for(const geo of rails){
-  if(geo.type!=='BoxGeometry')continue;
   geo.computeBoundingSphere();const p=geo.boundingSphere.center;
   if(Math.hypot(p.x+2873.17,p.z-138.88)>45)continue;
   const nearest=n.nearest(p,[mainIndex]);

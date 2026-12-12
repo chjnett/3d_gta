@@ -101,16 +101,6 @@ export function createRealScene({ scene, physics, provider, atmosphere, koreanKi
         for (let j = 0; j < r.points.length - 1; j++) {
           const a = r.points[j], b = r.points[j + 1], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
           if (len < 0.1) continue;
-          for (const side of [-1, 1]) {
-            for(let s=r.lengths[j];s<r.lengths[j+1]-.05;s+=4){
-              const end=Math.min(s+4,r.lengths[j+1]);
-              if(![s,(s+end)/2,end].every(at=>network.barrierAllowed(r,at,side)))continue;
-              const pa=network.pose(r,s,{offset:side*r.width/2}),pb=network.pose(r,end,{offset:side*r.width/2});
-              const delta=new THREE.Vector3(pb.x-pa.x,pb.y-pa.y,pb.z-pa.z),g=new THREE.BoxGeometry(.22,.35,delta.length());
-              g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),delta.normalize()));
-              g.translate((pa.x+pb.x)/2,(pa.y+pb.y)/2+.17,(pa.z+pb.z)/2);batches.rail.push(g);
-            }
-          }
           if (len > 45) {
             const h=(r.heights[j]+r.heights[j+1])/2;
             const pier = new THREE.BoxGeometry(Math.max(1.2, r.width * 0.18), h, 2.5);

@@ -9,35 +9,35 @@
       "width": 1440,
       "overflow": 0,
       "rows": 8,
-      "minTarget": 62.75,
+      "minTarget": 56,
       "image": 1440
     },
     {
       "width": 1024,
       "overflow": 0,
       "rows": 8,
-      "minTarget": 51,
+      "minTarget": 48,
       "image": 1440
     },
     {
       "width": 768,
       "overflow": 0,
       "rows": 8,
-      "minTarget": 78.25,
+      "minTarget": 56,
       "image": 1440
     },
     {
       "width": 390,
       "overflow": 0,
       "rows": 8,
-      "minTarget": 56,
+      "minTarget": 54,
       "image": 1440
     },
     {
       "width": 320,
       "overflow": 0,
       "rows": 8,
-      "minTarget": 56,
+      "minTarget": 54,
       "image": 1440
     }
   ],

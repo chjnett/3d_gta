@@ -4,7 +4,7 @@
 
 Open [the game](http://127.0.0.1:5175/) to choose a starting map before the 3D
 engine loads: the existing city, five Han River bridges, the Korean neighborhood,
-or the waterfront. Each has a game preview. Click **이 맵에서 시작** to play and
+or the waterfront. Each has a game preview. Click **주행 시작** to play and
 **맵 선택** in the game to return. Your last selection is remembered locally.
 Existing direct game links continue to work. [Details](docs/MAP_SELECTION.md).
 
@@ -17,7 +17,7 @@ shared-node road profiles, lane markings, road-surface shading, local traffic
 and an in-dash OSM map. Run `npm run dev -- --port 5175` and open
 [the driving build](http://127.0.0.1:5175/?world=han&bridge=원효대교).
 
-W/S accelerates/brakes, A/D steers, V changes camera, F1 shows scene links and controls.
+W/S accelerates/brakes, A/D steers, V changes camera, F1 opens the controls.
 Press E to get out, approach a traffic car and press E at the boarding prompt to
 take its driver's seat. Nearby traffic brakes for you on foot. The same car,
 colour and momentum carry over to player control; you can get out and re-enter
@@ -30,6 +30,14 @@ fight. Exit with **E**, right mouse to aim, left mouse to shoot, **R** to reload
 [Police tactics, controls and verification](docs/POLICE_COMBAT.md).
 
 ![Driver-seat road view](docs/qa/driving-traffic.png)
+
+Expressways and elevated approaches now have collidable steel guardrails,
+posts and reflectors, with openings at connected merges. The launcher, loading
+screen and Han River HUD use a charcoal/white interface with a restrained red
+accent. Road information, speed and combat status sit at the screen edges;
+long controls are in **F1**. [Changes and checks](docs/GUARDRAILS_UI.md).
+
+![Expressway guardrails and revised HUD](docs/qa/guardrail-highway.png)
 
 ## Korean environment reference pass
 

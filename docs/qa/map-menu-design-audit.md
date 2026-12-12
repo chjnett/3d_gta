@@ -1,4 +1,27 @@
-GATE: OPEN 16 (rounds used up)
+GATE: OPEN 16 (historical marketing-check run; three rounds used up)
+
+## Driving UI revision, 2026-12-12
+
+The previous palette and card arrangement were replaced after the user's
+feedback. The current game interface uses a charcoal selection rail, a white
+launch action, one red selection mark and a full-height gameplay image. The
+floating preview index and repeated row arrows were removed. Loading and the
+Han River HUD share this palette. Driving controls move into an F1 sheet;
+health, ammunition, speed, road information and the map stay at the screen edges.
+
+The design-taste-frontend skill informed image use, hierarchy, typography,
+focus states and responsive behavior. Its promotional-page gate was not rearmed
+after its three earlier rounds, and no GATE: PASS is claimed for this revision.
+The historical findings/waivers below describe the earlier layout. They are
+retained as an audit record rather than asserted against the new DOM.
+
+Current verification: build and 23 unit tests passed, menu layout/keyboard/
+storage tests passed at 1440/1024/768/390/320, and the actual game HUD was checked
+at 1440/1024/390/320 for bounds and pairwise overlap. F1, Escape, the chase button,
+wanted stars, on-foot ammunition and aim display passed. See
+`guardrail-hud-check.json`, `map-menu-ui-check.json` and `../GUARDRAILS_UI.md`.
+
+## Earlier marketing checker record
 
 The design-taste-frontend marketing-page checker completed three rounds. Its
 remaining findings concern the structure of a promotional landing page. This

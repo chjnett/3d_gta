@@ -1,0 +1,41 @@
+#driving-hud{position:fixed;inset:0;pointer-events:none;color:#f5f4f0;font:13px system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;text-shadow:0 1px 2px #000,0 0 4px #0008;z-index:20;--hud-muted:#d0d2d0;--hud-alert:#ff6751}
+#driving-hud *{box-sizing:border-box}
+#driving-hud[hidden],#driving-hud [hidden]{display:none!important}
+.road-location{position:absolute;top:28px;left:32px;display:flex;flex-direction:column;gap:6px;max-width:36vw}
+.road-eyebrow{font-size:9px;letter-spacing:.22em;font-weight:700;color:var(--hud-muted)}
+.road-title{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.04em;word-break:keep-all}
+.road-info{font-size:11px;color:var(--hud-muted);font-variant-numeric:tabular-nums}
+#driving-hud .road-minimap{position:absolute;inset:auto;left:32px;bottom:52px;width:208px;height:156px;opacity:.94;border:1px solid #ffffff32;border-radius:0;box-shadow:0 2px 12px #0004}
+.road-attribution{position:absolute;left:32px;bottom:16px;min-height:28px;display:flex;align-items:center;font-size:9px;color:#d0d2d0;pointer-events:auto;text-decoration:none}
+.road-speed{position:absolute;right:32px;bottom:52px;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.speed-value{font-size:64px;line-height:.9;font-weight:400;letter-spacing:-4px}
+.speed-unit{font-size:11px;color:var(--hud-muted)}
+.road-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:11px;color:var(--hud-muted)}
+.road-shortcuts{display:flex;gap:16px}
+#driving-hud button,#driving-hud a:focus-visible{pointer-events:auto}
+.help-toggle{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px;padding:8px}
+#driving-hud kbd{font:10px system-ui;border:1px solid #ffffff55;padding:2px 5px;margin-right:4px;color:#fff;text-shadow:none}
+.vehicle-prompt{position:absolute;left:50%;bottom:105px;transform:translateX(-50%);padding:12px 18px;background:#181a1bed;border-left:3px solid #f05c43;font-size:14px;white-space:nowrap}
+.driving-help{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:430px;max-width:calc(100% - 32px);max-height:80svh;overflow:auto;padding:24px;background:#17191bf5;pointer-events:auto;border:1px solid #ffffff26;text-shadow:none}
+.driving-help header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.driving-help h2{font-size:20px;margin:0;font-weight:600}
+.help-close{color:#b7babc;background:none;border:0;font:12px system-ui;min-height:44px;padding:0 4px;cursor:pointer}
+.driving-help dl{display:grid;grid-template-columns:120px 1fr;gap:16px 12px;font-size:12px;margin:0 0 24px}
+.driving-help dt{color:#f5f4f0}.driving-help dd{margin:0;color:#b7babc}
+.driving-help p{font-size:10px;line-height:1.7;color:#969b9e;margin:20px 0 0}
+.help-map-link{display:block;padding:16px 0 0;color:#f5f4f0;font-size:12px;text-decoration:none}
+.combat-status{position:absolute;right:32px;top:28px;width:164px;text-align:right;font-variant-numeric:tabular-nums}
+.wanted-stars{font-size:20px;letter-spacing:4px;color:var(--hud-alert);margin-bottom:8px;min-height:24px}
+.health-readout{font-size:11px;color:var(--hud-muted);display:flex;justify-content:space-between;gap:12px}
+.health-track{height:3px;background:#0008;box-shadow:0 1px 3px #0008;margin:7px 0 10px}
+.health-fill{height:100%;background:#f0f0eb;width:100%;transform-origin:left}
+.ammo-readout{font-size:12px;color:var(--hud-muted);line-height:1.6}
+.ammo-readout strong{font-size:24px;font-weight:500;color:#fff;margin-right:4px}
+.pursuit-start{width:100%;text-align:left;padding:13px 0;border:0;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;color:#f5f4f0;background:none;font:12px system-ui;min-height:44px;cursor:pointer}
+.combat-crosshair{position:absolute;left:50%;top:50%;width:4px;height:4px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 2px #000}
+.combat-banner{position:absolute;top:38%;width:100%;text-align:center;font-size:clamp(40px,7vw,80px);letter-spacing:.08em;font-weight:800;color:var(--hud-alert)}
+.combat-toast{position:absolute;top:120px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#17191be8;border-top:2px solid #f05c43;font-size:13px;max-width:calc(100% - 32px);text-align:center;line-height:1.6}
+.combat-hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #c9211d;opacity:0}
+#driving-hud :focus-visible{outline:2px solid #f05c43;outline-offset:3px}
+@media(max-width:900px){.road-shortcuts{display:none}.road-location{left:20px}.combat-status{right:20px}.road-speed{right:20px}.road-title{font-size:21px}#driving-hud .road-minimap{left:20px;width:176px;height:132px}.road-attribution{left:20px}}
+@media(max-width:600px){.road-location{top:16px;left:16px;max-width:50vw}.road-title{font-size:18px}.road-info{font-size:10px}.combat-status{top:84px;right:16px;width:112px}.health-readout{font-size:10px}.wanted-stars{font-size:16px;letter-spacing:2px}.ammo-readout strong{font-size:20px}#driving-hud .road-minimap{left:16px;bottom:58px;width:144px;height:108px}.road-attribution{left:16px;bottom:12px;font-size:8px}.road-speed{right:16px;bottom:62px;gap:6px}.speed-value{font-size:48px}.road-hint{bottom:8px;left:auto;right:8px;transform:none}.combat-toast{top:210px;font-size:12px;min-width:240px}.vehicle-prompt{bottom:185px;font-size:12px;white-space:normal;width:max-content;max-width:calc(100% - 32px)}.driving-help dl{grid-template-columns:92px 1fr;gap:14px 8px;font-size:11px}}

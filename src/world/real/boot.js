@@ -23,6 +23,7 @@ import { loadGlbCars } from '../../vehicles/glbCars.js';
 import { createRoadTraffic } from './roadTraffic.js';
 import { createPoliceNavigation } from './policeNavigation.js';
 import { createRoadCombatHud } from './combatHud.js';
+import { createDrivingHud } from './drivingHud.js';
 
 export async function bootHanRiver({ params, loader, readyResolve }) {
   const started = performance.now();
@@ -65,55 +66,33 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
   addEventListener('keydown', () => audio.start(), { once: true });
   const rain = createRain(); scene.add(rain.mesh);
   document.getElementById('hud-root')?.remove();
-  const hud = document.createElement('div');
-  hud.style.cssText = 'position:fixed;inset:0;pointer-events:none;color:#fff;font:14px system-ui;text-shadow:0 1px 3px #000;z-index:20';
-  const top = document.createElement('div'); top.style.cssText = 'position:absolute;top:20px;left:24px;background:#122126de;padding:14px 20px;border-radius:10px;max-width:650px;border-left:4px solid #c7e0ce';
-  const title = document.createElement('strong'); title.style.cssText='font-size:22px;letter-spacing:.02em';title.textContent=spawn.road.bridgeName||spawn.road.name||'서울 도로';
-  top.append(title, document.createElement('br'));
-  const roadInfo=document.createElement('div');roadInfo.style.cssText='margin-top:5px;color:#c7d4d2;font-size:13px';top.append(roadInfo);
-  const note = document.createElement('small'); note.textContent = 'OSM 도로망 · 교량·접속부 높이는 연결용 근사값';
-  const controls = document.createElement('div'); controls.textContent = 'WASD 이동/주행 · E 타기/내리기 · V 시점 · 차에서 R 복귀 / 도보 R 재장전 · 우클릭 조준 · 좌클릭 발사 · P 경찰 추격 · T 시간 · Y 날씨';controls.style.marginTop='6px';
-  const nav = document.createElement('div'); nav.style.cssText = 'margin-top:6px;pointer-events:auto;display:flex;gap:12px';
-  const street=document.createElement('a');street.textContent='한국형 골목';street.href='?world=han&district=street';street.style.color='#f6d69a';nav.append(street);
-  const waterfront=document.createElement('a');waterfront.textContent='한강 수변';waterfront.href='?world=han&district=waterfront';waterfront.style.color='#f6d69a';nav.append(waterfront);
-  for (const [name, count] of Object.entries(provider.data.report.bridges)) {
-    if (!count) continue;
-    const link = document.createElement('a'); link.textContent = name; link.style.color = '#c5dfb8';
-    link.href = `?world=han&bridge=${encodeURIComponent(name)}`; nav.append(link);
-  }
-  const original = document.createElement('a'); original.textContent = '기존 도시'; original.href = '?world=classic'; original.style.color = '#c5dfb8'; nav.append(original);
-  const help=document.createElement('div');help.style.display='none';help.append(controls,nav,note);top.append(help);hud.append(top);
-  const hint=document.createElement('div');hint.textContent='W/S 가감속  ·  A/D 조향  ·  V 시점  ·  F1 도움말';hint.style.cssText='position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;color:#e0e6df;background:#122126a0;padding:6px 12px;border-radius:6px';hud.append(hint);
-  const prompt=document.createElement('div');prompt.dataset.vehiclePrompt='';prompt.style.cssText='position:absolute;bottom:100px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;background:#122126e8;font-size:17px;display:none';hud.append(prompt);
-  const speed = document.createElement('div'); speed.style.cssText = 'position:absolute;right:28px;bottom:36px;font-size:34px;font-weight:700'; hud.append(speed);
-  const attribution = document.createElement('a'); attribution.textContent = '© OpenStreetMap contributors · ODbL'; attribution.href = 'https://www.openstreetmap.org/copyright';
-  attribution.style.cssText = 'position:absolute;left:18px;bottom:10px;color:white;pointer-events:auto'; hud.append(attribution);
-  const map = document.createElement('canvas'); map.width = 240; map.height = 180;
-  map.style.cssText = 'position:absolute;inset:auto;left:18px;bottom:36px;width:240px;height:180px;opacity:1;border:1px solid #8ca4a7;border-radius:8px'; hud.append(map); document.body.append(hud);
+  const drivingHud=createDrivingHud(),{root:hud,title,roadInfo,hint,prompt,map}=drivingHud;
+  hud.hidden=params.get('hud')==='0';
+  title.textContent=spawn.road.bridgeName||spawn.road.name||'서울 도로';
   const combatHud=createRoadCombatHud(hud),navigation=createPoliceNavigation({network,provider});
   const combat=createCombat({scene,physics,gen:{heightAt:navigation.heightAt},camera,rig,player,input,hud:combatHud,audio,atmosphere,game,navigation,reportGunfire:true,
     onRespawn(){if(game.mode==='car')exitVehicle();player.teleport(spawn.x,spawn.y+.1,spawn.z);focus.copy(player.position);}
   });
-  function startPursuit(){if(combat.state.phase==='play'&&combat.wanted.stars===0){combat.setWanted(3);combatHud.toast('경찰 출동 · E로 내려 우클릭 조준 / 좌클릭 발사');}}
+  function startPursuit(){if(combat.state.phase==='play'&&combat.wanted.stars===0){drivingHud.toggleHelp(false);combat.setWanted(3);combatHud.toast('경찰 출동 · E로 내려 우클릭 조준 / 좌클릭 발사');}}
   combatHud.start.addEventListener('click',startPursuit);
   const ctx = map.getContext('2d');
   function minimap() {
-    ctx.fillStyle = '#727d6c'; ctx.fillRect(0, 0, 240, 180);
+    ctx.fillStyle = '#282b2c'; ctx.fillRect(0, 0, 240, 180);
     const s = 0.14, X = x => 120 + (x - focus.x) * s, Z = z => 90 + (z - focus.z) * s;
     for (const w of provider.data.water) {
       ctx.beginPath();
       for (const ring of [...w.outer, ...w.inner]) { ring.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Z(p[1])) : ctx.moveTo(X(p[0]), Z(p[1]))); ctx.closePath(); }
-      ctx.fillStyle = '#356b85'; ctx.fill('evenodd');
+      ctx.fillStyle = '#39464b'; ctx.fill('evenodd');
     }
-    ctx.strokeStyle = '#d4d5c8'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#878b8b'; ctx.lineWidth = 1.5;
     for (const i of provider.indicesNear(focus.x, focus.z, 3).roads) {
       const r = provider.data.roads[i]; if (r.tunnel) continue;
       ctx.beginPath(); r.points.forEach((p, k) => k ? ctx.lineTo(X(p[0]), Z(p[1])) : ctx.moveTo(X(p[0]), Z(p[1]))); ctx.stroke();
     }
     const here=network.nearest({x:focus.x,y:focus.y,z:focus.z},provider.indicesNear(focus.x,focus.z,1).roads);
-    ctx.strokeStyle='#66c3d3';ctx.lineWidth=4;
+    ctx.strokeStyle='#f1f0e9';ctx.lineWidth=3;
     if(here){ctx.beginPath();here.road.points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Z(p[1])):ctx.moveTo(X(p[0]),Z(p[1])));ctx.stroke();}
-    ctx.save();ctx.translate(120,90);ctx.rotate(Math.PI-car.yaw);ctx.fillStyle='#fff';ctx.strokeStyle='#163d4d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(-5,6);ctx.lineTo(5,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(120,90);ctx.rotate(Math.PI-(game.mode==='car'?car.yaw:player.state.yaw));ctx.fillStyle='#ff6751';ctx.strokeStyle='#17191b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(-5,6);ctx.lineTo(5,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
     ctx.fillStyle = 'white'; ctx.fillText('N ↑', 216, 15);
     for(const b of combat.blips()){ctx.fillStyle=b.color;ctx.fillRect(X(b.x)-3,Z(b.z)-3,6,6);}
     car.visual.setNavigationMap?.(map);
@@ -148,7 +127,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     game.time += dt; rig.input(input, dt);
     if (input.pressed('KeyR')&&game.mode==='car') reset();
     if(input.pressed('KeyP'))startPursuit();
-    if(input.pressed('F1'))help.style.display=help.style.display==='none'?'block':'none';
+    if(input.pressed('F1'))drivingHud.toggleHelp();
     if (input.pressed('KeyT')) { day.hour = (day.hour + 3) % 24; environmentDirty = true; }
     if (input.pressed('KeyY')) { weather.set(weather.name === 'rain' ? 'clear' : 'rain', true); environmentDirty = true; }
     if (input.pressed('KeyH')) audio.horn();
@@ -170,7 +149,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     const nearby=driving?null:interactions.update(player.position);
     prompt.textContent=nearby?.label||'';
     prompt.style.display=nearby?'block':'none';
-    hint.textContent=driving?'W/S 가감속 · A/D 조향 · E 내리기 · P 경찰 추격 · F1 도움말':'WASD 이동 · 우클릭 조준 · 좌클릭 발사 · R 재장전 · E 탑승';
+    hint.textContent=driving?'E 내리기     V 시점 변경':'우클릭 조준     좌클릭 발사     R 재장전';
     if (car.position.y < -12 || player.position.y < -12) reset();
     car.brake.value = car.phys.input.brake && car.speed > 0.5 ? 1 : 0;
     rig.update(dt, driving ? { position: car.position, quaternion: car.quaternion, yaw: car.yaw, inCar: true, speed: car.speed,
@@ -189,9 +168,9 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
       if(here)currentRoad=here.road;
       title.textContent=currentRoad.bridgeName||currentRoad.name||'서울 도로';
       const heading=['북','북동','동','남동','남','남서','서','북서'][Math.round(((Math.PI-car.yaw+Math.PI*2)%(Math.PI*2))/(Math.PI/4))%8];
-      roadInfo.textContent=`${currentRoad.name||'연결 도로'} · ${heading}쪽 진행 · 주행 ${(trip/1000).toFixed(2)} km`;
+      roadInfo.textContent=`${heading}쪽 진행  /  ${(trip/1000).toFixed(2)} km`;
     }
-    speed.textContent = `${Math.round(Math.abs(driving ? car.speed : player.state.speed) * 3.6)} km/h`;
+    drivingHud.updateSpeed(Math.abs(car.speed)*3.6,driving);
     input.endFrame();
   }
   let last = performance.now();

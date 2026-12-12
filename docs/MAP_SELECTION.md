@@ -1,13 +1,13 @@
 # Map selection
 
 Kind: gaming; an in-game launcher for the existing game, not a marketing website.
-Visual system: existing dark blue/green HUD family, pale green action colour,
-system Korean type, one large game screenshot and eight consistent selection rows.
+Visual system: charcoal selection rail, white launch action and a small red
+selection mark; local Korean type and a full-height game screenshot.
 Voice: short Korean game controls, actual map names, no invented locations or claims.
 
 The root URL opens the map selector before the WebGPU renderer, physics and game
 models are loaded. Select one of eight existing starting locations and click
-"이 맵에서 시작". The selected map's own game screenshot is the preview.
+"주행 시작". The selected map's own game screenshot is the preview.
 
 - Existing procedural Seoul city.
 - Wonhyo, Hangang, Mapo, Dongjak and Banpo bridges in the real-road mode.
@@ -43,6 +43,6 @@ storage failure, preview images, responsive overflow and deferred game loading.
 
 All eight starts and returns passed in the browser. The final UI check covers
 1440, 1024, 768, 390 and 320 px widths, including reduced-motion rendering.
-The game/route unit checks total 20 passing tests. Screenshots and the two
+The game/route unit checks now total 23 passing tests. Screenshots and the two
 browser reports are under `docs/qa/map-menu-*`. See the separate design audit
 for the marketing checker rules that do not fit this in-game interface.
