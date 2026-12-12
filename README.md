@@ -32,10 +32,9 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 
 ## Driving gameplay
 
-<video controls autoplay muted playsinline preload="auto" width="960" poster="docs/sportscar-preview.gif">
-  <source src="docs/main-demo.mp4" type="video/mp4">
-  [Main gameplay demo — driving, police fight, and taking another car](docs/main-demo.mp4)
-</video>
+[![▶ Main gameplay demo — driving, police fight, and taking another car](docs/driving-preview.gif)](https://raw.githubusercontent.com/chjnett/3d_gta/main/docs/main-demo.mp4)
+
+**[▶ Play the main gameplay demo (48 seconds)](https://raw.githubusercontent.com/chjnett/3d_gta/main/docs/main-demo.mp4)**
 
 [Main gameplay demo — 48 seconds](docs/main-demo.mp4) ·
 [Daytime driving — 60 seconds](docs/sportscar-day.mp4) ·
