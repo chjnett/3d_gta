@@ -32,7 +32,7 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 
 ## Driving gameplay
 
-<video controls preload="metadata" width="960" poster="docs/sportscar-preview.gif">
+<video controls autoplay muted playsinline preload="auto" width="960" poster="docs/sportscar-preview.gif">
   <source src="docs/main-demo.mp4" type="video/mp4">
   [Main gameplay demo — driving, police fight, and taking another car](docs/main-demo.mp4)
 </video>
