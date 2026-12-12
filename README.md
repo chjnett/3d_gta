@@ -20,6 +20,8 @@ connected yet. This is not the completed geographic MVP.
 Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
 The cached raw/derived databases and reproducible pipeline are included.
 
+![Actual OSM Han River prototype, bridge driving smoke test](docs/qa/han-phase1.png)
+
 A procedural open-world Seoul (서울) that runs in the browser, in the spirit of a GTA sandbox. The Han River runs
 through it, with Gangnam's apartment and tower skyline on the south bank, Yeouido's island and its towers, and
 mountains around it all. The north bank has the old centre and its landmarks (see below), apartment danji with

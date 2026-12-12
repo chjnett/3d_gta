@@ -6,3 +6,5 @@ stills
 *.blend1
 .DS_Store
 __pycache__/
+# User-supplied visual references are preserved locally, not redistributed as game assets.
+data/references/

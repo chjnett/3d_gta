@@ -1,0 +1,15 @@
+{
+  "source": "https://overpass-api.de/api/interpreter",
+  "bbox": [
+    37.5,
+    126.925,
+    37.55,
+    127.02
+  ],
+  "query": "[out:json][timeout:180];(\n      way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](37.5,126.925,37.55,127.02);\n      way[\"building\"](37.5,126.925,37.55,127.02);\n      way[\"natural\"=\"water\"](37.5,126.925,37.55,127.02);\n      relation[\"natural\"=\"water\"](37.5,126.925,37.55,127.02);\n      way[\"leisure\"=\"park\"](37.5,126.925,37.55,127.02);\n      way[\"man_made\"=\"bridge\"](37.5,126.925,37.55,127.02);\n    );out body;>;out skel qt;",
+  "fetchedAt": "2026-12-12T03:22:28.943822+00:00",
+  "sha256": "1872a6fdcf53e1a62df5d5f18253a113a13de1dc3fe327f4081ac2db57dbd464",
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright"
+}

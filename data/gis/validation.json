@@ -1,0 +1,20 @@
+{
+  "roads": 6558,
+  "buildings": 13849,
+  "waterAreas": 31,
+  "parks": 155,
+  "chunks": 382,
+  "openWaterRings": 0,
+  "bridges": {
+    "마포대교": 11,
+    "원효대교": 13,
+    "한강대교": 2,
+    "동작대교": 20,
+    "반포대교": 10
+  },
+  "limitations": [
+    "No DEM: flat terrain and estimated deck heights.",
+    "Grade-separated graph deliberately disconnects layer changes until ramp reconciliation.",
+    "Road widths and missing building heights estimated from tags."
+  ]
+}

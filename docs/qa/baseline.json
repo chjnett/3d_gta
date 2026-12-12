@@ -1,0 +1,22 @@
+{
+  "url": "http://localhost:5173/?weather=clear",
+  "viewport": [
+    1280,
+    720
+  ],
+  "medianFrameMs": 43.6000000089407,
+  "p95FrameMs": 105.3999999910593,
+  "backend": "WebGPU",
+  "drawCalls": 2972,
+  "triangles": 7529668,
+  "geometries": 346,
+  "textures": 51,
+  "mode": "car",
+  "car": "Rosso V8",
+  "pos": [
+    -339.9992980957031,
+    7.657641887664795,
+    -5.498651504516602
+  ],
+  "errors": []
+}

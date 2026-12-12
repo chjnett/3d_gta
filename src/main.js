@@ -64,6 +64,7 @@ const ready = new Promise((resolve, reject) => { readyResolve = resolve; readyRe
 window.__worldTaste = { ready, cameras: [] };
 
 async function boot() {
+  if (params.get('world') === 'han') return (await import('./world/real/boot.js')).bootHanRiver({ params, loader, readyResolve });
   const started = performance.now();
   // the Blender cars load in the background and are awaited before the first chunk brings parked cars
   const glbCars = params.has('proccars') ? Promise.resolve(0) : loadGlbCars();
