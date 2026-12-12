@@ -82,13 +82,13 @@ export class RealWorldProvider {
 }
 
 /** Render and collider share these exact vertices; layer height never changes x/z topology. */
-export function roadRibbon(points, width, height) {
+export function roadRibbon(points, width, height, offset=0) {
   const positions = [], indices = [];
   for (let i = 0; i < points.length; i++) {
     const before = points[Math.max(0, i - 1)], after = points[Math.min(points.length - 1, i + 1)];
     const dx = after[0] - before[0], dz = after[1] - before[1], len = Math.hypot(dx, dz) || 1;
-    const nx = -dz / len * width / 2, nz = dx / len * width / 2;
-    positions.push(points[i][0] + nx, height, points[i][1] + nz, points[i][0] - nx, height, points[i][1] - nz);
+    const nx = -dz / len, nz = dx / len, y=Array.isArray(height)||ArrayBuffer.isView(height)?height[i]:height;
+    positions.push(points[i][0]+nx*(offset+width/2),y,points[i][1]+nz*(offset+width/2),points[i][0]+nx*(offset-width/2),y,points[i][1]+nz*(offset-width/2));
     if (i < points.length - 1) { const a = i * 2; indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
   }
   return { positions: new Float32Array(positions), indices: new Uint32Array(indices) };

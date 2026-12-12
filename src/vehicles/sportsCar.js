@@ -169,7 +169,7 @@ export function createSportsCarVisual(atmosphere, { brake }) {
   screen.position.set(-0.03, 0.71, 0.295);
   screen.rotation.y = Math.PI;
   group.add(screen);
-  let lastReading = '';
+  let lastReading = '',navigationSource=null;
   function updateInstruments(speed) {
     const kmh = Math.round(Math.abs(speed) * 3.6);
     const gear = speed < -0.5 ? 'R' : kmh < 2 ? 'N' : String(Math.min(6, 1 + Math.floor(kmh / 42)));
@@ -183,11 +183,20 @@ export function createSportsCarVisual(atmosphere, { brake }) {
     pen.fillStyle = '#efb453'; pen.font = 'bold 29px monospace';
     pen.fillText(gear, 207, 80);
     pen.fillStyle = '#c43529'; pen.fillRect(14, 101, Math.min(228, kmh / 320 * 228), 4);
+    if(navigationSource){
+      pen.fillStyle='#071219';pen.fillRect(0,0,256,128);
+      pen.fillStyle='#aac7cf';pen.font='12px sans-serif';pen.fillText('ROSSO / SEOUL',10,17);
+      pen.fillStyle='#effaff';pen.font='bold 36px monospace';pen.fillText(String(kmh).padStart(2,'0'),9,66);
+      pen.font='12px sans-serif';pen.fillText('KM/H',12,85);
+      pen.fillStyle='#efb453';pen.font='20px monospace';pen.fillText(gear,20,112);
+      pen.drawImage(navigationSource,118,23,128,96);
+    }
     texture.needsUpdate = true;
   }
   updateInstruments(0);
   return {
     group, wheels, body, material: body?.material, spec, steering, eye: EYE, setLod() {}, updateInstruments,
+    setNavigationMap(canvas){navigationSource=canvas;lastReading='';},
     /** open: 0 shut .. 1 wide, per door (0 driver's, 1 passenger's). */
     setDoor(i, open) { doors[i].pivot.rotation.y = doors[i].sign * DOOR_SWING * open; },
   };

@@ -48,7 +48,7 @@ export function createCameraRig({ camera, physics }) {
         const lon = st.acc.x * hs + st.acc.z * hc, lat = st.acc.x * hc - st.acc.z * hs;
         const sway = THREE.MathUtils.clamp(lat * 0.006, -0.06, 0.06), surge = THREE.MathUtils.clamp(lon * 0.006, -0.05, 0.05);
         const buzz = Math.min(30, Math.abs(target.speed)) * 0.00025 * (Math.sin(st.t * 43) + 0.6 * Math.sin(st.t * 71));
-        tmp.set(e.x - sway, e.y + buzz - Math.abs(surge) * 0.2, e.z - surge).applyQuaternion(target.quaternion).add(target.position);
+        tmp.set(e.x-sway,e.y+(target.roadView?.08:0)+buzz-Math.abs(surge)*.2,e.z-(target.roadView?.14:0)-surge).applyQuaternion(target.quaternion).add(target.position);
         camera.position.copy(tmp);
         // look ahead along the car and a little into the turn; mouse freelook drifts back to centre
         if (st.idle > 1.2) {
@@ -60,9 +60,14 @@ export function createCameraRig({ camera, physics }) {
         tmp.set(Math.sin(target.yaw), 0, Math.cos(target.yaw)).multiplyScalar(0.12);
         camera.position.add(tmp);
       }
-      dir.set(-Math.sin(st.yaw) * Math.cos(st.pitch), Math.sin(st.pitch), -Math.cos(st.yaw) * Math.cos(st.pitch));
+      let pitch=st.pitch;
+      if(target.roadView&&target.quaternion){
+        const q=target.quaternion;
+        pitch+=Math.asin(THREE.MathUtils.clamp(2*(q.y*q.z-q.w*q.x),-.35,.35))*.7;
+      }
+      dir.set(-Math.sin(st.yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(st.yaw) * Math.cos(pitch));
       camera.lookAt(tmp2.copy(camera.position).add(dir));
-      fovTo(target.inCar ? 70 + Math.min(12, Math.abs(target.speed) * 0.2) : 72, dt);
+      fovTo(target.inCar ? target.roadView ? 58+Math.min(4,Math.abs(target.speed)*.09) : 70 + Math.min(12, Math.abs(target.speed) * 0.2) : 72, dt);
       return;
     }
     // third person

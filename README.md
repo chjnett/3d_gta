@@ -1,5 +1,17 @@
 # SEOUL 서울 (port-solana)
 
+## Driver-seat road experience
+
+This branch opens in the cockpit, inside a right-hand lane, with continuous
+shared-node road profiles, lane markings, road-surface shading, local traffic
+and an in-dash OSM map. Run `npm run dev -- --port 5175` and open
+[the driving build](http://127.0.0.1:5175/?world=han&bridge=원효대교).
+
+W/S accelerates/brakes, A/D steers, V changes camera, F1 shows scene links and controls.
+[Changes and remaining limits](docs/DRIVING_REALISM.md).
+
+![Driver-seat road view](docs/qa/driving-traffic.png)
+
 ## Korean environment reference pass
 
 This branch adds Blender-built Korean facade and riverside props based on the

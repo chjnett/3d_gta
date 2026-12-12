@@ -1,10 +1,11 @@
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { positionWorld, sin, vec3, attribute, fract, floor, step, max, normalWorld } from 'three/tsl';
+import { positionWorld, sin, vec3, attribute, fract, floor, step, max, normalWorld, texture, mix } from 'three/tsl';
 import { skyReflection } from '../../vehicles/carModel.js';
 import { roadRibbon } from './provider.js';
 import { g } from '../../lib/globals.js';
 import { createKoreanEnvironment } from './koreanEnvironment.js';
+import { ribbonGeometry as profiledRibbon, roadDecorations } from './roadVisuals.js';
 
 const polygon = ring => new THREE.Shape(ring.map(p => new THREE.Vector2(p[0], -p[1])));
 function contains(p, ring) {
@@ -23,7 +24,7 @@ function ribbonGeometry(r) {
   return g;
 }
 
-export function createRealScene({ scene, physics, provider, atmosphere, koreanKit }) {
+export function createRealScene({ scene, physics, provider, atmosphere, koreanKit, network, textures }) {
   const { RAPIER, world } = physics;
   const materials = {
     road: new THREE.MeshStandardMaterial({ color: 0x42474a, roughness: 0.94, side: THREE.DoubleSide }),
@@ -31,7 +32,16 @@ export function createRealScene({ scene, physics, provider, atmosphere, koreanKi
     park: new THREE.MeshStandardMaterial({ color: 0x69835a, roughness: 1, side: THREE.DoubleSide }),
     rail: new THREE.MeshStandardMaterial({ color: 0x9ba3a7, metalness: 0.6, roughness: 0.42 }),
     line: new THREE.MeshBasicMaterial({ color: 0xe3dfc9 }),
+    white: new THREE.MeshStandardMaterial({color:0xe5e4d5,roughness:.72}),
+    yellow: new THREE.MeshStandardMaterial({color:0xe1b93c,roughness:.72}),
+    curb: new THREE.MeshStandardMaterial({color:0xaaa79a,roughness:.9,side:THREE.DoubleSide}),
   };
+  const wet=g(0),asphalt=new THREE.MeshPhysicalNodeMaterial({side:THREE.DoubleSide});
+  const grain=texture(textures.noise,positionWorld.xz.div(1.5)).b;
+  const patches=texture(textures.noise,positionWorld.xz.div(24)).g;
+  asphalt.colorNode=vec3(.048,.052,.054).mul(grain.mul(.22).add(.88)).mul(patches.mul(.22).add(.88)).mul(wet.mul(-.22).add(1));
+  asphalt.roughnessNode=mix(.92,.29,wet);asphalt.clearcoatNode=wet.mul(.65);asphalt.clearcoatRoughness=.19;
+  materials.road=asphalt;
   // Fine masonry courses over the low-rise brick meshes, with plain concrete on towers/roofs.
   const facade=new THREE.MeshStandardNodeMaterial({roughness:.87});
   const row=floor(positionWorld.y.div(.22));
@@ -59,9 +69,10 @@ export function createRealScene({ scene, physics, provider, atmosphere, koreanKi
   let key = '', group = null, bodies = [], loaded = {};
   const korean = createKoreanEnvironment({scene,provider,assets:koreanKit});
   let detailX=Infinity,detailZ=Infinity;
-  const collider = geometry => {
+  const collider = (geometry,type) => {
     // Exact same triangle mesh as the visible road/building, no snapped or parallel proxy road.
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+    body.userData={type};
     world.createCollider(RAPIER.ColliderDesc.trimesh(geometry.attributes.position.array, new Uint32Array(geometry.index.array)).setFriction(0.8), body);
     bodies.push(body);
   };
@@ -79,28 +90,41 @@ export function createRealScene({ scene, physics, provider, atmosphere, koreanKi
     korean.rebuild(focus,near);
     detailX=focus.x;detailZ=focus.z;
     loaded = Object.fromEntries(Object.entries(near).map(([k, v]) => [k, v.size]));
-    const batches = { road: [], building: [], park: [], rail: [], line: [] };
+    const batches = { road: [], building: [], park: [], rail: [], line: [],white:[],yellow:[],curb:[] };
     for (const i of near.roads) {
-      const r = provider.data.roads[i];
+      const source = provider.data.roads[i],r=network.roads.get(source.id)||source;
       if (r.tunnel) continue; // No fabricated surface connection for tunnels.
-      batches.road.push(ribbonGeometry(r));
-      // Centre line follows the same real polyline (lane splits/intersection markings are a later pass).
-      if(r.width>=6)batches.line.push(ribbonGeometry({ ...r, width: 0.12, height: r.height + 0.025 }));
+      batches.road.push(profiledRibbon(r));
+      const details=roadDecorations(r,network);
+      for(const k of ['white','yellow','curb','rail'])batches[k].push(...details[k]);
       if (r.bridge) {
         for (let j = 0; j < r.points.length - 1; j++) {
           const a = r.points[j], b = r.points[j + 1], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
           if (len < 0.1) continue;
           for (const side of [-1, 1]) {
-            const g = new THREE.BoxGeometry(0.16, 0.75, len);
-            g.rotateY(Math.atan2(dx, dz));
-            g.translate((a[0] + b[0]) / 2 - dz / len * r.width / 2 * side, r.height + 0.4, (a[1] + b[1]) / 2 + dx / len * r.width / 2 * side);
-            batches.rail.push(g);
+            for(let s=r.lengths[j];s<r.lengths[j+1]-.05;s+=4){
+              const end=Math.min(s+4,r.lengths[j+1]);
+              if(![s,(s+end)/2,end].every(at=>network.barrierAllowed(r,at,side)))continue;
+              const pa=network.pose(r,s,{offset:side*r.width/2}),pb=network.pose(r,end,{offset:side*r.width/2});
+              const delta=new THREE.Vector3(pb.x-pa.x,pb.y-pa.y,pb.z-pa.z),g=new THREE.BoxGeometry(.22,.35,delta.length());
+              g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),delta.normalize()));
+              g.translate((pa.x+pb.x)/2,(pa.y+pb.y)/2+.17,(pa.z+pb.z)/2);batches.rail.push(g);
+            }
           }
           if (len > 45) {
-            const pier = new THREE.BoxGeometry(Math.max(1.2, r.width * 0.18), r.height, 2.5);
-            pier.translate((a[0] + b[0]) / 2, r.height / 2, (a[1] + b[1]) / 2); batches.rail.push(pier);
+            const h=(r.heights[j]+r.heights[j+1])/2;
+            const pier = new THREE.BoxGeometry(Math.max(1.2, r.width * 0.18), h, 2.5);
+            pier.translate((a[0]+b[0])/2,h/2,(a[1]+b[1])/2);batches.rail.push(pier);
           }
         }
+      }
+    }
+    const addedJunctions=new Set();
+    for(const i of near.roads){const r=network.roads.get(provider.data.roads[i].id);if(!r||r.bridge)continue;
+      for(const id of [r.nodes[0],r.nodes.at(-1)]){
+        const n=network.nodes.get(id);if(n.roads.size<2||addedJunctions.has(id))continue;addedJunctions.add(id);
+        const width=Math.max(...[...n.roads].map(id=>network.roads.get(id)?.width||0));
+        const geo=new THREE.CircleGeometry(width/2,16);geo.rotateX(-Math.PI/2);geo.translate(n.point[0],n.height,n.point[1]);batches.road.push(geo);
       }
     }
     for (const i of near.buildings) {
@@ -130,9 +154,9 @@ export function createRealScene({ scene, physics, provider, atmosphere, koreanKi
       geo.setIndex(Array.from({ length: geo.attributes.position.count }, (_, i) => i));
       const mesh = new THREE.Mesh(geo, materials[type]); mesh.name = `osm-${type}`;
       mesh.castShadow = type === 'building' || type === 'rail'; mesh.receiveShadow = true; group.add(mesh);
-      if (type === 'road' || type === 'building' || type === 'rail') collider(geo);
+      if (type === 'road' || type === 'building' || type === 'rail' || type === 'curb') collider(geo,type);
       new Set([...geometries, ...normalized]).forEach(g => g.dispose());
     }
   }
-  return { update, tick(dt) { time.value += dt; }, get loaded() { return loaded; }, koreanStats:korean.stats };
+  return { update, setWet(value){wet.value=value;}, tick(dt) { time.value += dt; }, get loaded() { return loaded; }, koreanStats:korean.stats };
 }

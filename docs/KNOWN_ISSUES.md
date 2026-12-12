@@ -1,5 +1,13 @@
 # Known issues and MVP gaps
 
+## Driving branch update
+
+`codex/driving-realism` adds shared-node estimated approach profiles and same-level
+junction fills, separate from the original cached graph below. It also adds a
+small directed local traffic sample. Height discontinuities at those shared nodes
+and the reproduced Wonhyo merge railing obstruction are addressed; a full actual
+elevation map and complete route network are still pending. See DRIVING_REALISM.md.
+
 1. **No real DEM.** Land is a flat visual reference plane. Road/deck elevations
    are estimated from layer/bridge tags, not measured real gradients.
 2. **Approach discontinuities.** Adjacent OSM ways with different bridge/layer tags
