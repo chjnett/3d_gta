@@ -1,5 +1,25 @@
 # SEOUL 서울 (port-solana)
 
+## PROJECT HAN RIVER — real-map prototype
+
+Run `npm run dev` and open [the Han River mode](http://localhost:5173/?world=han).
+The default URL retains the existing procedural game. This new Phase 1 mode uses
+real OpenStreetMap road, river, island, park and building geometry, with the
+existing Rosso V8 and Rapier vehicle physics. Select the five target bridges
+from the in-game links. WASD drives, V changes view, E enters/exits, R returns
+to the starting bridge, T changes time and Y toggles rain.
+
+**Prototype limits:** terrain/deck heights are estimated, approach ramps and
+intersection reconciliation are unfinished, and real-mode NPC traffic is not
+connected yet. This is not the completed geographic MVP.
+
+[Architecture](docs/ARCHITECTURE.md) · [Plan](docs/IMPLEMENTATION_PLAN.md) ·
+[GIS pipeline](docs/GIS_PIPELINE.md) · [Known issues](docs/KNOWN_ISSUES.md) ·
+[Licences](docs/LICENSES.md) · [Performance](docs/PERFORMANCE.md)
+
+Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+The cached raw/derived databases and reproducible pipeline are included.
+
 A procedural open-world Seoul (서울) that runs in the browser, in the spirit of a GTA sandbox. The Han River runs
 through it, with Gangnam's apartment and tower skyline on the south bank, Yeouido's island and its towers, and
 mountains around it all. The north bank has the old centre and its landmarks (see below), apartment danji with
@@ -13,10 +33,11 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 ## Driving gameplay
 
 <video controls preload="metadata" width="960" poster="docs/sportscar-preview.gif">
-  <source src="docs/sportscar-day.mp4" type="video/mp4">
-  [60-second daytime driving video](docs/sportscar-day.mp4)
+  <source src="docs/main-demo.mp4" type="video/mp4">
+  [Main gameplay demo — driving, police fight, and taking another car](docs/main-demo.mp4)
 </video>
 
+[Main gameplay demo — 48 seconds](docs/main-demo.mp4) ·
 [Daytime driving — 60 seconds](docs/sportscar-day.mp4) ·
 [Night driving — 45 seconds](docs/sportscar-night.mp4) ·
 [Original 30-second demo](docs/driving-demo.mp4)
@@ -234,12 +255,14 @@ hour. It switches from the chase camera to the in-car view partway through. To r
 server running and ffmpeg installed:
 
 ```bash
+FPS=24 node tools/record-main-demo.mjs docs/main-demo.mp4 48
 FPS=24 node tools/record-demo.mjs docs/sportscar-day.mp4 60
 FPS=24 URL='http://localhost:5173/?time=21&weather=clear' node tools/record-demo.mjs docs/sportscar-night.mp4 45
 ```
 
-The script stops the game's real-time loop and advances it exactly one frame (1/FPS s) per screenshot, so the
-video is smooth even when the browser renders slowly.
+The demo scripts stop the game's real-time loop and advance it exactly one frame (1/FPS s) per screenshot, so the
+videos are smooth even when the browser renders slowly. The main demo covers driving, exiting the sports car,
+fighting a police response, and taking a second car.
 
 ## Extending it
 
