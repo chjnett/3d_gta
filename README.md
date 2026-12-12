@@ -1,5 +1,15 @@
 # SEOUL 서울 (port-solana)
 
+## Map selection
+
+Open [the game](http://127.0.0.1:5175/) to choose a starting map before the 3D
+engine loads: the existing city, five Han River bridges, the Korean neighborhood,
+or the waterfront. Each has a game preview. Click **이 맵에서 시작** to play and
+**맵 선택** in the game to return. Your last selection is remembered locally.
+Existing direct game links continue to work. [Details](docs/MAP_SELECTION.md).
+
+![Map selection screen](docs/qa/map-menu-1440.png)
+
 ## Driver-seat road experience
 
 This branch opens in the cockpit, inside a right-hand lane, with continuous

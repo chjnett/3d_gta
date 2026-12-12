@@ -81,7 +81,7 @@ export async function bootHanRiver({ params, loader, readyResolve }) {
     const link = document.createElement('a'); link.textContent = name; link.style.color = '#c5dfb8';
     link.href = `?world=han&bridge=${encodeURIComponent(name)}`; nav.append(link);
   }
-  const original = document.createElement('a'); original.textContent = '기존 도시'; original.href = '?'; original.style.color = '#c5dfb8'; nav.append(original);
+  const original = document.createElement('a'); original.textContent = '기존 도시'; original.href = '?world=classic'; original.style.color = '#c5dfb8'; nav.append(original);
   const help=document.createElement('div');help.style.display='none';help.append(controls,nav,note);top.append(help);hud.append(top);
   const hint=document.createElement('div');hint.textContent='W/S 가감속  ·  A/D 조향  ·  V 시점  ·  F1 도움말';hint.style.cssText='position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;color:#e0e6df;background:#122126a0;padding:6px 12px;border-radius:6px';hud.append(hint);
   const prompt=document.createElement('div');prompt.dataset.vehiclePrompt='';prompt.style.cssText='position:absolute;bottom:100px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;background:#122126e8;font-size:17px;display:none';hud.append(prompt);

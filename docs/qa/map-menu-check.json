@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "hasGame": false,
+    "hasReadyHook": false,
+    "selected": "wonhyo"
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 62.75,
+      "image": 1440
+    },
+    {
+      "width": 1024,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 51,
+      "image": 1440
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 78.25,
+      "image": 1440
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 56,
+      "image": 1440
+    },
+    {
+      "width": 320,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 56,
+      "image": 1440
+    }
+  ],
+  "destinations": [
+    {
+      "id": "classic",
+      "world": "classic",
+      "position": [
+        -339.99969482421875,
+        7.658874034881592,
+        -5.499958515167236
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "wonhyo",
+      "world": "han",
+      "road": "여의대방로",
+      "bridge": "원효대교",
+      "position": [
+        -3102.15966796875,
+        17.893701553344727,
+        302.15350341796875
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "hangang",
+      "world": "han",
+      "road": "양녕로",
+      "bridge": "한강대교",
+      "position": [
+        -1239.941650390625,
+        17.893699645996094,
+        932.9369506835938
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "mapo",
+      "world": "han",
+      "road": "여의대로",
+      "bridge": "마포대교",
+      "position": [
+        -2830.6826171875,
+        17.893701553344727,
+        -1222.1455078125
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "dongjak",
+      "world": "han",
+      "road": "동작대로",
+      "bridge": "동작대교",
+      "position": [
+        923.6696166992188,
+        12.613718032836914,
+        1262.24755859375
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "banpo",
+      "world": "han",
+      "road": "녹사평대로",
+      "bridge": "반포대교",
+      "position": [
+        1909.281005859375,
+        17.893701553344727,
+        352.5204162597656
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "street",
+      "world": "han",
+      "road": "만리재옛길",
+      "bridge": "",
+      "position": [
+        -1477.306396484375,
+        0.013722419738769531,
+        -2351.564697265625
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    },
+    {
+      "id": "waterfront",
+      "world": "han",
+      "road": "서강로",
+      "bridge": "",
+      "position": [
+        -3691.570068359375,
+        9.657675743103027,
+        -2421.4638671875
+      ],
+      "hasCombat": true,
+      "hasVehicle": true,
+      "returned": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "hasGame": false,
+    "hasReadyHook": false,
+    "selected": "wonhyo"
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 62.75,
+      "image": 1440
+    },
+    {
+      "width": 1024,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 51,
+      "image": 1440
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 78.25,
+      "image": 1440
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 56,
+      "image": 1440
+    },
+    {
+      "width": 320,
+      "overflow": 0,
+      "rows": 8,
+      "minTarget": 56,
+      "image": 1440
+    }
+  ],
+  "destinations": [
+    {
+      "id": "classic",
+      "preview": true,
+      "href": "?world=classic",
+      "runtimeStarted": false
+    },
+    {
+      "id": "wonhyo",
+      "preview": true,
+      "href": "?world=han&bridge=%EC%9B%90%ED%9A%A8%EB%8C%80%EA%B5%90",
+      "runtimeStarted": false
+    },
+    {
+      "id": "hangang",
+      "preview": true,
+      "href": "?world=han&bridge=%ED%95%9C%EA%B0%95%EB%8C%80%EA%B5%90",
+      "runtimeStarted": false
+    },
+    {
+      "id": "mapo",
+      "preview": true,
+      "href": "?world=han&bridge=%EB%A7%88%ED%8F%AC%EB%8C%80%EA%B5%90",
+      "runtimeStarted": false
+    },
+    {
+      "id": "dongjak",
+      "preview": true,
+      "href": "?world=han&bridge=%EB%8F%99%EC%9E%91%EB%8C%80%EA%B5%90",
+      "runtimeStarted": false
+    },
+    {
+      "id": "banpo",
+      "preview": true,
+      "href": "?world=han&bridge=%EB%B0%98%ED%8F%AC%EB%8C%80%EA%B5%90",
+      "runtimeStarted": false
+    },
+    {
+      "id": "street",
+      "preview": true,
+      "href": "?world=han&district=street",
+      "runtimeStarted": false
+    },
+    {
+      "id": "waterfront",
+      "preview": true,
+      "href": "?world=han&district=waterfront",
+      "runtimeStarted": false
+    }
+  ],
+  "errors": []
+}

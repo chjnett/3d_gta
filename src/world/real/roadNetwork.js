@@ -64,7 +64,9 @@ export function buildDrivingNetwork(data,{maxGrade=.045}={}){
     }return best;
   }
   function spawn(name){
-    const road=[...roads.values()].filter(r=>r.bridge&&r.bridgeName?.includes(name)&&!r.kind.endsWith('_link')).sort((a,b)=>b.length-a.length)[0];
+    const candidates=[...roads.values()].filter(r=>r.bridge&&r.bridgeName?.includes(name)&&!r.kind.endsWith('_link'));
+    const exact=candidates.filter(r=>r.bridgeName===name);
+    const road=(exact.length?exact:candidates).sort((a,b)=>b.length-a.length)[0];
     if(!road)throw new Error(`주행 가능한 ${name} 도로가 없습니다.`);
     const direction=road.oneway==='-1'?-1:1,s=direction>0?Math.min(120,road.length*.12):road.length-Math.min(120,road.length*.12);
     return {...pose(road,s,{direction}),direction,road,y:pose(road,s,{direction}).y+.3};

@@ -8,3 +8,4 @@ stills
 __pycache__/
 # User-supplied visual references are preserved locally, not redistributed as game assets.
 data/references/
+.taste-skill/
