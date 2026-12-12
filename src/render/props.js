@@ -14,6 +14,7 @@ import { Rng, lin } from '../lib/core.js';
 import { g, LAYER } from '../lib/globals.js';
 import { city } from './ground.js';
 import { createSignKit } from './signs.js';
+import { getScreenKit } from './screens.js';
 
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
 
@@ -206,6 +207,34 @@ function clutterGeometries() {
   return [hydrant, bin, news];
 }
 
+/**
+ * A Korean concrete utility pole (전신주), 10.5 m: a tapered grey shaft with the yellow-and-black warning band near
+ * the foot, two steel crossarms with insulators (local x runs across the street), a transformer can on the curb side
+ * and the telecom junction box. Vertex colours; its wires come from the chunk worker as line segments.
+ */
+function poleGeometry() {
+  const parts = [];
+  const tint = (geo, hex) => {
+    const c = new THREE.Color(hex).convertSRGBToLinear();
+    const n = geo.attributes.position.count, col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.deleteAttribute('uv');
+    parts.push(geo);
+  };
+  tint(new THREE.CylinderGeometry(0.12, 0.19, 10.5, 10).translate(0, 5.25, 0), 0xb4b2ab);
+  for (let k = 0; k < 4; k++) tint(new THREE.CylinderGeometry(0.192, 0.192, 0.2, 10, 1, true).translate(0, 1.3 + k * 0.4, 0), k % 2 ? 0x1a1a1a : 0xe0b020);
+  tint(new THREE.BoxGeometry(2.0, 0.1, 0.1).translate(0, 10.05, 0), 0x3a3c3e);
+  tint(new THREE.BoxGeometry(1.2, 0.09, 0.09).translate(0, 8.35, 0), 0x3a3c3e);
+  for (const x of [-0.75, 0, 0.75]) tint(new THREE.CylinderGeometry(0.05, 0.07, 0.18, 6).translate(x, 10.18, 0), 0x6e7a70);
+  for (const x of [-0.45, 0.45]) tint(new THREE.CylinderGeometry(0.045, 0.06, 0.15, 6).translate(x, 8.47, 0), 0x6e7a70);
+  tint(new THREE.CylinderGeometry(0.26, 0.26, 0.85, 12).translate(0.42, 7.4, 0), 0x8a9094);
+  tint(new THREE.BoxGeometry(0.06, 0.5, 0.06).translate(0.2, 7.45, 0), 0x3a3c3e);
+  tint(new THREE.BoxGeometry(0.28, 0.42, 0.16).translate(0.2, 5.6, 0.12), 0x5a5e60);
+  tint(new THREE.BoxGeometry(0.22, 0.3, 0.012).translate(0, 2.6, 0.2), 0xd8dad6);   // the pole's ID plate
+  return mergeGeometries(parts);
+}
+
 function hipRoof() {
   // base at y 0 over [-0.5, 0.5]², ridge along x at y 1
   const v = [
@@ -264,6 +293,14 @@ export function createPropKit({ atmosphere, wind, textures }) {
       treeProto[`${name}:${v}:${tier}`] = { spec, ...(tier === 2 ? solid(spec, seed) : grow(spec, seed, tier === 1 ? 0.45 : 1)) };
     }
   }
+
+  // LED video screens on downtown walls
+  const screenKit = getScreenKit(atmosphere);
+
+  // utility poles and their wires
+  const poleGeom = poleGeometry();
+  const poleMat = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05 });
+  const wireMat = new THREE.LineBasicNodeMaterial({ color: 0x0b0b0c });
 
   // lamps
   const lampGeom = lampGeometry();
@@ -441,6 +478,21 @@ export function createPropKit({ atmosphere, wind, textures }) {
       geom.setAttribute('aAxis', new THREE.InstancedBufferAttribute(ax, 1));
       add(mesh);
     }
+
+    // utility poles (near and mid) and their wires (near only: thin lines shimmer far off)
+    const po = c.poles, nPole = po && tier < 2 ? po.length / 5 : 0;
+    add(instanced(poleGeom, poleMat, nPole, (i) => place(po[i * 5], po[i * 5 + 1], po[i * 5 + 2], po[i * 5 + 3], 1), { cast: near, name: 'poles' }));
+    if (c.wires?.length && tier === 0) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(c.wires, 3));
+      geo.computeBoundingSphere();
+      const wires = new THREE.LineSegments(geo, wireMat);
+      wires.name = 'wires';
+      add(wires);
+    }
+
+    // LED video screens (near and mid)
+    if (c.screens?.length && tier < 2) for (const m of screenKit.build(c.screens)) add(m);
 
     // Hangul shop signs (near and mid)
     if (c.signs && c.signs.length && tier < 2) for (const m of signKit.build(c.signs)) add(m);

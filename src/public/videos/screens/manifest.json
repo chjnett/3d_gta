@@ -1,0 +1,16 @@
+[
+    {
+        "file": "chicken-tall.webm",
+        "tall": true
+    },
+    "chicken.webm",
+    "coffee.webm",
+    "cosmetics.webm",
+    {
+        "file": "phone-tall.webm",
+        "tall": true
+    },
+    "phone.webm",
+    "ramen.webm",
+    "seoul-night.webm"
+]

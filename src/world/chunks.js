@@ -191,6 +191,7 @@ export class ChunkManager {
     post(k.palms, 5, 0.32, 5);
     post(k.lamps, 4, 0.16, 5);
     post(k.signals, 5, 0.18, 5);
+    if (k.poles) post(k.poles, 5, 0.2, 6);
     for (let i = 0; i < k.trees.length; i += 6) world.createCollider(RAPIER.ColliderDesc.cylinder(2.5, 0.35 * k.trees[i + 4]).setTranslation(k.trees[i], k.trees[i + 1] + 2.5, k.trees[i + 2]), statics);
     for (let i = 0; i < k.rocks.length; i += 5) world.createCollider(RAPIER.ColliderDesc.ball(k.rocks[i + 3] * 0.8).setTranslation(k.rocks[i], k.rocks[i + 1] + k.rocks[i + 3] * 0.1, k.rocks[i + 2]), statics);
     c.physics = { body, statics };

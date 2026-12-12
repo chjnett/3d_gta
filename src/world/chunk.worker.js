@@ -113,7 +113,7 @@ function content({ cx, cz }) {
   const x0 = cx * CHUNK, z0 = cz * CHUNK;
   const inChunk = (x, z) => x >= x0 && x < x0 + CHUNK && z >= z0 && z < z0 + CHUNK;
   const rng = new Rng(hash32(cx, cz, gen.seed * 31 + 9));
-  const B = [], R = [], P = [], PALM = [], T = [], ROCK = [], L = [], SIG = [], CAR = [], POOL = [], CLUT = [], SIGN = [];
+  const B = [], R = [], P = [], PALM = [], T = [], ROCK = [], L = [], SIG = [], CAR = [], POOL = [], CLUT = [], SIGN = [], POLE = [], WIRE = [], SCR = [];
 
   for (let bi = cx * 2; bi < cx * 2 + 2; bi++) for (let bj = cz * 2; bj < cz * 2 + 2; bj++) {
     const b = gen.block(bi, bj);
@@ -127,8 +127,72 @@ function content({ cx, cz }) {
     for (const o of b.trees) T.push(o.x, gen.heightAt(o.x, o.z), o.z, SPECIES[o.species], o.scale, rng.int(0, 2));
     for (const o of b.parked) CAR.push(o.x, gen.heightAt(o.x, o.z), o.z, o.yaw, o.model, o.color);
     for (const o of b.signs) SIGN.push(o.x, o.y, o.z, o.w, o.h, o.yaw, o.label, o.vertical);
+    for (const o of b.screens) SCR.push(o.x, o.y, o.z, o.w, o.h, o.yaw, o.clip);
     for (const o of b.pools) POOL.push(o.x, gen.heightAt(o.x, o.z), o.z, o.w, o.d);
   }
+
+  // Overhead lines, the look of every Seoul street outside the new towers: concrete poles on one curb, three
+  // power lines on the top crossarm, two lower ones, a sagging bundle of telecom cables, and service drops from
+  // each pole into the buildings on both sides. Downtown, parks and the shore have theirs buried.
+  const WIRED = new Set(['midtown', 'oldtown', 'residential', 'industrial']);
+  const wired = (alongX, i, j) => {
+    if (!(alongX ? gen.edgeX(i, j) : gen.edgeZ(i, j))) return false;
+    const a = alongX ? gen.blockType(i, j - 1) : gen.blockType(i - 1, j), b = gen.blockType(i, j);
+    return WIRED.has(a) || WIRED.has(b);
+  };
+  const POLE_S = [16, 48, 80], POLE_OFF = -(ROAD + 0.45), POLE_H = 10.5;
+  const LINES = [[10.15, -0.75], [10.15, 0], [10.15, 0.75], [8.45, -0.45], [8.45, 0.45], [6.25, 0.22], [6.05, 0.3], [5.9, 0.18]];
+  const catenary = (a, b, sagK) => {
+    const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    const n = len > 14 ? 8 : 5, sag = len * sagK;
+    let px = a[0], py = a[1], pz = a[2];
+    for (let k = 1; k <= n; k++) {
+      const t = k / n;
+      const x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, y = a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t);
+      WIRE.push(px, py, pz, x, y, z);
+      px = x; py = y; pz = z;
+    }
+  };
+  const lines = (alongX, i, j, r) => {
+    const ox = i * BLOCK, oz = j * BLOCK;
+    const at = (s, off) => (alongX ? [ox + s, oz + off] : [ox + off, oz + s]);
+    const across = alongX ? [0, 1] : [1, 0];     // toward side +1
+    const poles = POLE_S.map((s) => { const [x, z] = at(s, POLE_OFF); return [x, gen.heightAt(x, z), z]; });
+    for (const [x, y, z] of poles) POLE.push(x, y, z, alongX ? -Math.PI / 2 : 0, r.next());   // local +x (crossarm, cans) toward side +1
+    const next = wired(alongX, alongX ? i + 1 : i, alongX ? j : j + 1)
+      ? (() => { const [x, z] = at(BLOCK + POLE_S[0], POLE_OFF); return [x, gen.heightAt(x, z), z]; })() : null;
+    const spans = [[poles[0], poles[1]], [poles[1], poles[2]]];
+    if (next) spans.push([poles[2], next]);
+    for (const [a, b] of spans) for (const [h, o] of LINES) {
+      const sag = h > 9 ? 0.018 : h > 7 ? 0.025 : 0.04 + r.next() * 0.02;
+      catenary([a[0] + across[0] * o, a[1] + h, a[2] + across[1] * o], [b[0] + across[0] * o, b[1] + h, b[2] + across[1] * o], sag);
+    }
+    // service drops: from the pole's telecom bundle into nearby walls on either side of the street
+    for (const [px, py, pz] of poles) {
+      const drops = r.int(2, 5);
+      for (let k = 0; k < drops; k++) {
+        const side = r.chance(0.55) ? -1 : 1;
+        const blk = alongX ? gen.block(i, side < 0 ? j - 1 : j) : gen.block(side < 0 ? i - 1 : i, j);
+        const along = alongX ? px : pz, want = along + (r.next() - 0.5) * 14;
+        let best = null, bd = 9;
+        for (const o of blk.buildings) {
+          const c0 = alongX ? o.x : o.z, half = (alongX ? o.w : o.d) / 2;
+          const dist = Math.max(0, Math.abs(want - c0) - half);
+          if (dist < bd) { bd = dist; best = o; }
+        }
+        if (!best) continue;
+        const c0 = alongX ? best.x : best.z, half = (alongX ? best.w : best.d) / 2 - 0.4;
+        const u = Math.max(c0 - half, Math.min(c0 + half, want));
+        const face = alongX ? best.z - side * best.d / 2 : best.x - side * best.w / 2;
+        const top = best.y0 + best.h;
+        const y = Math.min(top - 0.6, best.y0 + 1.2 + 3 + r.next() * 4);
+        if (y < py + 3) continue;
+        const end = alongX ? [u, y, face] : [face, y, u];
+        if (Math.hypot(end[0] - px, end[2] - pz) > 26) continue;
+        catenary([px + across[0] * 0.25, py + 5.9 + r.next() * 0.4, pz + across[1] * 0.25], end, 0.05 + r.next() * 0.03);
+      }
+    }
+  };
 
   // streets whose midpoint lies in this chunk: lamps, palms, curbside cars, sidewalk clutter
   const i0 = Math.floor(x0 / BLOCK) - 1, i1 = Math.ceil((x0 + CHUNK) / BLOCK) + 1;
@@ -138,6 +202,7 @@ function content({ cx, cz }) {
     const ox = i * BLOCK, oz = j * BLOCK;
     const at = (s, off) => (alongX ? [ox + s, oz + off] : [ox + off, oz + s]);
     const boulevard = (alongX ? j : i) % 3 === 0 || r.chance(0.3);
+    if (wired(alongX, i, j)) lines(alongX, i, j, new Rng(hash32(i * 2 + (alongX ? 1 : 0), j, gen.seed * 3 + 501)));
     for (const side of [1, -1]) {
       for (const s of LAMP_S[side]) {
         const [x, z] = at(s, side * LAMP_OFF);
@@ -204,7 +269,7 @@ function content({ cx, cz }) {
   const f = (a) => new Float32Array(a);
   return {
     buildings: f(B), roofs: f(R), props: f(P), palms: f(PALM), trees: f(T), rocks: f(ROCK), lamps: f(L), signals: f(SIG),
-    parked: f(CAR), pools: f(POOL), clutter: f(CLUT), signs: f(SIGN),
+    parked: f(CAR), pools: f(POOL), clutter: f(CLUT), signs: f(SIGN), poles: f(POLE), wires: f(WIRE), screens: f(SCR),
   };
 }
 

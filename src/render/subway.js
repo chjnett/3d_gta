@@ -330,7 +330,7 @@ function trainMaterial(atmosphere) {
 // ------------------------------------------------------------------------------------------------ the system
 
 export function createSubway({ scene, physics, gen, atmosphere }) {
-  const row = chooseRow(gen);
+  const row = gen.subwayRow ?? chooseRow(gen);   // gen picks the same avenue (and keeps it level)
   if (!row) return null;
   const R = profile(gen, row);
 

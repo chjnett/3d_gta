@@ -253,7 +253,11 @@ export function createTraffic({ scene, physics, gen, atmosphere, count = 34, bus
       for (const a of agents) {
         if (focus) a.visual.setLod(a.pos.distanceToSquared(focus) < 70 * 70 ? 0 : 1);
         a.visual.group.position.copy(a.pos);
-        a.visual.group.rotation.set(0, a.yaw, 0);
+        // pitch with the hill: the road height under the front and rear axles
+        const hx = Math.sin(a.yaw) * a.half * 0.7, hz = Math.cos(a.yaw) * a.half * 0.7;
+        const dh = gen.heightAt(a.pos.x + hx, a.pos.z + hz) - gen.heightAt(a.pos.x - hx, a.pos.z - hz);
+        a.visual.group.rotation.order = 'YXZ';
+        a.visual.group.rotation.set(-Math.atan2(dh, a.half * 1.4), a.yaw, 0);
         if (a.moto && dt > 0) {
           // lean into the turn: roll ≈ atan(v·ω / g), eased; the bars turn a little the same way
           let dy = a.lastYaw == null ? 0 : a.yaw - a.lastYaw;

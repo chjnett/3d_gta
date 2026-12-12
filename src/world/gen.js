@@ -97,6 +97,41 @@ export function createWorldGen(seed = 1) {
     return d >= 1 ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d);
   };
 
+  // Seoul is a city of hills: Inwangsan's granite ridge over the old town to the west, villa neighbourhoods
+  // (달동네) climbing the slopes everywhere outside the downtown basin, a wide skirt of streets up Namsan's flanks
+  // (해방촌). The basin, the riverside, the line-2 viaduct's avenue and the landmark blocks stay level (`flats`,
+  // filled in once the road grid exists; the node pass runs without them, which only ever adds height).
+  const INWANG = { x: DT.x - 720, z: DT.z - 430, r: 360, h: 150 };
+  const peak = (x, z, P) => {
+    const d = Math.hypot(x - P.x, (z - P.z) * 1.25) / P.r;
+    return d >= 1 ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d);
+  };
+  const flats = [];        // { x0, x1, z0, z1, m } boxes (m: soft margin) where hills fade out
+  const flatness = (x, z) => {
+    let f = 0;
+    for (const b of flats) {
+      const dx = Math.max(b.x0 - x, 0, x - b.x1), dz = Math.max(b.z0 - z, 0, z - b.z1);
+      f = Math.max(f, 1 - smoothstep(0, b.m, Math.hypot(dx, dz)));
+      if (f >= 1) break;
+    }
+    return f;
+  };
+  /** Extra height of the city's hills at x, z (before the city mask). */
+  function hills(x, z) {
+    const basin = smoothstep(300, 820, Math.hypot(x - DT.x, (z - DT.z) * 1.1));
+    const shore = smoothstep(-150, -480, z - coastZ(x));
+    const north = 0.6 + 0.4 * smoothstep(DT.z + 250, DT.z - 450, z);
+    const f = n.fbm(x / 650 + 3.3, z / 650 - 1.7, 3) + n.fbm(x / 230 - 7.1, z / 230 + 2.9, 2) * 0.05;
+    let h = smoothstep(-0.1, 0.6, f) * 26 * north * basin * shore;
+    // Namsan's skirt: streets climb a long way up its flanks before the forest takes over
+    const sk = Math.hypot(x - NAMSAN.x, z - NAMSAN.z) / (NAMSAN.r * 2.1);
+    if (sk < 1) h = Math.max(h, (0.5 + 0.5 * Math.cos(Math.PI * sk)) * 26 * shore);
+    // Inwangsan: a bare granite ridge, rough on the tops
+    const iw = peak(x, z, INWANG);
+    if (iw > 0) h += iw * INWANG.h + iw * iw * n.ridged(x / 140, z / 140, 3) * 40;
+    return flats.length ? h * (1 - flatness(x, z)) : h;
+  }
+
   /** 1 inside the city plateau, 0 outside, a ragged edge 150 m deep. */
   function cityMask(x, z) {
     const d = Math.hypot((x - DT.x) * 0.92, (z - DT.z - 40) * 1.12) + n.fbm(x / 420, z / 420, 3) * 170;
@@ -118,6 +153,7 @@ export function createWorldGen(seed = 1) {
       const cityH = 7 - z * 0.005 + n.fbm(x / 900, z / 900, 2) * 3;
       h = lerp(h, cityH, smoothstep(0, 0.5, cm));
     }
+    if (cm > 0) h += hills(x, z) * smoothstep(0.1, 0.6, cm);
     // Namsan rises out of the middle of the city
     const ns = namsan(x, z);
     if (ns > 0) h += ns * NAMSAN.h + ns * n.fbm(x / 90, z / 90, 3) * 9;
@@ -150,7 +186,7 @@ export function createWorldGen(seed = 1) {
   const nodes = new Uint8Array(GRID * GRID);
   for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
     const x = (i - H) * BLOCK, z = (j - H) * BLOCK;
-    nodes[j * GRID + i] = cityMask(x, z) > 0.62 && heightAt(x, z) > 2.5 && namsan(x, z) < 0.08 ? 1 : 0;
+    nodes[j * GRID + i] = cityMask(x, z) > 0.62 && heightAt(x, z) > 2.5 && namsan(x, z) < 0.03 && peak(x, z, INWANG) < 0.004 ? 1 : 0;
   }
   // drop nodes with no neighbours, so no lone intersections
   const raw = nodes.slice();
@@ -211,6 +247,27 @@ export function createWorldGen(seed = 1) {
     const x = (bi + 0.5) * BLOCK, z = (bj + 0.5) * BLOCK;
     landmarks.push({ kind, x, z, y: heightAt(x, z), bi, bj });
   }
+  // the level ground: each landmark block, and the avenue line 2 rides over (render/subway.js reads subwayRow)
+  for (const L of landmarks) flats.push({ x0: L.bi * BLOCK - CURB, x1: (L.bi + 1) * BLOCK + CURB, z0: L.bj * BLOCK - CURB, z1: (L.bj + 1) * BLOCK + CURB, m: 180 });
+  const subwayRow = (() => {
+    // the longest unbroken east-west street near downtown that no landmark block touches
+    const dti = Math.round(DT.x / BLOCK), dtj = Math.round(DT.z / BLOCK);
+    let best = null;
+    for (let j = dtj - 4; j <= dtj + 4; j++) {
+      const i0 = dti;
+      if (!edgeX(i0, j) && !edgeX(i0 - 1, j)) continue;
+      let a = i0, b = i0;
+      while (edgeX(a - 1, j)) a--;
+      while (edgeX(b, j)) b++;
+      if (b - a < 6) continue;
+      const touched = landmarks.some((L) => L.bj !== undefined && (L.bj === j || L.bj === j - 1) && L.bi >= a - 1 && L.bi <= b);
+      const score = (b - a) - Math.abs(j - dtj) * 2.5 - (touched ? 100 : 0);
+      if (!best || score > best.score) best = { j, a, b, score };
+    }
+    return best;
+  })();
+  if (subwayRow) flats.push({ x0: subwayRow.a * BLOCK - 40, x1: subwayRow.b * BLOCK + 40, z0: subwayRow.j * BLOCK - 30, z1: subwayRow.j * BLOCK + 30, m: 260 });
+  for (const L of landmarks) L.y = heightAt(L.x, L.z);
   landmarks.push({ kind: 'namsan', x: NAMSAN.x, z: NAMSAN.z, y: heightAt(NAMSAN.x, NAMSAN.z) });
   { const x = DT.x + 1150, z = farZ(DT.x + 1150) + 380; landmarks.push({ kind: 'lotte', x, z, y: heightAt(x, z) }); }
   { const x = YEOUIDO.x + 470, z = YEOUIDO.z + 10; landmarks.push({ kind: '63', x, z, y: heightAt(x, z) }); }
@@ -277,7 +334,7 @@ export function createWorldGen(seed = 1) {
     const key = bi * 100003 + bj;
     if (blockCache.has(key)) return blockCache.get(key);
     const type = blockType(bi, bj);
-    const out = { type, bi, bj, buildings: [], roofs: [], props: [], trees: [], palms: [], parked: [], pools: [], hedges: [], signs: [] };
+    const out = { type, bi, bj, buildings: [], roofs: [], props: [], trees: [], palms: [], parked: [], pools: [], hedges: [], signs: [], screens: [] };
     blockCache.set(key, out);
     if (!type) return out;
     const rng = new Rng(hash32(bi, bj, seed * 7 + 3));
@@ -540,6 +597,28 @@ export function createWorldGen(seed = 1) {
     // Seoul plants ginkgo and plane trees, not palms
     for (const p of out.palms) out.trees.push({ x: p.x, z: p.z, species: 'oak', scale: 0.5 + p.s * 0.2 });
     out.palms.length = 0;
+    // LED video screens (전광판) on tall walls that face a street, downtown and in midtown. Their own random
+    // stream, so the rest of the block stays as it was. Screens: { x, y, z, w, h, yaw, clip }.
+    if (type === 'downtown' || type === 'midtown') {
+      const sr = new Rng(hash32(bi, bj, seed * 17 + 5));
+      for (const b of out.buildings) {
+        if (b.h < 26 || b.style === STYLE.APT || !sr.chance(type === 'downtown' ? 0.45 : 0.22)) continue;
+        // the face nearest the block's edge, if it stands right at the street
+        const faces = [[1, 0, x1 - (b.x + b.w / 2)], [-1, 0, (b.x - b.w / 2) - x0], [0, 1, z1 - (b.z + b.d / 2)], [0, -1, (b.z - b.d / 2) - z0]]
+          .filter((f) => f[2] < 9).sort((a, c) => a[2] - c[2]);
+        if (!faces.length) continue;
+        const [nx, nz] = faces[0];
+        const faceW = nx ? b.d : b.w;
+        if (faceW < 12) continue;
+        const w = Math.min(faceW * (0.55 + sr.next() * 0.3), 26);
+        const tall = sr.chance(0.3);           // some run up the corner as a tall portrait panel
+        const sw = tall ? Math.min(w * 0.45, 9) : w, sh = tall ? Math.min(b.h - 14, sw * 2.2) : Math.min(w * 9 / 16, b.h - 14);
+        const y = b.y0 + 1.2 + 9.5 + sh / 2 + sr.next() * Math.min(16, Math.max(0, b.h - 14 - sh - 6));   // where people look: 10–40 m up
+        const off = tall ? (sr.chance(0.5) ? 1 : -1) * (faceW / 2 - sw / 2 - 0.6) : 0;
+        const fx = b.x + nx * (b.w / 2 + 1.0), fz = b.z + nz * (b.d / 2 + 1.0);   // clear of sills and slab edges
+        out.screens.push({ x: fx + (nx ? 0 : off), y, z: fz + (nx ? off : 0), w: sw, h: sh, yaw: Math.atan2(nx, nz), clip: sr.int(0, 63) });
+      }
+    }
     return out;
   }
 
@@ -559,7 +638,9 @@ export function createWorldGen(seed = 1) {
   function surface(x, z, h, slope) {
     const cd = z - coastZ(x);
     const fine = n.fbm(x / 23, z / 23, 2);
-    const rock = smoothstep(0.2, 0.36, slope + fine * 0.06);
+    // Inwangsan's granite: bare domes and slabs breaking through the pines toward the top
+    const iw = peak(x, z, INWANG);
+    const rock = Math.max(smoothstep(0.2, 0.36, slope + fine * 0.06), iw > 0.4 ? smoothstep(0.62, 0.85, iw + fine * 0.35 + n.ridged(x / 90, z / 90, 2) * 0.25) * 0.9 : 0);
     // the Han's banks: a riverside park of lawn down to a thin strip of sand and rip-rap
     const sandCoast = smoothstep(-60, -20, cd + fine * 15) * smoothstep(5.5, 3.2, h) + (cd > 0 ? smoothstep(-40, -5, z - farZ(x)) * smoothstep(4, 1, h) : 0);
     const river = Math.abs(x - riverX(z)) - riverW(z);
@@ -610,6 +691,12 @@ export function createWorldGen(seed = 1) {
   function treeAt(x, z, h, slope) {
     if (h < 3) return 0;
     if (namsan(x, z) > 0.05) return 0.95 * smoothstep(0.05, 0.2, namsan(x, z)) * (Math.hypot(x - NAMSAN.x, z - NAMSAN.z) > 22 ? 1 : 0);
+    const iw = peak(x, z, INWANG);
+    if (iw > 0.004) {
+      // pine forest up Inwangsan, thinning out where the granite shows on the tops
+      const bare = smoothstep(0.62, 0.85, iw + n.fbm(x / 23, z / 23, 2) * 0.35 + n.ridged(x / 90, z / 90, 2) * 0.25);
+      return 0.9 * smoothstep(0.004, 0.06, iw) * (1 - bare) * smoothstep(0.6, 0.4, slope);
+    }
     const cm = cityMask(x, z);
     if (cm > 0.25) return 0;
     const cd = z - coastZ(x);
@@ -622,6 +709,7 @@ export function createWorldGen(seed = 1) {
   function treeSpecies(x, z, h, rng) {
     const cd = z - coastZ(x);
     if (namsan(x, z) > 0) return rng.chance(0.6) ? 'pine' : 'oak';
+    if (peak(x, z, INWANG) > 0) return rng.chance(0.75) ? 'pine' : 'oak';   // Korean red pine on the granite
     if (h > 140 || z < -1100) return rng.chance(0.7) ? 'pine' : 'spruce';
     return rng.chance(0.75) ? 'oak' : 'pine';
   }
@@ -655,7 +743,7 @@ export function createWorldGen(seed = 1) {
 
   return {
     landmarks, farBank, farZ, namsan, pickCar,
-    seed, noise: n, DT, CITY_R, heightAt, cityMask, coastZ, riverX, riverW, nodes, node, edgeX, edgeZ, arms, roadAt,
+    seed, noise: n, DT, CITY_R, heightAt, subwayRow, cityMask, coastZ, riverX, riverW, nodes, node, edgeX, edgeZ, arms, roadAt,
     block, blockAt, blockType, builtAt, surface, grassAt, treeAt, treeSpecies, zoneAt, dtDist,
   };
 }

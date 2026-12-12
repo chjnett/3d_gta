@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BLOCK, ROAD, WALK } from '../world/gen.js';
 import { box, cyl, material, PAT } from './landmarks.js';
+import { getScreenKit } from './screens.js';
 
 export const STOP_S = 60;                    // metres along the edge from its start node
 export const STOP_OFF = ROAD + WALK * 0.56;  // shelter centre from the street's centre line
@@ -77,6 +78,16 @@ export function createBusStops({ scene, physics, gen, atmosphere, exclude }) {
     stops.push({ i, j, d, ...p, y });
   }
   if (!parts.length) return { stops };
+  // the ad box at the shelter's end is a video panel on both faces
+  const ads = [];
+  for (const st of stops) {
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), st.yaw);
+    for (const side of [1, -1]) {
+      const c = new THREE.Vector3(2.4 + side * 0.036, 1.35, -0.1).applyQuaternion(q);
+      ads.push(st.x + c.x, st.y + c.y, st.z + c.z, 1.12, 1.88, st.yaw + side * Math.PI / 2, Math.floor(hash(st.i, st.j, st.d + side * 7) * 64));
+    }
+  }
+  for (const m of getScreenKit(atmosphere).build(new Float32Array(ads), 7, { frameDepth: 0 })) scene.add(m);
   const mesh = new THREE.Mesh(mergeGeometries(parts), material(atmosphere));
   mesh.name = 'bus-stops';
   mesh.castShadow = true;

@@ -1,0 +1,14 @@
+[
+  { "name": "cosmetics", "prompt": "A glossy pastel-pink skincare bottle slowly rotating on a reflective white surface, soft water droplets and rose petals drifting around it, clean studio lighting, minimal Korean beauty commercial style, no text, no logo, smooth slow motion" },
+  { "name": "chicken", "prompt": "Golden crispy Korean fried chicken pieces tumbling onto a pile in slow motion, glossy sweet chili glaze, sesame seeds falling, warm restaurant lighting, appetizing food commercial, no text, no logo" },
+  { "name": "seoul-night", "prompt": "Aerial timelapse of a dense Asian city at night, illuminated high-rise towers, a river with lit bridges, car light trails on wide avenues, mountains silhouetted in the background, cinematic, no text" },
+  { "name": "phone", "prompt": "A sleek unbranded smartphone floating and slowly turning in a dark space, colorful liquid gradients flowing across its screen, neon rim light, futuristic tech commercial, no text, no logo" },
+  { "name": "coffee", "prompt": "Iced latte being poured in slow motion, milk swirling into espresso over ice cubes in a clear glass, sunlit cafe table, cozy commercial look, no text, no logo" },
+  { "name": "concert", "prompt": "A huge crowd at a pop concert waving glowing light sticks in sync, sweeping colored stage beams and confetti falling, energetic, shot from behind the crowd toward the stage, no recognizable faces, no text" },
+  { "name": "ramen", "prompt": "Steaming spicy instant noodles lifted with chopsticks from a red bowl, steam rising, chili flakes and green onions, close-up food commercial, warm light, no text, no logo" },
+  { "name": "drama", "prompt": "Cinematic trailer shot of two people walking under one umbrella on a rainy neon-lit street at night, reflections on wet pavement, shallow depth of field, romantic drama mood, faces not clearly visible, no text" },
+  { "name": "subway-safety", "prompt": "Friendly flat-style 2D animation of a cartoon commuter waiting behind the yellow safety line on a subway platform as a green train arrives, simple shapes, public service announcement style, no text" },
+  { "name": "hanriver", "prompt": "Sunset over a wide river park, people cycling and picnicking on the grass, a bridge with fountains in the distance, golden hour, relaxed city tourism video, no text" },
+  { "name": "fashion-tall", "tall": true, "prompt": "Vertical fashion commercial: a model in a long beige coat walking toward camera on a minimalist white set, fabric moving in the wind, soft studio light, face out of focus, no text, no logo" },
+  { "name": "drink-tall", "tall": true, "prompt": "Vertical shot of a can of sparkling citrus soda splashing into a tall glass with ice, orange slices and bubbles bursting, bright summer colors, beverage commercial, no text, no logo" }
+]

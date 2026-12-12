@@ -120,6 +120,50 @@ export function createGroundMaterial({ textures, atmosphere, nodeTex, cut = fals
     const tar = vec3(0.052, 0.052, 0.054).mul(n40.r.sub(0.5).mul(0.5).add(1)).mul(n1.g.sub(0.5).mul(0.35).add(1))
       .mul(mix(float(1), float(0.82), smoothstep(0.6, 0.75, n6.b))).mul(float(1).sub(oil.mul(0.18)));
 
+    // Seoul road wear and furniture, per street segment (Z streets: column ij.x, segment f0.y; X streets: row ij.y):
+    //   median bus lanes (중앙버스전용차로) on every third street, blue solid lines fencing off the inner lanes;
+    //   school zones (어린이보호구역) on a few approaches, red pavement with zigzag lane lines before the crossing;
+    //   cast-iron manholes in the lanes, rectangular utility-cut patches, and black sealed cracks.
+    const h21 = (p) => fract(sin(dot(p, vec2(12.9898, 78.233))).mul(43758.5453));
+    const segZ = vec2(s.ij.x, s.f0.y), segX = vec2(s.f0.x.add(0.37), s.ij.y.add(0.61));
+    const busZ = step(fract(s.ij.x.div(3)).add(0.01), 0.1), busX = step(fract(s.ij.y.div(3)).add(0.01), 0.1);
+    const schoolZ = step(h21(segZ), 0.13), schoolX = step(h21(segX), 0.13);
+    const zoneZ = schoolZ.mul(smoothstep(ROAD + 4.6, ROAD + 5.2, a.y)).mul(smoothstep(ROAD + 34, ROAD + 32, a.y));
+    const zoneX = schoolX.mul(smoothstep(ROAD + 4.6, ROAD + 5.2, a.x)).mul(smoothstep(ROAD + 34, ROAD + 32, a.x));
+    const wear = (across, along, seg) => {
+      // manhole: one per 19 m cell, half the cells, in a lane centre
+      const cell = floor(along.div(19));
+      const hm = h21(seg.add(vec2(cell.mul(0.173), 3.1)));
+      const mc = vec2(select(fract(hm.mul(7.3)).greaterThan(0.5), float(1.9), float(5.3)).mul(select(fract(hm.mul(13.7)).greaterThan(0.5), float(1), float(-1))), cell.add(0.3 + 0).add(fract(hm.mul(29.1)).mul(0.4)).mul(19));
+      const md = vec2(across, along).sub(mc).length();
+      const iron = smoothstep(0.37, 0.35, md).mul(step(hm, 0.5));
+      const ironRing = smoothstep(0.37, 0.35, md).mul(smoothstep(0.27, 0.29, md)).mul(step(hm, 0.5));
+      const grid = step(0.5, fract(across.add(along).mul(6))).mul(iron).mul(ironRing.oneMinus());
+      // utility-cut patch: one per 13 m cell, a third of them
+      const pc = floor(along.div(13));
+      const hp = h21(seg.add(vec2(pc.mul(0.311), 7.7)));
+      const pAlong = pc.add(0.5).mul(13), pAcross = fract(hp.mul(17.3)).sub(0.5).mul(11);
+      const hl = fract(hp.mul(5.1)).mul(1.4).add(0.5), hw = fract(hp.mul(9.7)).mul(1.0).add(0.4);
+      const ex = abs(along.sub(pAlong)).sub(hl), ey = abs(across.sub(pAcross)).sub(hw);
+      const inPatch = step(max(ex, ey), 0).mul(step(hp, 0.34));
+      const seal = smoothstep(-0.09, -0.02, max(ex, ey)).mul(inPatch);
+      return { iron, ironRing, grid, inPatch, seal, fresh: step(fract(hp.mul(3.3)), 0.5) };
+    };
+    const wZ = wear(d.x, xz.y, segZ), wX = wear(d.y, xz.x, segX);
+    const onZ = asZ.greaterThan(asX);
+    const pick = (k) => select(onZ, wZ[k], wX[k]);
+    const markOn = select(onZ, s.eZ.mul(smoothstep(CURB + 4.5, CURB + 5.0, a.y)), s.eX.mul(smoothstep(CURB + 4.5, CURB + 5.0, a.x)));
+    const crackN = noise.sample(xz.div(5.3)).r;
+    const crack = smoothstep(max(fwidth(crackN).mul(1.2), 0.004), 0.0, abs(crackN.sub(0.5))).mul(smoothstep(0.6, 0.7, n40.b)).mul(markOn);
+    const schoolOn = select(onZ, zoneZ, zoneX).mul(markOn);
+    const tarW = tar
+      .mul(mix(float(1), select(pick('fresh').greaterThan(0.5), float(0.72), float(1.35)), pick('inPatch').mul(markOn)))
+      .mul(float(1).sub(pick('seal').mul(markOn).mul(0.35)))
+      .mul(float(1).sub(crack.mul(0.4)));
+    const redTar = mix(tarW, vec3(0.115, 0.03, 0.024).mul(n1.g.sub(0.5).mul(0.4).add(1)).mul(n40.r.sub(0.5).mul(0.3).add(1)), schoolOn.mul(0.85));
+    const manhole = pick('iron').mul(markOn);
+    const tarM = mix(redTar, vec3(0.06, 0.058, 0.055).mul(float(1).add(pick('grid').mul(0.6))).mul(float(1).sub(pick('ironRing').mul(0.4))), manhole);
+
     // lane markings on straight streets, kept out of the intersections
     const lineCol = vec3(0.62, 0.6, 0.55).mul(n1.r.mul(0.35).add(0.75));
     const yellow = vec3(0.62, 0.42, 0.06).mul(n1.r.mul(0.35).add(0.75));
@@ -127,8 +171,14 @@ export function createGroundMaterial({ textures, atmosphere, nodeTex, cut = fals
     const markZ = s.eZ.mul(smoothstep(CURB + 4.5, CURB + 5.0, a.y));
     const markX = s.eX.mul(smoothstep(CURB + 4.5, CURB + 5.0, a.x));
     const center = max(band(a.x, 0.1, 0.24).mul(markZ), band(a.y, 0.1, 0.24).mul(markX));
-    const dashZ = band(abs(a.x.sub(3.5)), -1, 0.075).mul(step(fract(xz.y.div(9)), 0.45)).mul(markZ);
-    const dashX = band(abs(a.y.sub(3.5)), -1, 0.075).mul(step(fract(xz.x.div(9)), 0.45)).mul(markX);
+    // the lane line: dashed white; zigzag in a school zone; a solid blue bus-lane line on bus streets
+    const zig = (along) => abs(fract(along.div(3)).sub(0.5)).mul(4).sub(1).mul(0.55);
+    const dashZ = mix(band(abs(a.x.sub(3.5)), -1, 0.075).mul(step(fract(xz.y.div(9)), 0.45)), band(abs(a.x.sub(3.5).sub(zig(xz.y))), -1, 0.08), zoneZ).mul(markZ).mul(busZ.oneMinus());
+    const dashX = mix(band(abs(a.y.sub(3.5)), -1, 0.075).mul(step(fract(xz.x.div(9)), 0.45)), band(abs(a.y.sub(3.5).sub(zig(xz.x))), -1, 0.08), zoneX).mul(markX).mul(busX.oneMinus());
+    const blueZ = max(band(abs(a.x.sub(3.38)), -1, 0.07), band(abs(a.x.sub(3.62)), -1, 0.07)).mul(markZ).mul(busZ);
+    const blueX = max(band(abs(a.y.sub(3.38)), -1, 0.07), band(abs(a.y.sub(3.62)), -1, 0.07)).mul(markX).mul(busX);
+    const blue = max(blueZ, blueX).mul(n6.g.mul(0.5).add(0.6).min(1));
+    const blueCol = vec3(0.03, 0.12, 0.48).mul(n1.r.mul(0.35).add(0.75));
     const edgeZ = band(abs(a.x.sub(6.55)), -1, 0.09).mul(markZ), edgeXl = band(abs(a.y.sub(6.55)), -1, 0.09).mul(markX);
     // zebra crossings on every arm of an intersection, stop lines on the approach lanes
     const zebraZ = s.eZ.mul(band(a.y, ROAD + 0.8, ROAD + 3.9)).mul(step(a.x, ROAD - 0.4)).mul(step(fract(a.x.div(1.15)), 0.55));
@@ -137,7 +187,7 @@ export function createGroundMaterial({ textures, atmosphere, nodeTex, cut = fals
     const stopX = s.eX.mul(band(a.x, ROAD + 4.3, ROAD + 4.75)).mul(step(a.y, ROAD - 0.4)).mul(step(d.x.mul(d.y), 0));
     const white = max(max(max(dashZ, dashX), max(edgeZ, edgeXl)), max(max(zebraZ, zebraX), max(stopZ, stopX))).mul(n6.g.mul(0.5).add(0.6).min(1)).clamp(0, 1);
     const curbDist = select(inZ.greaterThan(inX), a.x, a.y);
-    const road = mix(mix(tar, lineCol, white), yellow, center.mul(n6.g.mul(0.4).add(0.65).min(1)))
+    const road = mix(mix(mix(tarM, lineCol, white), blueCol, blue), yellow, center.mul(n6.g.mul(0.4).add(0.65).min(1)))
       .mul(float(1).sub(smoothstep(ROAD - 0.45, ROAD, curbDist).mul(0.35)));   // gutter
 
     // sidewalk: concrete slabs with joints, a pale curb
