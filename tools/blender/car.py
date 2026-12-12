@@ -779,6 +779,94 @@ for nm, yc, side, front in (('wheel_lf', YF, 1, True), ('wheel_rf', YF, -1, True
                             ('wheel_lr', YR, 1, False), ('wheel_rr', YR, -1, False)):
     build_wheel(nm, yc, side, front, chassis)
 
+# ---- close-up exterior and cockpit details, merged by material by the game loader
+alloy = mat('brushed_alloy', 0x858b92, 0.32, 0.85)
+stitch = mat('stitching', 0xb67a66, 0.8)
+screen = mat('instrument_glow', 0x96d8ff, 0.35, emit=0.65)
+carbon = mat('carbon_trim', 0x20242a, 0.42, 0.3)
+
+def detail(name, pieces, mats, parent=chassis):
+    ob = assemble(name, pieces, mats, parent=parent)
+    bevel = ob.modifiers.new('machined_edges', 'BEVEL')
+    bevel.width = 0.002
+    bevel.segments = 2
+    return ob
+
+# Three recessed instruments, visible above the steering hub from the driver's eye.
+pieces = [(box((0.37, -0.43, 0.825), (0.205, 0.035, 0.064)), 0)]
+for xc, radius in ((0.25, 0.043), (0.37, 0.055), (0.49, 0.043)):
+    pieces.append((tube('', (xc, -0.40, 0.827), (xc, -0.389, 0.827), radius, None, 32), 1))
+    pieces.append((tube('', (xc, -0.388, 0.827), (xc, -0.383, 0.827), radius * 0.89, None, 32), 0))
+    for k in range(11):
+        a = math.radians(-210 + k * 24)
+        p = Vector((xc + math.cos(a) * radius * 0.76, -0.378, 0.827 + math.sin(a) * radius * 0.76))
+        q = Vector((xc + math.cos(a) * radius * 0.9, -0.378, 0.827 + math.sin(a) * radius * 0.9))
+        pieces.append((tube('', p, q, 0.0015, None, 5), 2))
+    pieces.append((tube('', (xc, -0.375, 0.827), (xc - radius * 0.55, -0.375, 0.827 - radius * 0.35), 0.002, None, 6), 3))
+detail('instrument_cluster', pieces, [black(), alloy, screen, caliper()])
+
+# Centre screen, machined rotary controls, vents and console switches.
+pieces = [(box((-0.03, -0.315, 0.705), (0.095, 0.012, 0.055)), 0),
+          (box((-0.03, -0.30, 0.71), (0.081, 0.002, 0.037)), 2),
+          (box((0, -0.10, 0.385), (0.095, 0.25, 0.012)), 3)]
+for xc in (-0.65, -0.2, 0.1, 0.66):
+    pieces.append((box((xc, -0.305, 0.753), (0.05, 0.012, 0.024)), 1))
+    for z in (0.739, 0.751, 0.763):
+        pieces.append((box((xc, -0.29, z), (0.043, 0.003, 0.002)), 0))
+for xc in (-0.08, 0, 0.08):
+    pieces.append((tube('', (xc, -0.31, 0.61), (xc, -0.285, 0.61), 0.018, None, 16), 0))
+for y in (-0.22, -0.15, -0.08):
+    pieces.append((box((0, y, 0.405), (0.025, 0.016, 0.006)), 0))
+pieces.append((ellipsoid((0, 0.12, 0.425), (0.038, 0.075, 0.025)), 1))
+detail('centre_console', pieces, [alloy, black(), screen, carbon])
+
+# Door cards follow the existing hinges, including handles, speakers and upholstery seams.
+for side, door in ((1, panels[P_DOOR_D]), (-1, panels[P_DOOR_P])):
+    pieces = [(box((side * 0.68, 0.05, 0.48), (0.025, 0.35, 0.15)), 0),
+              (box((side * 0.645, -0.02, 0.54), (0.025, 0.17, 0.023)), 1),
+              (box((side * 0.64, -0.18, 0.64), (0.012, 0.055, 0.012)), 2)]
+    for z in (0.43, 0.61):
+        pieces.append((tube('', (side * 0.65, -0.26, z), (side * 0.65, 0.30, z), 0.0015, None, 5), 3))
+    for y in (0.18, 0.20, 0.22, 0.24, 0.26):
+        pieces.append((box((side * 0.648, y, 0.4), (0.003, 0.003, 0.042)), 1))
+    detail('door_card_' + str(side), pieces, [leather_red(), black(), alloy, stitch], door)
+
+pieces = []
+for xc in (-0.37, 0.37):
+    pieces.append((ellipsoid((xc, 0.48, 0.86), (0.13, 0.065, 0.10)), 0))
+    for dx in (-0.15, 0.15):
+        pieces.append((tube('', (xc + dx, -0.15, 0.308), (xc + dx, 0.24, 0.308), 0.0017, None, 5), 1))
+        pieces.append((tube('', (xc + dx, 0.31, 0.4), (xc + dx * 0.75, 0.43, 0.77), 0.0017, None, 5), 1))
+detail('seat_headrests_and_stitching', pieces, [leather_red(), stitch])
+# Steering spokes remain attached to the rotating wheel rather than the dashboard.
+sw = bpy.data.objects['steeringw']
+pieces = []
+for side in (-1, 1):
+    pieces.append((tube('', c + Vector((side * 0.04, 0, 0)), c + Vector((side * 0.15, 0, 0)), 0.012, None, 8), 0))
+pieces.append((tube('', c + Vector((0, 0, -0.04)), c + Vector((0, 0.045, -0.14)), 0.013, None, 8), 0))
+detail('steering_spokes', pieces, [alloy], sw)
+
+# Intake mesh and sill blades give the nose and flanks real depth.
+pieces = []
+for x in [i * 0.055 for i in range(-10, 11)]:
+    pieces.append((box((x, -2.19, 0.265), (0.003, 0.016, 0.055)), 0))
+for z in (0.225, 0.265, 0.305):
+    pieces.append((box((0, -2.195, z), (0.58, 0.008, 0.003)), 0))
+for side in (-1, 1):
+    pieces.append((box((side * 0.86, 0, 0.17), (0.025, 0.88, 0.018)), 1))
+detail('intake_grille_and_sills', pieces, [black(), carbon])
+# Small drilled rotor recesses add detail without expensive boolean cuts.
+for wn in ('wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr'):
+    wheel_ob = bpy.data.objects[wn]
+    centre = world_loc(wheel_ob)
+    side = 1 if centre.x > 0 else -1
+    pieces = []
+    for k in range(24):
+        a = k * math.tau / 24
+        p = centre + Vector((side * 0.005, math.cos(a) * 0.16, math.sin(a) * 0.16))
+        pieces.append((tube('', p, p + Vector((side * 0.002, 0, 0)), 0.004, None, 6), 0))
+    detail('rotor_recess_' + wn, pieces, [black()], wheel_ob)
+
 # ---- collision proxy (hidden, not exported): a coarse hull of the body
 cv = []
 for y in [-2.22 + 4.44 * i / 14 for i in range(15)]:

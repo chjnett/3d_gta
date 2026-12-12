@@ -37,7 +37,8 @@ export async function loadSportsCar(url) {
       while (n && !MOVING.includes(n.name)) n = n.parent;
       const w = n ? 0 : -1;
       const g = o.geometry.clone();
-      for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+      for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+      if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
       if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
       if (w >= 0) g.applyMatrix4(new THREE.Matrix4().copy(n.matrixWorld).invert().multiply(o.matrixWorld));
       else g.applyMatrix4(o.matrixWorld);
@@ -66,14 +67,23 @@ function makeMaterials(atmosphere, brake) {
   const out = new Map();
   for (const [name, src] of ASSET.mats) {
     if (name === 'glass') { out.set(name, glassMaterial(atmosphere)); continue; }
-    const m = new THREE.MeshStandardNodeMaterial({ side: src.side });
-    const c = src.color;
-    m.colorNode = vec3(c.r, c.g, c.b);
-    m.roughnessNode = float(src.roughness ?? 0.5);
-    m.metalnessNode = float(src.metalness ?? 0);
+    const m = new THREE.MeshPhysicalNodeMaterial({ side: src.side });
+    m.color.copy(src.color);
+    m.roughness = src.roughness ?? 0.5;
+    m.metalness = src.metalness ?? 0;
+    m.map = src.map;
+    m.normalMap = src.normalMap;
+    m.roughnessMap = src.roughnessMap;
+    m.metalnessMap = src.metalnessMap;
+    if (src.emissive && src.emissiveIntensity > 0) {
+      m.emissive.copy(src.emissive);
+      m.emissiveIntensity = src.emissiveIntensity;
+    }
     if (name === 'paint') {
-      m.roughnessNode = float(0.2);
-      m.metalnessNode = float(0.4);
+      m.roughness = 0.2;
+      m.metalness = 0.4;
+      m.clearcoat = 1;
+      m.clearcoatRoughness = 0.08;
       m.emissiveNode = refl.mul(fres.mul(0.75).add(0.07)).mul(night).mul(0.85);       // clear coat
     } else if (name === 'chrome' || name === 'rim' || name === 'lens') {
       m.emissiveNode = refl.mul(fres.mul(0.5).add(0.25)).mul(night).mul(0.6);
@@ -148,8 +158,36 @@ export function createSportsCarVisual(atmosphere, { brake }) {
   for (const m of meshes(sw.geo, false)) { m.quaternion.copy(undo); steering.add(m); }
   holder.add(steering);
   group.add(holder);
+  // A small canvas display keeps the cockpit readable, with real vehicle speed rather than baked numbers.
+  const display = document.createElement('canvas');
+  display.width = 256; display.height = 128;
+  const pen = display.getContext('2d');
+  const texture = new THREE.CanvasTexture(display);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.072),
+    new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));
+  screen.position.set(-0.03, 0.71, 0.295);
+  screen.rotation.y = Math.PI;
+  group.add(screen);
+  let lastReading = '';
+  function updateInstruments(speed) {
+    const kmh = Math.round(Math.abs(speed) * 3.6);
+    const gear = speed < -0.5 ? 'R' : kmh < 2 ? 'N' : String(Math.min(6, 1 + Math.floor(kmh / 42)));
+    const reading = `${kmh}:${gear}`;
+    if (lastReading === reading) return;
+    lastReading = reading;
+    pen.fillStyle = '#071219'; pen.fillRect(0, 0, 256, 128);
+    pen.fillStyle = '#9cb8c5'; pen.font = '14px sans-serif'; pen.fillText('ROSSO V8', 14, 23);
+    pen.fillStyle = '#effaff'; pen.font = 'bold 56px monospace'; pen.fillText(String(kmh).padStart(3, '0'), 12, 84);
+    pen.font = '14px sans-serif'; pen.fillText('KM/H', 122, 82);
+    pen.fillStyle = '#efb453'; pen.font = 'bold 29px monospace';
+    pen.fillText(gear, 207, 80);
+    pen.fillStyle = '#c43529'; pen.fillRect(14, 101, Math.min(228, kmh / 320 * 228), 4);
+    texture.needsUpdate = true;
+  }
+  updateInstruments(0);
   return {
-    group, wheels, body, material: body?.material, spec, steering, eye: EYE, setLod() {},
+    group, wheels, body, material: body?.material, spec, steering, eye: EYE, setLod() {}, updateInstruments,
     /** open: 0 shut .. 1 wide, per door (0 driver's, 1 passenger's). */
     setDoor(i, open) { doors[i].pivot.rotation.y = doors[i].sign * DOOR_SWING * open; },
   };

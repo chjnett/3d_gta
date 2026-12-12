@@ -66,6 +66,7 @@ export function createVehicleSystem({ scene, physics, atmosphere, interactions }
     v.root.quaternion.copy(v.quaternion);
     v.yaw = Math.atan2(2 * (r.w * r.y + r.x * r.z), 1 - 2 * (r.y * r.y + r.x * r.x));
     const ctrl = v.phys.ctrl;
+    v.visual.updateInstruments?.(v.phys.speed());
     if (v.moto) return syncMoto(v, ctrl);
     v.visual.wheels.forEach((w, i) => {
       const susp = ctrl.wheelSuspensionLength(i) ?? 0.26;

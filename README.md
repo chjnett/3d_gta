@@ -12,13 +12,26 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 
 ## Driving gameplay
 
-[![Seoul driving gameplay — chase camera and cockpit view](docs/driving-preview.gif)](docs/driving-demo.mp4)
+[![Rosso V8 driving gameplay — chase camera and cockpit view](docs/sportscar-preview.gif)](docs/sportscar-day.mp4)
 
-[Watch the full 30-second driving demo (MP4)](https://github.com/chjnett/3d_gta/blob/main/docs/driving-demo.mp4) ·
-[Download video](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/driving-demo.mp4)
+[Daytime driving — 60 seconds](docs/sportscar-day.mp4) ·
+[Night driving — 45 seconds](docs/sportscar-night.mp4) ·
+[Original 30-second demo](docs/driving-demo.mp4)
 
 Actual in-game footage of the red sports car cruising through Seoul traffic, with chase and cockpit views.
-Captured at 1280 × 720, 30 fps using fixed simulation steps. This capture has no audio track.
+The extended captures run at 1280 × 720, 24 fps using fixed simulation steps and have no audio track.
+Cruise control drives the actual physics vehicle through traffic, with chase and cockpit views in each video.
+
+### Sports car detail pass
+
+The Blender sports car now includes a three-dial instrument cluster, dashboard vents, a centre console with
+rotary controls, door cards and handles, seat headrests and stitching, steering spokes, intake grille,
+side sill blades and drilled-look brake rotors. Door details follow the hinges and steering spokes turn
+with the wheel. The game adds a live digital speed display and speed-based gear indicator; the analog dials
+are decorative. Paint uses a physical clearcoat, and the loader preserves UVs and supported material maps.
+
+![Sports car exterior — Blender studio render](docs/sportscar-q3rear.png)
+![Sports car cockpit — actual game capture](docs/sportscar-game-cockpit.jpg)
 
 ```bash
 npm install
@@ -213,15 +226,16 @@ and their crews wait behind them.
 
 ## Demo video
 
-[docs/driving-demo.mp4](docs/driving-demo.mp4) shows the red Blender sports car driving itself on cruise through Seoul at golden
+[docs/sportscar-day.mp4](docs/sportscar-day.mp4) shows the red Blender sports car driving itself on cruise through Seoul at golden
 hour. It switches from the chase camera to the in-car view partway through. To record it again, with the dev
 server running and ffmpeg installed:
 
 ```bash
-node tools/record-demo.mjs docs/driving-demo.mp4 30
+FPS=24 node tools/record-demo.mjs docs/sportscar-day.mp4 60
+FPS=24 URL='http://localhost:5173/?time=21&weather=clear' node tools/record-demo.mjs docs/sportscar-night.mp4 45
 ```
 
-The script stops the game's real-time loop and advances it exactly one frame (1/30 s) per screenshot, so the
+The script stops the game's real-time loop and advances it exactly one frame (1/FPS s) per screenshot, so the
 video is smooth even when the browser renders slowly.
 
 ## Extending it

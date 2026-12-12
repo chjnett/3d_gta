@@ -56,7 +56,8 @@ front = -1 if not bpy.data.objects.get('bumper_f') or bpy.data.objects['bumper_f
 views = {'q3front': ((0.75, -0.95 * front, 0.32), 9.0, 50), 'side': ((1, 0, 0.08), 9.5, 50),
          'q3rear': ((-0.8, 0.9 * front, 0.38), 9.0, 50), 'front': ((0, -front, 0.12), 9.0, 50),
          'top': ((0.001, 0.0, 1), 9.5, 50), 'rear': ((0, front, 0.15), 9.0, 50),
-         'wheel': ((1, -0.25 * front, 0.05), 3.2, 50), 'cabin': ((0.6, -0.4 * front, 0.65), 4.2, 50)}
+         'wheel': ((1, -0.25 * front, 0.05), 3.2, 50), 'cabin': ((0.6, -0.4 * front, 0.65), 4.2, 50),
+         'cockpit': ((0, 1, 0), 1, 22)}
 for name, (d, dist, lens) in views.items():
     if only and name not in only:
         continue
@@ -68,6 +69,9 @@ for name, (d, dist, lens) in views.items():
     cam.data.lens = lens
     cam.location = t + Vector(d).normalized() * dist
     cam.rotation_euler = (t - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    if name == 'cockpit':
+        cam.location = (0.37, 0.18, 1.0)
+        cam.rotation_euler = (Vector((0.1, -0.42, 0.68)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
     scene.render.filepath = f'{prefix}-{name}.png'
     bpy.ops.render.render(write_still=True)
 print('RENDER OK')
