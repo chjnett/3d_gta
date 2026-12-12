@@ -12,6 +12,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, vec3, float, step, texture, uv } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { BLOCK, ROAD, WALK } from '../world/gen.js';
 import { mk, box, cyl, material, PAT } from './landmarks.js';
 import { rbox, tag, skyReflection } from '../vehicles/carModel.js';
@@ -319,6 +320,36 @@ const rboxTag = (geom, part) => tag(geom, part);
  * windows and the doors' glass open. The body is drawn from outside only, so from in here those openings are
  * the view out.
  */
+/**
+ * The Blender-modelled stock (tools/blender/subway_train.py): the driving car, a middle car with a pantograph and
+ * one without (the rider's), each one object in the car's own frame. Every material is named "<part>_<what>",
+ * and <part> picks how the train material shades it. Resolves to { cab, mid, plain } geometries, or null.
+ */
+export async function loadTrainModel(url) {
+  try {
+    const gltf = await new GLTFLoader().loadAsync(url);
+    gltf.scene.updateMatrixWorld(true);
+    const PART = { body: TP.BODY, glass: TP.GLASS, dark: TP.DARK, stripe: TP.STRIPE, head: TP.HEAD, tail: TP.TAIL, door: TP.DOOR, roof: TP.ROOF, sign: TP.SIGN };
+    const out = {};
+    for (const name of ['cab', 'mid', 'plain']) {
+      const node = gltf.scene.getObjectByName(name);
+      if (!node) return null;
+      const parts = [];
+      node.traverse((o) => {
+        if (!o.isMesh) return;
+        const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+        parts.push(tag(g, PART[o.material.name.split('_')[0]] ?? TP.BODY));
+      });
+      out[name] = mergeGeometries(parts);
+      out[name].computeBoundingSphere();
+    }
+    return out;
+  } catch (e) {
+    console.warn('subway train model not loaded, keeping the built-in cars', e);
+    return null;
+  }
+}
+
 function interiorGeometry() {
   const g = [], p = (x) => g.push(x);
   const Y0 = 1.1, W = 1.47, H = CAR_LEN / 2 - 0.3, TOP = 3.42;
@@ -548,6 +579,11 @@ export function createSubway({ scene, physics, gen, atmosphere }) {
     nextStation(t) { return nextStop(t).stop?.st ?? null; },
     /** the second car of a train, where the rider stands: its pose (the car's own frame has +z forward) */
     seat(t) { const m = t.cars[1]; return { position: m.position, quaternion: m.quaternion, yaw: m.rotation.y, speed: t.v }; },
+    /** dress every train in the modelled cars: driving cars at both ends, the rider's car second, the pantograph third */
+    useModel(geo) {
+      const kinds = [geo.cab, geo.plain, geo.mid, geo.cab];
+      for (const t of trains) t.cars.forEach((m, c) => { m.geometry = kinds[c] ?? m.geometry; });
+    },
     /** Is the kerb at (i, j, d) under a station's stairs? Bus stops keep away. */
     blocksStop(i, j, d) { return j === row.j && (d === 0 || d === 2); },
   };
