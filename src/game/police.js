@@ -258,8 +258,8 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
     ctrl.enableAutostep(0.45, 0.2, true);
     ctrl.enableSnapToGround(0.45);
     ctrl.setMaxSlopeClimbAngle((52 * Math.PI) / 180);
-    const human = createHuman(seed++, { district: 'downtown' });
-    dressOfficer(human);
+    const human = createHuman(seed++, { district: 'downtown', kind: 'police' });
+    if (!human.dressed) dressOfficer(human);   // the built-in person gets a cap and a vest; the Blender officer has a uniform
     const weapon = gunFor(ctx?.stars ?? 1, c.crew === 2 ? 1 : -1);
     const gun = createWeaponMesh(weapon.id);
     human.bones.handR.add(gun);

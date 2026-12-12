@@ -22,7 +22,7 @@ import { createGroundMaterial, createNodeTexture, city } from './render/ground.j
 import { createBuildingMaterial, createBuildingMesh } from './render/buildings.js';
 import { createPropKit, signals } from './render/props.js';
 import { createOcean } from './render/ocean.js';
-import { loadHeroModel } from './characters/human.js';
+import { loadHeroModel, loadPeopleModels } from './characters/human.js';
 import { loadSportsCar } from './vehicles/sportsCar.js';
 import { loadGlbCars } from './vehicles/glbCars.js';
 import { createLandmarks } from './render/landmarks.js';
@@ -149,7 +149,11 @@ async function boot() {
   for (let k = 0; k < 40; k++) grass.update(focus, 8);
 
   await loader.stage('life');
-  if (params.get('hero') !== 'classic') await loadHeroModel('./models/hero.glb');
+  await Promise.all([
+    params.get('hero') !== 'classic' && loadHeroModel('./models/hero.glb'),
+    // police and passers-by from tools/blender/people.py; ?people=classic keeps the built-in ones
+    params.get('people') !== 'classic' && loadPeopleModels('./models/people/'),
+  ]);
   const player = createPlayer({ physics, scene, spawn });
   // the hero car at the curb beside the player
   // the Blender sports car unless ?car=N picks one of the built-in models
