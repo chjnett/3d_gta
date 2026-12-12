@@ -12,7 +12,10 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 
 ## Driving gameplay
 
-[![Rosso V8 driving gameplay — chase camera and cockpit view](docs/sportscar-preview.gif)](docs/sportscar-day.mp4)
+<video controls preload="metadata" width="960" poster="docs/sportscar-preview.gif">
+  <source src="docs/sportscar-day.mp4" type="video/mp4">
+  [60-second daytime driving video](docs/sportscar-day.mp4)
+</video>
 
 [Daytime driving — 60 seconds](docs/sportscar-day.mp4) ·
 [Night driving — 45 seconds](docs/sportscar-night.mp4) ·
