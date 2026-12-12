@@ -10,6 +10,16 @@ between clear, cloudy, rain and fog.
 It is built on three.js r187 (`WebGPURenderer`, TSL node shaders, falling back to WebGL2), Rapier 0.21 physics,
 Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives in `src/lib`.
 
+## Driving gameplay
+
+[![Seoul driving gameplay — chase camera and cockpit view](docs/driving-preview.gif)](docs/driving-demo.mp4)
+
+[Watch the full 30-second driving demo (MP4)](https://github.com/chjnett/3d_gta/blob/main/docs/driving-demo.mp4) ·
+[Download video](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/driving-demo.mp4)
+
+Actual in-game footage of the red sports car cruising through Seoul traffic, with chase and cockpit views.
+Captured at 1280 × 720, 30 fps using fixed simulation steps. This capture has no audio track.
+
 ```bash
 npm install
 npx playwright install chromium   # only needed for the capture tools
@@ -203,12 +213,12 @@ and their crews wait behind them.
 
 ## Demo video
 
-[docs/demo.mp4](docs/demo.mp4) shows the red Blender sports car driving itself on cruise through Seoul at golden
+[docs/driving-demo.mp4](docs/driving-demo.mp4) shows the red Blender sports car driving itself on cruise through Seoul at golden
 hour. It switches from the chase camera to the in-car view partway through. To record it again, with the dev
 server running and ffmpeg installed:
 
 ```bash
-node tools/record-demo.mjs docs/demo.mp4 30
+node tools/record-demo.mjs docs/driving-demo.mp4 30
 ```
 
 The script stops the game's real-time loop and advances it exactly one frame (1/30 s) per screenshot, so the
