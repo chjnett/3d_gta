@@ -179,7 +179,7 @@ async function boot() {
     scene, physics, gen, camera, rig, player, peds, input, hud, audio, atmosphere, game,
     onRespawn: () => {
       if (game.mode === 'car') exitVehicle();
-      if (game.mode === 'metro') { game.mode = 'foot'; game.metro = null; player.setActive(true); }
+      if (game.mode === 'metro') leaveTrain();
       player.teleport(spawn.x, gen.heightAt(spawn.x, spawn.z), spawn.z);
       player.state.yaw = spawn.yaw;
       focus.set(spawn.x, spawn.y, spawn.z);
@@ -197,38 +197,82 @@ async function boot() {
     rig.state.yaw = v.yaw + Math.PI; rig.state.pitch = -0.16;   // settle in behind the car, as you sit down
     hud.setPrompt(null);
   }
-  // the subway: walk to a station's stairs and press E; the next train in takes you; E at a station gets off
-  if (subway) for (const st of subway.stations) for (const foot of st.feet) {
-    interactions.register({ position: () => foot, radius: 2.6, label: `E  지하철 2호선 타기 · ${st.name}역`, action: () => ({ metro: st }) });
+  // the subway, ridden in person: E at a station's stairs takes you up to the platform on that side of the street;
+  // when a train stands there with its doors open, E by the screen doors gets you on, and you ride standing in its
+  // second car (V: look on from outside). 1–9 pick the station to get off at; E gets off at any station. The
+  // platform's exit sign takes you back down to the street.
+  const toward = (side) => (side > 0 ? subway.stations[subway.stations.length - 1] : subway.stations[0]).name;
+  const RIDE_SPOT = new THREE.Vector3(0.7, 1.1, 0.25);         // where the rider stands in the car's own frame:
+  const RIDE_EYE = { x: 0.7, y: 2.72, z: 0.25 };                // in the aisle, across from the middle window
+  if (subway) for (const st of subway.stations) {
+    st.feet.forEach((foot, k) => {
+      const side = k === 0 ? 1 : -1;
+      interactions.register({ position: () => foot, radius: 2.6, label: `지하철 2호선 ${st.name}역 · ${toward(side)} 방면 타는 곳`, action: () => ({ platform: { st, side } }) });
+    });
+    for (const side of [1, -1]) {
+      const exit = new THREE.Vector3(st.platform.x - 2, st.platform.y, subway.R.z0 + side * 5.4);
+      interactions.register({ position: () => exit, radius: 1.8, label: '출구 · 계단으로 내려가기', action: () => ({ street: { st, side } }) });
+      // the screen doors along the platform: live while a train stands behind them
+      const edge = new THREE.Vector3();
+      interactions.register({
+        position: () => edge.set(THREE.MathUtils.clamp(player.position.x, st.platform.x - 36, st.platform.x + 36), st.platform.y, subway.R.z0 + side * 3.6),
+        radius: 1.6,
+        enabled: () => !!subway.trainAt(st, side),
+        get label() { const t = subway.trainAt(st, side); return `열차 타기 · 다음 역 ${t ? subway.nextStation(t)?.name ?? '' : ''}`; },
+        action: () => ({ train: subway.trainAt(st, side) }),
+      });
+    }
   }
-  function boardMetro(st) {
+  function toPlatform(st, side) {
+    player.setActive(true, { x: st.platform.x + 6, y: st.platform.y + 0.1, z: subway.R.z0 + side * 4.9 });
+    player.state.yaw = side > 0 ? Math.PI : 0;                 // facing the tracks
+    rig.state.yaw = player.state.yaw + Math.PI + 1.1;         // looking along the platform
+    hud.toast(`${st.name}역 · ${toward(side)} 방면`);
+  }
+  function toStreet(st, side) {
+    const foot = st.feet[side > 0 ? 0 : 1];
+    player.setActive(true, { x: foot.x, y: foot.y + 0.15, z: foot.z });
+    hud.toast(`${st.name}역 출구`);
+  }
+  function boardMetro(train) {
+    if (!train) return;
     game.mode = 'metro';
-    game.metro = { st, train: null, dist: rig.state.carDist };
+    game.metro = { train, dest: null, view: rig.state.mode, dist: rig.state.carDist, board: train.at };
     player.setActive(false);
-    rig.state.carDist = 12;
-    rig.state.pitch = -0.3;
+    player.human.mesh.visible = true;
+    rig.state.mode = 'first';
+    const seat = subway.seat(train);
+    rig.state.yaw = seat.yaw - Math.PI / 2 + Math.PI; rig.state.pitch = -0.04;   // looking out of the far window
+    rig.state.idle = 0;
     hud.setPrompt(null);
-    hud.toast(`${st.name}역 승강장 · 열차를 기다리는 중`);
+    hud.toast(`탑승 · 다음 역은 ${subway.nextStation(train)?.name ?? ''}역입니다`);
   }
-  /** Riding or waiting: an orbit camera well outside the train and the station roof (mouse turns, wheel zooms). */
+  /** Off the train: onto the platform of the station it stands at, or (respawn) back to normal. */
+  function leaveTrain(stop = null) {
+    const m = game.metro;
+    if (!m) return;
+    game.mode = 'foot'; game.metro = null;
+    rig.state.mode = m.view; rig.state.carDist = m.dist;
+    hud.setMetro(null);
+    hud.setPrompt(null);
+    if (!stop) { player.setActive(true); return; }
+    const st = stop.st, side = stop.dir;
+    const car = subway.seat(m.train).position;
+    player.setActive(true, { x: THREE.MathUtils.clamp(car.x, st.platform.x - 34, st.platform.x + 34), y: st.platform.y + 0.1, z: subway.R.z0 + side * 4.4 });
+    player.state.yaw = side > 0 ? 0 : Math.PI;                 // stepping away from the train
+    rig.state.yaw = player.state.yaw + Math.PI;
+    hud.toast(`${st.name}역에서 내렸습니다`);
+  }
+  /** Riding or looking on: an orbit camera well outside the train (mouse turns, wheel zooms). */
   function metroCamera(dt, target) {
     const st = rig.state, d = 8 + st.carDist * 1.2;
-    const pivot = target.position.clone().add(new THREE.Vector3(0, target.inCar ? 0 : 1.6, 0));
+    const pivot = target.position.clone().add(new THREE.Vector3(0, 2.2, 0));
     const dir = new THREE.Vector3(Math.sin(st.yaw) * Math.cos(st.pitch), -Math.sin(st.pitch), Math.cos(st.yaw) * Math.cos(st.pitch));
     const want = pivot.clone().addScaledVector(dir, d);
     want.y = Math.max(want.y, gen.heightAt(want.x, want.z) + 1.5);
     camera.position.lerp(want, Math.min(1, dt * 4));
     camera.lookAt(pivot);
     if (Math.abs(camera.fov - 60) > 0.01) { camera.fov = 60; camera.updateProjectionMatrix(); }
-  }
-  function exitMetro(st) {
-    const m = game.metro;
-    const foot = st.feet.reduce((a, f) => (f.distanceTo(focus) < a.distanceTo(focus) ? f : a), st.feet[0]);
-    game.mode = 'foot'; game.metro = null;
-    rig.state.carDist = m.dist;
-    player.setActive(true, { x: foot.x, y: foot.y + 0.15, z: foot.z });
-    hud.setPrompt(null);
-    hud.toast(`${st.name}역에서 내렸습니다`);
   }
   function exitVehicle() {
     cruise.set(false);
@@ -303,27 +347,22 @@ async function boot() {
         if (near && (input.pressed('KeyE') || input.pressed('KeyF'))) {
           const target = near.action();
           if (target?.phys) enterVehicle(target);
-          else if (target?.metro) boardMetro(target.metro);
+          else if (target?.platform) toPlatform(target.platform.st, target.platform.side);
+          else if (target?.street) toStreet(target.street.st, target.street.side);
+          else if (target?.train) boardMetro(target.train);
         }
       } else if (game.mode === 'metro') {
-        const m = game.metro;
-        if (!m.train) {
-          const t = subway.trainAt(m.st);
-          if (t) {
-            m.train = t;
-            // settle the camera outside the train, a little behind, on the outer side of the viaduct
-            const fx = Math.sin(t.cars[1].rotation.y), fz = Math.cos(t.cars[1].rotation.y), out = Math.sign(t.cars[1].position.z - subway.R.z0) || 1;
-            rig.state.yaw = Math.atan2(-fx * 0.55, -fz * 0.55 + out * 0.83);
-            rig.state.pitch = -0.22;
-            hud.toast(`탑승 · 다음 역은 ${subway.nextStation(t)?.name ?? ''}역입니다`); }
-          hud.setPrompt('E  나가기');
-          if (input.pressed('KeyE') || input.pressed('KeyF')) exitMetro(m.st);
-        } else {
-          const here = m.train.dwell > 0.5 ? m.train.at?.st : null;
-          hud.setPrompt(here ? `E  ${here.name}역에서 내리기` : null);
-          if (here && (input.pressed('KeyE') || input.pressed('KeyF'))) exitMetro(here);
-        }
-      } else {
+        const m = game.metro, t = m.train;
+        subway.stations.forEach((st, k) => {
+          if (k < 9 && input.pressed(`Digit${k + 1}`)) { m.dest = m.dest === st ? null : st; hud.toast(m.dest ? `${st.name}역에서 내립니다` : '내릴 역 취소'); }
+        });
+        const here = t.dwell > 0.5 ? t.at : null;
+        const fresh = here && here === m.board;                // still standing where we got on
+        hud.setPrompt(here && !fresh ? `${here.st.name}역에서 내리기` : null);
+        if (here && !fresh && (input.pressed('KeyE') || input.pressed('KeyF'))) leaveTrain(here);
+        else if (here && m.dest === here.st && t.dwell < subway.DWELL - 1.5) leaveTrain(here);   // the chosen stop: off once the doors are open
+        if (!here) m.board = null;
+            } else {
         const v = game.vehicle;
         const driving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].some((k) => input.held(k));
         if (cruise.on && driving) { cruise.set(false); hud.toast('Cruise off'); }
@@ -356,19 +395,26 @@ async function boot() {
     traffic.update(dt, focus);
     player.update(dt);
 
-    const seat = game.mode === 'metro' && game.metro.train ? subway.seat(game.metro.train) : null;
+    const seat = game.mode === 'metro' ? subway.seat(game.metro.train) : null;
+    if (seat) {   // the rider stands in the car, swaying with it; the line map shows where the train is
+      const h = player.human;
+      h.mesh.position.copy(RIDE_SPOT).applyQuaternion(seat.quaternion).add(seat.position);
+      h.mesh.rotation.set(0, seat.yaw - Math.PI / 2, 0);
+      h.animate(dt, { speed: 0 });
+      const m = game.metro, t = m.train;
+      hud.setMetro({ stations: subway.stations.map((s) => s.name), at: t.dwell > 0.5 && t.at ? subway.stations.indexOf(t.at.st) : -1,
+        next: subway.stations.indexOf(subway.nextStation(t)), dest: m.dest ? subway.stations.indexOf(m.dest) : -1 });
+    }
     const target = game.mode === 'metro'
-      ? (seat
-        ? { position: seat.position.clone().add(new THREE.Vector3(0, 2.2, 0)), yaw: seat.yaw, inCar: true, speed: seat.speed }
-        : { position: game.metro.st.platform, yaw: 0, inCar: false, speed: 0, ignore: [], groundAt })
+      ? { position: seat.position, quaternion: seat.quaternion, yaw: seat.yaw - Math.PI / 2, inCar: true, speed: seat.speed, eye: RIDE_EYE, ignore: [] }
       : game.mode === 'car'
       ? { position: game.vehicle.position, quaternion: game.vehicle.quaternion, yaw: game.vehicle.yaw, inCar: true, speed: game.vehicle.speed, ignore: [game.vehicle.phys.body.handle], groundAt,
           eye: game.vehicle.visual.eye, steer: game.vehicle.phys.steer, vel: game.vehicle.phys.body.linvel() }
       : { position: player.position, yaw: player.state.yaw, inCar: false, speed: player.state.speed, ignore: [player.body.handle], groundAt };
     focus.copy(target.position);
-    if (game.freeCam) { /* scripted camera */ } else if (game.mode === 'metro') metroCamera(dt, target);
+    if (game.freeCam) { /* scripted camera */ } else if (game.mode === 'metro' && rig.state.mode !== 'first') metroCamera(dt, target);
     else rig.update(dt, target);
-    player.human.mesh.visible = game.mode === 'foot' && rig.state.mode !== 'first';
+    player.human.mesh.visible = (game.mode === 'foot' || game.mode === 'metro') && rig.state.mode !== 'first';
     glassInside.value = game.mode === 'car' && rig.state.mode === 'first' ? 1 : 0;
     if (game.mode === 'car') {
       // the protagonist sits at the wheel, seen through the glass
@@ -463,7 +509,8 @@ async function boot() {
   });
   window.__game = {
     gen, scene, camera, renderer, physics, chunks, player, vehicles, traffic, peds, day, weather, rig, game, hud, events, subway, busStops, combat,
-    boardMetro: (k = 0) => subway && boardMetro(subway.stations[k]),
+    toPlatform: (k = 0, side = 1) => subway && toPlatform(subway.stations[k], side),
+    boardMetro: (k = 0, side = 1) => subway && boardMetro(subway.trainAt(subway.stations[k], side)),
     setHour: (h) => { day.hour = h; envDirty = true; },
     setWeather: (w) => { weather.auto = false; weather.set(w, true); envDirty = true; },
     pauseClock: (on = true) => { day.paused = on; },

@@ -6,7 +6,9 @@
 // and runs on underground, where the two tracks meet in a loop, so trains go round and round.
 //
 // Four-car trains of the green-striped stainless stock run on a timetable of their own: accelerate, cruise,
-// brake to the platform, open up for a while, go. The player can ride: walk to a station's stairs, press E.
+// brake to the platform, open up for a while, go. The player rides them: the stairs take you up to a platform,
+// E boards a train standing there, and you stand in its second car, which is fitted out inside (benches, poles,
+// straps, strip lights, a line map over each door) so the city goes by through its windows.
 import * as THREE from 'three/webgpu';
 import { attribute, vec3, float, step, texture, uv } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -20,7 +22,7 @@ const TRACK = 1.75;                          // track centre from the line's cen
 const CAR_LEN = 17.5, CARS = 4, GAP = 0.9;
 const TRAIN_LEN = CARS * CAR_LEN + (CARS - 1) * GAP;
 const PLAT_LEN = 78;
-const VMAX = 19, ACC = 1.0, DEC = 1.15, DWELL = 16;
+const VMAX = 19, ACC = 1.0, DEC = 1.15, DWELL = 12;
 const STAIR_Z = ROAD + WALK / 2;             // stairs run along the middle of the pavement
 const WEST = ['충정로', '아현', '이대', '신촌', '홍대입구'];
 const EAST = ['을지로입구', '을지로3가', '동대문역사문화공원', '신당', '왕십리', '한양대', '뚝섬', '성수'];
@@ -171,6 +173,10 @@ function station(st, R, parts, colliders) {
     colliders.push({ box: [L / 2, 0.75, 1.53], at: [xc, D + 0.3, zc] });
     colliders.push({ box: [L / 2, 0.6, 0.05], at: [xc, D + 1.65, z0 + s * 6.38] });
     colliders.push({ box: [L / 2, 1.05, 0.05], at: [xc, D + 2.1, z0 + s * 3.42] });
+    for (const e of [-1, 1]) {   // the platform's ends: a glass gate, so nobody walks off the viaduct
+      p(box(0.08, 1.25, 2.9, xc + e * L / 2, D + 1.05, zc, C.glass, glassO));
+      colliders.push({ box: [0.05, 1.0, 1.5], at: [xc + e * L / 2, D + 2.05, zc] });
+    }
   }
   // a shallow barrel roof
   const roof = new THREE.CylinderGeometry(9.5, 9.5, L + 2, 24, 1, true, -0.78, 1.56);
@@ -255,9 +261,16 @@ function nameSign(name, atmosphere) {
 // ------------------------------------------------------------------------------------------------ trains
 
 const TP = { BODY: 0, GLASS: 1, DARK: 2, STRIPE: 3, HEAD: 4, TAIL: 5, DOOR: 6, ROOF: 7, SIGN: 8 };
-function carGeometry(cab) {
+function carGeometry(cab, rider = false) {
   const g = [];
   const b = (w, h, d, x, y, z, part, r = 0.03) => g.push(rbox(w, h, d, r, part, 0, x, y + h / 2, z));
+  // the rider's car draws its side glass and doors as single outward faces: from inside they vanish, and the
+  // interior's own walls frame the view out
+  const pane = (w, h, d, x, y, z, part, r) => {
+    if (!rider) return b(w, h, d, x, y, z, part, r);
+    const s = Math.sign(x), q = new THREE.PlaneGeometry(d, h).rotateY(s * Math.PI / 2).translate(x + s * w / 2, y + h / 2, z);
+    g.push(tag(q, part));
+  };
   const H = CAR_LEN / 2;
   b(3.12, 2.75, CAR_LEN, 0, 0.95, 0, TP.BODY, 0.28);
   b(2.6, 0.2, CAR_LEN - 0.8, 0, 3.6, 0, TP.ROOF, 0.08);
@@ -274,11 +287,11 @@ function carGeometry(cab) {
   const doors = [-6.6, -2.2, 2.2, 6.6];
   for (const s of [1, -1]) {
     const X = s * 1.565;
-    for (const zc of [-4.4, 0, 4.4]) b(0.04, 1.05, 2.9, X, 2.0, zc, TP.GLASS, 0.01);
-    for (const zc of [-8.0, 8.0]) if (!(cab && zc > 0)) b(0.04, 1.05, 0.8, X, 2.0, zc, TP.GLASS, 0.01);
+    for (const zc of [-4.4, 0, 4.4]) pane(0.04, 1.05, 2.9, X, 2.0, zc, TP.GLASS, 0.01);
+    for (const zc of [-8.0, 8.0]) if (!(cab && zc > 0)) pane(0.04, 1.05, 0.8, X, 2.0, zc, TP.GLASS, 0.01);
     for (const zc of doors) {
-      b(0.05, 2.15, 1.36, X, 1.0, zc, TP.DOOR, 0.01);
-      for (const dz of [-0.33, 0.33]) b(0.06, 0.95, 0.42, X * 1.004, 2.05, zc + dz, TP.GLASS, 0.01);
+      pane(0.05, 2.15, 1.36, X, 1.0, zc, TP.DOOR, 0.01);
+      for (const dz of [-0.33, 0.33]) pane(0.06, 0.95, 0.42, X * 1.004, 2.05, zc + dz, TP.GLASS, 0.01);
       b(0.07, 2.15, 0.03, X * 1.006, 1.0, zc, TP.DARK, 0.005);
     }
     b(0.05, 0.2, CAR_LEN - 0.6, s * 1.575, 1.72, 0, TP.STRIPE, 0.01);
@@ -299,6 +312,69 @@ function carGeometry(cab) {
   return mergeGeometries(g);
 }
 const rboxTag = (geom, part) => tag(geom, part);
+
+/**
+ * The inside of a car, in its own frame (floor at y 1.1, +z forward): long benches between the doors, poles and
+ * a rail of straps, strip lights in the ceiling, a green line map over each door, and walls that leave the
+ * windows and the doors' glass open. The body is drawn from outside only, so from in here those openings are
+ * the view out.
+ */
+function interiorGeometry() {
+  const g = [], p = (x) => g.push(x);
+  const Y0 = 1.1, W = 1.47, H = CAR_LEN / 2 - 0.3, TOP = 3.42;
+  const wall = 0xe4e2da, seat = 0x2f5f9e, prio = 0xc9562c, metal = { rough: 0.3, metal: 0.9 };
+  const doors = [-6.6, -2.2, 2.2, 6.6], wins = [[-4.4, 2.9], [0, 2.9], [4.4, 2.9], [-8.0, 0.8], [8.0, 0.8]];
+  /** the parts of [-H, H] outside the holes [centre, width] */
+  const solid = (holes) => {
+    const cuts = holes.map(([c, w]) => [c - w / 2, c + w / 2]).sort((a, b) => a[0] - b[0]);
+    const out = [];
+    let z = -H;
+    for (const [a, b] of cuts) { if (a > z + 0.01) out.push([z, Math.min(a, H)]); z = Math.max(z, b); }
+    if (z < H - 0.01) out.push([z, H]);
+    return out;
+  };
+  const doorHoles = doors.map((d) => [d, 1.4]);
+  p(box(2 * W, 0.05, 2 * H, 0, Y0 - 0.05, 0, 0x7a8188, { rough: 0.7 }));
+  p(box(2 * W, 0.05, 2 * H, 0, TOP, 0, 0xeeefec, { rough: 0.5 }));
+  for (const x of [-0.6, 0.6]) p(box(0.16, 0.03, 2 * H - 0.8, x, TOP - 0.03, 0, 0xfffcf0, { glow: 1.6 }));
+  for (const s of [1, -1]) {
+    const X = s * W;
+    for (const [a, b] of solid(doorHoles)) p(box(0.04, 0.92, b - a, X, Y0, (a + b) / 2, wall));
+    for (const [a, b] of solid([...doorHoles, ...wins])) p(box(0.04, 1.06, b - a, X, Y0 + 0.92, (a + b) / 2, wall));
+    p(box(0.04, TOP - 3.06, 2 * H, X, 3.06, 0, wall));
+    for (const d of doors) {
+      p(box(0.03, 0.95, 1.36, X - s * 0.01, Y0, d, 0xb9bdc0, metal));             // door leaves below their glass
+      for (const dz of [-0.6, 0, 0.6]) p(box(0.03, 1.0, dz ? 0.16 : 0.24, X - s * 0.01, Y0 + 0.95, d + dz, 0xb9bdc0, metal));
+      p(box(0.02, 0.12, 1.1, X - s * 0.04, 3.1, d, GREEN, { glow: 0.8 }));        // the line map over the door
+    }
+    // benches between the doors, priority seats in orange at the ends
+    for (const [a, b] of solid(doors.map((d) => [d, 2.9]))) {
+      const len = b - a - 0.1, zc = (a + b) / 2, col = Math.abs(zc) > 7 ? prio : seat;
+      p(box(0.42, 0.38, len, X - s * 0.24, Y0, zc, 0x9aa0a6, metal));
+      p(box(0.5, 0.1, len, X - s * 0.27, Y0 + 0.38, zc, col, { rough: 0.9 }));
+      p(box(0.1, 0.52, len, X - s * 0.07, Y0 + 0.5, zc, col, { rough: 0.9 }));
+      for (const z of [a + 0.08, b - 0.08]) p(box(0.05, 0.9, 0.05, X - s * 0.5, Y0, z, 0xc4c8cc, metal));   // armrest posts
+    }
+    // poles by the doors, the rail above the benches and its straps
+    for (const d of doors) for (const dz of [-0.85, 0.85]) p(cyl(0.025, 0.025, TOP - Y0, X - s * 0.62, Y0, d + dz, 0xc4c8cc, metal, 8));
+    p(box(0.04, 0.04, 2 * H - 0.4, X - s * 0.62, 2.95, 0, 0xc4c8cc, metal));
+    for (let z = -H + 0.5; z < H - 0.4; z += 0.62) {
+      if (doors.some((d) => Math.abs(z - d) < 0.5)) continue;
+      p(box(0.02, 0.2, 0.02, X - s * 0.62, 2.75, z, 0x3a3d40));
+      p(box(0.03, 0.03, 0.13, X - s * 0.62, 2.72, z, 0xf2f0ea, { rough: 0.5 }));
+    }
+    // adverts along the top of the walls, between the doors
+    for (const [a, b] of solid(doorHoles)) {
+      for (let z = a + 0.5; z < b - 0.5; z += 1.1) p(box(0.02, 0.28, 0.9, X - s * 0.03, 3.1, z, [0xf2c94c, 0x5aa9e6, 0xe0607e, 0x7fc8a9][Math.abs(Math.round(z * 3)) % 4], { glow: 0.25 }));
+    }
+  }
+  for (const e of [-1, 1]) {   // end walls, the gangway door in each
+    p(box(2 * W, TOP - Y0, 0.05, 0, Y0, e * H, wall));
+    p(box(0.9, 2.0, 0.06, 0, Y0, e * (H - 0.02), 0x6d747a, metal));
+    p(box(0.5, 0.6, 0.07, 0, Y0 + 1.2, e * (H - 0.03), 0x9fbac6, { rough: 0.1, metal: 0.3 }));
+  }
+  return mergeGeometries(g);
+}
 
 function trainMaterial(atmosphere) {
   const u = atmosphere.uniforms;
@@ -384,7 +460,7 @@ export function createSubway({ scene, physics, gen, atmosphere }) {
   // trains: a loop coordinate u over both tracks (east on +z, back west on -z)
   const Lp = R.len, LOOP = Lp * 2;
   const trainMat = trainMaterial(atmosphere);
-  const cabGeo = carGeometry(true), midGeo = carGeometry(false);
+  const cabGeo = carGeometry(true), midGeo = carGeometry(false), riderGeo = carGeometry(false, true);
   const stops = [];
   for (const st of stations) {
     stops.push({ st, u: st.x + TRAIN_LEN / 2 - R.xW, dir: 1 });
@@ -392,16 +468,18 @@ export function createSubway({ scene, physics, gen, atmosphere }) {
   }
   stops.sort((a, b) => a.u - b.u);
   const trains = [];
-  const N = Math.max(2, Math.min(6, Math.round(LOOP / 1400)));
+  const N = Math.max(4, Math.min(12, Math.round(LOOP / 550)));   // a train every 40-50 s at each platform
+  const inside = interiorGeometry();
   for (let k = 0; k < N; k++) {
     const g = new THREE.Group();
     g.name = 'subway-train';
     const cars = [];
     for (let c = 0; c < CARS; c++) {
-      const m = new THREE.Mesh(c === 0 || c === CARS - 1 ? cabGeo : midGeo, trainMat);
+      const m = new THREE.Mesh(c === 0 || c === CARS - 1 ? cabGeo : c === 1 ? riderGeo : midGeo, trainMat);
       m.castShadow = true;
       m.rotation.order = 'YXZ';
       if (c === CARS - 1) m.userData.flip = true;
+      if (c === 1) { const room = new THREE.Mesh(inside, mat); room.name = 'subway-interior'; room.receiveShadow = true; m.add(room); }
       g.add(m);
       cars.push(m);
     }
@@ -424,7 +502,7 @@ export function createSubway({ scene, physics, gen, atmosphere }) {
   const nextStop = (t) => {
     let best = null, bd = Infinity;
     for (const s of stops) {
-      if (s === t.served) continue;
+      if (s === t.served || (t.dwell > 0 && s === t.at)) continue;   // standing at a stop, the next one is the one after
       const d = wrapU(s.u - t.u);
       if (d < bd) { bd = d; best = s; }
     }
@@ -460,15 +538,15 @@ export function createSubway({ scene, physics, gen, atmosphere }) {
   }
 
   return {
-    stations, trains, R, mesh,
+    stations, trains, R, mesh, DWELL,
     update,
     /** events since the last call: arrivals and departures */
     drain() { return events.splice(0); },
-    /** the train standing at `st` (either platform), or null */
-    trainAt(st) { return trains.find((t) => t.dwell > 0.5 && t.at?.st === st) ?? null; },
+    /** the train standing at `st` with its doors open (on the platform on side `dir`, or either), or null */
+    trainAt(st, dir = null) { return trains.find((t) => t.dwell > 0.5 && t.at?.st === st && (dir == null || t.at.dir === dir)) ?? null; },
     /** the next stop a train is heading for */
     nextStation(t) { return nextStop(t).stop?.st ?? null; },
-    /** the second car of a train: where a rider sits */
+    /** the second car of a train, where the rider stands: its pose (the car's own frame has +z forward) */
     seat(t) { const m = t.cars[1]; return { position: m.position, quaternion: m.quaternion, yaw: m.rotation.y, speed: t.v }; },
     /** Is the kerb at (i, j, d) under a station's stairs? Bus stops keep away. */
     blocksStop(i, j, d) { return j === row.j && (d === 0 || d === 2); },
