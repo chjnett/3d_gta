@@ -60,8 +60,9 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
   const filter = (c) => c.handle !== collider.handle && !(c.collisionGroups() >>> 16 & GROUP.PLAYER);
 
   const input = { throttle: 0, brake: 0, steer: 0, handbrake: 0 };
-  let steer = 0;
+  let steer = 0, prevSpeed = 0, load = 0, hp = 100, hitCd = 0, primed = false;
   const v = { x: 0, y: 0, z: 0 };
+  let api = null;   // the returned object (its onImpact is set by the owner)
 
   function step(dt) {
     const lin = body.linvel();
@@ -70,10 +71,26 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
     const fx = 2 * (rot.x * rot.z + rot.w * rot.y), fz = 1 - 2 * (rot.x * rot.x + rot.y * rot.y);
     const speed = lin.x * fx + lin.z * fz;          // signed forward speed
     const abs = Math.abs(speed);
+    // a crash: the velocity jumped more in one step than tyres or brakes can do (only a collision does that)
+    hitCd -= dt;
+    const jolt = primed ? Math.hypot(lin.x - v.x, (lin.y - v.y) * 0.5, lin.z - v.z) : 0;   // landings count half
+    primed = true;
+    if (jolt > 2.6 && hitCd <= 0) {
+      hitCd = 0.25;
+      const hit = jolt - 2.6;
+      hp = Math.max(0, hp - hit * (spec.armor ?? 5));
+      api.onImpact?.(hit, jolt);
+      impactListener?.(api, hit, jolt);
+    }
+    // weight transfer: braking loads the front tyres, accelerating the rear (grip follows the load)
+    const accel = (speed - prevSpeed) / Math.max(dt, 1e-3);
+    prevSpeed = speed;
+    load += (clamp(-accel / 9.81, -0.6, 0.6) - load) * Math.min(1, dt * 6);
     // throttle drives, brake brakes when rolling forward and reverses when (nearly) stopped
     let engine = 0, brake = 0;
     if (input.throttle > 0) {
       if (speed < -1) brake = spec.brake * input.throttle; else engine = spec.engine * input.throttle * (1 - Math.min(1, Math.max(0, speed / spec.top)) ** 2);
+      engine *= hp <= 0 ? 0 : 0.35 + 0.65 * (hp / 100);         // a wrecked engine loses power, then dies
     }
     if (input.brake > 0) {
       if (speed > 1) brake = Math.max(brake, spec.brake * input.brake); else engine = -spec.engine * 0.45 * input.brake * (speed > -12 ? 1 : 0);
@@ -81,13 +98,16 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
     if (!input.throttle && !input.brake) brake = 4;                 // engine braking / rolling resistance
     const maxSteer = spec.steer / (1 + abs / 14);
     steer += (input.steer * maxSteer - steer) * Math.min(1, dt * 9);
+    // power oversteer: hard throttle while turning at moderate speed lets the tail step out
+    const powerSlide = !spec.moto && input.throttle > 0.8 && abs > 6 && abs < 30 && Math.abs(input.steer) > 0.35 ? 0.72 : 1;
     for (let i = 0; i < 4; i++) {
       const rear = i >= 2;
+      const grip = spec.grip * (spec.moto ? 1 : rear ? 1 - load * 0.35 : 1 + load * 0.35);
       ctrl.setWheelEngineForce(i, rear ? engine * 0.5 : 0);
       ctrl.setWheelSteering(i, rear ? 0 : steer);
       ctrl.setWheelBrake(i, rear && input.handbrake ? spec.brake * 1.5 : brake * (rear ? 0.6 : 1));
-      ctrl.setWheelFrictionSlip(i, rear && input.handbrake ? spec.grip * 0.45 : spec.grip);
-      ctrl.setWheelSideFrictionStiffness(i, rear && input.handbrake ? 0.45 : 1.0);
+      ctrl.setWheelFrictionSlip(i, rear && input.handbrake ? grip * 0.45 : grip);
+      ctrl.setWheelSideFrictionStiffness(i, rear && input.handbrake ? 0.45 : rear ? powerSlide : 1.0);
     }
     ctrl.updateVehicle(dt, undefined, undefined, filter);
     // aero drag and downforce
@@ -115,8 +135,14 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
     return { speed, grounded };
   }
 
-  return {
+  api = {
+    onImpact: null,
     body, collider, ctrl, spec, input, mount,
+    /** Body condition 0..100: crashes take it down; under 35 the engine smokes, at 0 it is dead. */
+    get hp() { return hp; },
+    repair() { hp = 100; },
+    /** -0.6..0.6: positive while braking (weight forward), negative while accelerating. */
+    get load() { return load; },
     get steer() { return steer; },
     step,
     speed() {
@@ -131,10 +157,17 @@ export function createVehiclePhysics(physics, spec, { x, y, z, yaw = 0 }) {
       body.setRotation({ x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, true);
       body.setLinvel({ x: 0, y: 0, z: 0 }, true);
       body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+      primed = false;
     },
     dispose() {
       world.removeVehicleController(ctrl);
       world.removeRigidBody(body);
     },
   };
+  return api;
 }
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+let impactListener = null;
+/** One listener for every vehicle's crashes: (vehicle physics, hit strength, jolt in m/s). */
+export function onVehicleImpact(fn) { impactListener = fn; }

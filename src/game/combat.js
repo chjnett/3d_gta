@@ -6,6 +6,7 @@ import * as THREE from 'three/webgpu';
 import { events } from '../core/events.js';
 import { createWanted, CRIME } from './wanted.js';
 import { createPolice } from './police.js';
+import { onVehicleImpact } from '../vehicles/vehiclePhysics.js';
 import { createGunFx, createPistolMesh, muzzleOf, aimPose, rayVsPerson } from './gunfx.js';
 
 const CLIP = 12, RESERVE = 84, DAMAGE = 34, RANGE = 220;
@@ -20,7 +21,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
 
   const st = {
     health: 100, clip: CLIP, reserve: RESERVE, reload: 0, fireCd: 0, drawn: 0, aim: 0, hurtT: 99,
-    phase: 'play', phaseT: 0, bust: 0, kills: 0, lastStars: 0, crimeCd: {},
+    phase: 'play', phaseT: 0, bust: 0, kills: 0, lastStars: 0, crimeCd: {}, recoil: 0, recoilT: 0,
   };
   const test = { aim: false, fire: 0 };
   const fallQ = new THREE.Quaternion(), xAxis = new THREE.Vector3(1, 0, 0);
@@ -35,6 +36,17 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
   }
   events.on('ped:knocked', (e) => { if (e?.byPlayer) crime('pedKnocked'); });
   events.on('traffic:wreck', () => crime('wreck'));
+  // crashes: a hard hit in the player's car hurts the driver and shakes the camera
+  let lastCar = null, smokeT = 0;
+  onVehicleImpact((phys, hit) => {
+    const v = game.mode === 'car' ? game.vehicle : null;
+    if (!v || v.phys !== phys) return;
+    rig.shake(Math.min(0.6, 0.05 + hit * 0.04));
+    audio.crash?.(Math.min(30, hit * 2.5));
+    if (hit > 7) damage((hit - 7) * 2.2);
+    if (phys.hp <= 0 && !st.engineDead) { st.engineDead = true; hud.toast('엔진이 멈췄습니다 — 내려서 다른 차를 구하세요'); }
+    else if (phys.hp < 35 && !st.smokeWarned) { st.smokeWarned = true; hud.toast('차가 심하게 부서졌습니다'); }
+  });
 
   function damage(dmg) {
     if (st.phase !== 'play') return;
@@ -63,6 +75,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     if (kind === 'busted') { st.clip = CLIP; st.reserve = Math.min(st.reserve, 36); }   // they kept most of your ammo
     else { st.clip = CLIP; st.reserve = RESERVE; }
     st.phase = 'play';
+    lastCar?.phys.repair?.(); st.engineDead = false; st.smokeWarned = false;   // the garage fixed it
     game.timeScale = 1;
     input.enabled = true;
     hud.banner?.(null);
@@ -99,7 +112,8 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     fx.flash(muzzle);
     fx.tracer(muzzle, end);
     audio.gunshot?.(0);
-    rig.state.pitch += 0.012;
+    rig.state.pitch += 0.012;   // the muzzle climbs, then settles back (see update)
+    st.recoil += 0.012; st.recoilT = 0;
     rig.shake(0.02);
     events.emit('weapon:fire', { from: muzzle.clone(), to: end.clone(), hit: hitKind });
     if (hitKind === 'officer') {
@@ -144,6 +158,12 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
         if (input.pressed('KeyR')) startReload();
         st.aim += ((aiming || st.drawn > 3.4 ? 1 : 0) - st.aim) * Math.min(1, dt * 14);
       } else st.aim = 0;
+      // recoil recovery: after a beat the camera eases back down by what the shots kicked it up
+      st.recoilT += dt;
+      if (st.recoil > 0 && st.recoilT > 0.06) {
+        const back = Math.min(st.recoil, st.recoil * dt * 9 + dt * 0.01);
+        rig.state.pitch -= back; st.recoil -= back;
+      }
       st.fireCd -= dt;
       st.drawn = Math.max(0, st.drawn - dt);
       if (st.reload > 0 && (st.reload -= dt) <= 0) {
@@ -161,7 +181,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
         stars: wanted.stars, feet: inCar ? v.position : focus, inCar: !!inCar, carPos: inCar ? v.position : null,
         vel: { x: lv.x, z: lv.z }, speed: inCar ? v.speed : player.state.speed,
         ignore: [player.body.handle, ...(inCar ? [v.phys.body.handle] : [])],
-        camDir: camera.getWorldDirection(new THREE.Vector3()), search: wanted.searching ? wanted.state.lastSeen : null, armed: game.mode === 'foot' && (st.drawn > 0 || st.aim > 0.1), busy: st.phase !== 'play' || game.mode === 'metro',
+        camDir: camera.getWorldDirection(new THREE.Vector3()), search: wanted.searching ? wanted.state.lastSeen : null, armed: game.mode === 'foot' && (st.drawn > 0 || st.aim > 0.1), firing: st.drawn > 2.5, busy: st.phase !== 'play' || game.mode === 'metro',
       });
       for (const c of out.crimes) crime(c.type, c.at);
       for (const s of out.shots) damage(s.dmg);
@@ -179,6 +199,18 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     animate(dt) {
       police.sync(dt);
       fx.update(dt);
+      // smoke from a badly damaged engine (the player's car and wrecked cruisers)
+      if (game.mode === 'car' && game.vehicle?.phys) lastCar = game.vehicle;
+      if ((smokeT -= dt) <= 0) {
+        smokeT = 0.12;
+        const smoke = (phys, root) => {
+          if (!phys || phys.hp >= 35 || !root) return;
+          const fwd = from.set(0, 0, 1).applyQuaternion(root.quaternion);
+          fx.impact(origin.copy(root.position).addScaledVector(fwd, 1.5).addScaledVector(up, 0.95), false);
+        };
+        if (lastCar?.root) smoke(lastCar.phys, lastCar.root);
+        for (const c of police.cars) smoke(c.phys, c.root);
+      }
       const onFoot = game.mode === 'foot';
       gun.visible = onFoot && (st.drawn > 0 || st.aim > 0.05 || st.reload > 0);
       const h = player.human;

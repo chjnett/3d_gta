@@ -1,6 +1,7 @@
 // Cars the player can take: parked cars stream in with their chunks (one static mesh and a box collider each),
 // and become real Rapier vehicles the moment the player gets in. Cars the player has driven stay in the world.
 import * as THREE from 'three/webgpu';
+import { glbCarReady, createGlbParked, setParkedLod } from '../vehicles/glbCars.js';
 import { uniform } from 'three/tsl';
 import { carGeometry, carMaterial, createCarVisual } from '../vehicles/carModel.js';
 import { createVehiclePhysics, CAR_SPECS, MOTO_RIDE_SPECS } from '../vehicles/vehiclePhysics.js';
@@ -137,8 +138,10 @@ export function createVehicleSystem({ scene, physics, atmosphere, interactions }
         list.push(car);
         continue;
       }
-      const mesh = new THREE.Mesh(carGeometry(car.model, { withWheels: true, lod: 1 }).body, carMaterial(car.color, atmosphere));
-      car.lod = 1;
+      const glb = glbCarReady(car.model);
+      const mesh = glb ? createGlbParked(car.model, car.color, atmosphere) : new THREE.Mesh(carGeometry(car.model, { withWheels: true, lod: 1 }).body, carMaterial(car.color, atmosphere));
+      car.glb = glb;
+      car.lod = glb ? 0 : 1;
       mesh.position.set(car.x, car.y + 0.02, car.z);
       mesh.rotation.y = car.yaw;
       mesh.castShadow = true;
@@ -209,6 +212,7 @@ export function createVehicleSystem({ scene, physics, atmosphere, interactions }
           continue;
         }
         const lod = focus && car.pos.distanceToSquared(focus) < 55 * 55 ? 0 : 1;
+        if (car.glb) { const near = focus && car.pos.distanceToSquared(focus) < 45 * 45 ? 0 : 1; if (near !== car.lod) { car.lod = near; setParkedLod(car.mesh, near, near === 0); } continue; }
         if (lod !== car.lod) { car.lod = lod; car.mesh.geometry = carGeometry(car.model, { withWheels: true, lod }).body; }
         car.mesh.castShadow = lod === 0 || car.chunk.ring === 0;
       }

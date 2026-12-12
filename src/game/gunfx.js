@@ -71,21 +71,49 @@ export function createGunFx(scene) {
   };
 }
 
-let gunMaterial = null;
-/** A small black pistol, parented to a hand bone; the barrel points down the bone (along the hanging arm). */
-export function createPistolMesh() {
-  gunMaterial ??= new THREE.MeshStandardNodeMaterial({ color: 0x18191b, roughness: 0.45, metalness: 0.7 });
+let gunMaterials = null;
+const mats = () => (gunMaterials ??= {
+  dark: new THREE.MeshStandardNodeMaterial({ color: 0x18191b, roughness: 0.45, metalness: 0.7 }),
+  grip: new THREE.MeshStandardNodeMaterial({ color: 0x232220, roughness: 0.85, metalness: 0.1 }),
+  wood: new THREE.MeshStandardNodeMaterial({ color: 0x5a3a22, roughness: 0.6, metalness: 0.05 }),
+  steel: new THREE.MeshStandardNodeMaterial({ color: 0x3a3d42, roughness: 0.3, metalness: 0.9 }),
+});
+// Hand-held guns for a hand bone: the barrel points down the bone (-Y, along the hanging arm), +Z is the top.
+// Parts: [box|cyl, size, position, material, rotation x]; the barrel tip is userData.muzzle.
+const GUNS = {
+  pistol: { muzzle: [0, -0.23, 0.035], parts: [
+    ['box', [0.032, 0.19, 0.045], [0, -0.13, 0.035], 'dark'], ['box', [0.03, 0.05, 0.1], [0, -0.06, -0.01], 'grip', -0.25],
+    ['cyl', [0.007, 0.02], [0, -0.228, 0.035], 'steel']] },
+  shotgun: { muzzle: [0, -0.62, 0.05], parts: [
+    ['cyl', [0.017, 0.62], [0, -0.31, 0.055], 'steel'], ['cyl', [0.015, 0.42], [0, -0.3, 0.02], 'dark'],
+    ['box', [0.05, 0.18, 0.07], [0, -0.06, 0.035], 'dark'], ['box', [0.05, 0.14, 0.05], [0, -0.34, 0.02], 'wood'],
+    ['box', [0.032, 0.05, 0.1], [0, 0, -0.02], 'wood', -0.3], ['box', [0.045, 0.24, 0.07], [0, 0.17, 0], 'wood', 0.12]] },
+  rifle: { muzzle: [0, -0.6, 0.05], parts: [
+    ['cyl', [0.011, 0.3], [0, -0.45, 0.05], 'steel'], ['box', [0.05, 0.22, 0.06], [0, -0.24, 0.05], 'dark'],
+    ['box', [0.045, 0.2, 0.08], [0, -0.03, 0.04], 'dark'], ['box', [0.03, 0.18, 0.025], [0, -0.1, 0.095], 'steel'],
+    ['box', [0.03, 0.05, 0.12], [0, 0, -0.03], 'grip', -0.25], ['box', [0.034, 0.05, 0.15], [0, -0.1, -0.05], 'dark', 0.18],
+    ['box', [0.04, 0.2, 0.07], [0, 0.18, 0.03], 'grip']] },
+};
+const gunGeo = new Map();
+/** A gun ('pistol', 'shotgun', 'rifle') for a hand bone. */
+export function createWeaponMesh(kind = 'pistol') {
+  const def = GUNS[kind] ?? GUNS.pistol, M = mats();
   const g = new THREE.Group();
-  g.name = 'pistol';
-  const slide = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.19, 0.045), gunMaterial);
-  slide.position.set(0, -0.13, 0.035);
-  const grip = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.1), gunMaterial);
-  grip.position.set(0, -0.06, -0.01);
-  grip.rotation.x = -0.25;
-  for (const m of [slide, grip]) { m.castShadow = true; g.add(m); }
-  g.userData.muzzle = new THREE.Vector3(0, -0.23, 0.035);
+  g.name = kind;
+  def.parts.forEach(([shape, size, pos, mat, rx = 0], i) => {
+    const key = `${kind}${i}`;
+    if (!gunGeo.has(key)) gunGeo.set(key, shape === 'box' ? new THREE.BoxGeometry(...size) : new THREE.CylinderGeometry(size[0], size[0], size[1], 10));
+    const m = new THREE.Mesh(gunGeo.get(key), M[mat]);
+    m.position.set(...pos);
+    m.rotation.x = rx;
+    m.castShadow = true;
+    g.add(m);
+  });
+  g.userData.muzzle = new THREE.Vector3(...def.muzzle);
   return g;
 }
+/** A small black pistol, parented to a hand bone; the barrel points down the bone (along the hanging arm). */
+export const createPistolMesh = () => createWeaponMesh('pistol');
 /** The world position of a pistol's muzzle. */
 export const muzzleOf = (gun, out = new THREE.Vector3()) => out.copy(gun.userData.muzzle).applyMatrix4(gun.matrixWorld);
 

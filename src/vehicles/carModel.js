@@ -20,6 +20,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { CAR_SPECS } from './vehiclePhysics.js';
 import { CAR_COLORS, POLICE_COLOR } from '../world/gen.js';
 import { lin } from '../lib/core.js';
+import { glbCarReady, createGlbCarVisual } from './glbCars.js';
 
 export const PART = { PAINT: 0, GLASS: 1, TRIM: 2, CHROME: 3, HEAD: 4, TAIL: 5, SIGN: 6, PLATE: 7, RUBBER: 8, INTERIOR: 9, AMBER: 10, GAUGE: 11, SIREN: 12 };
 
@@ -678,7 +679,9 @@ export function glassMaterial(atmosphere) {
  * A visual car: { group, wheels[], setLod(l) } with the body and four wheels (wheel i matches the physics wheel i).
  * `interior: true` (the player's cars) gives see-through glass, a cockpit and a steering wheel that turns.
  */
-export function createCarVisual(model, colorIndex, atmosphere, { brake = null, interior = false } = {}) {
+export function createCarVisual(model, colorIndex, atmosphere, { brake = null, interior = false, siren } = {}) {
+  // the Blender-modelled car, when its glb is loaded (src/vehicles/glbCars.js)
+  if (glbCarReady(model)) return createGlbCarVisual(model, colorIndex, atmosphere, { brake, interior, siren });
   const spec = CAR_SPECS[model];
   const near = carGeometry(model), far = carGeometry(model, { lod: 1 });
   const material = carMaterial(colorIndex, atmosphere, brake, interior ? { side: THREE.DoubleSide } : undefined);

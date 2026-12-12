@@ -24,6 +24,7 @@ import { createPropKit, signals } from './render/props.js';
 import { createOcean } from './render/ocean.js';
 import { loadHeroModel } from './characters/human.js';
 import { loadSportsCar } from './vehicles/sportsCar.js';
+import { loadGlbCars } from './vehicles/glbCars.js';
 import { createLandmarks } from './render/landmarks.js';
 import { createSubway } from './render/subway.js';
 import { createBusStops } from './render/busStops.js';
@@ -64,6 +65,8 @@ window.__worldTaste = { ready, cameras: [] };
 
 async function boot() {
   const started = performance.now();
+  // the Blender cars load in the background and are awaited before the first chunk brings parked cars
+  const glbCars = params.has('proccars') ? Promise.resolve(0) : loadGlbCars();
   await loader.stage('light');
   const renderer = await createRenderer();
   const canvas = renderer.domElement;
@@ -127,6 +130,7 @@ async function boot() {
   spawn.y = gen.heightAt(spawn.x, spawn.z);
 
   const interactions = new Interactions();
+  await glbCars;
   const vehicles = createVehicleSystem({ scene, physics, atmosphere, interactions });
   const chunks = new ChunkManager({
     scene, gen, pool, physics, groundMaterial, buildingMaterial, propKit, radius: Number(params.get('radius') || 4),
@@ -471,6 +475,9 @@ async function boot() {
     drive: (inp) => { game.scripted = inp ? { throttle: 0, brake: 0, steer: 0, handbrake: 0, ...inp } : null; },
     stats: () => ({ ...window.__worldTaste.stats(), chunks: chunks.chunks.size, loadedRing: chunks.loadedRing, traffic: traffic.agents.length, peds: peds.peds.length, mode: game.mode, hour: day.hour, weather: weather.name, pos: focus.toArray().map((v) => +v.toFixed(1)) }),
     step: (n = 1, dt = 1 / 60) => { for (let k = 0; k < n; k++) step(dt); },
+    /** Video capture: stop the real-time loop, then advance and draw one fixed-length frame per call. */
+    pauseLoop: (on = true) => { renderer.setAnimationLoop(on ? null : loop); last = performance.now(); },
+    frame: (dt = 1 / 30) => { step(dt); lighting.beforeRender(); post.render(); },
   };
 
   if (START_IN_CAR) {

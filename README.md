@@ -141,6 +141,79 @@ wheels. It drives on the same Rapier vehicle as the other cars. Use `?car=N` to 
 /Applications/Blender.app/Contents/MacOS/Blender -b tools/blender/car.blend -P tools/blender/car_render.py -- /tmp/car   # studio renders
 ```
 
+## Every other car (Blender)
+
+Traffic, parked cars and the police all use Blender models now. Each car type has its own script, and each was
+built by a separate agent working from one shared brief. The cars are original designs with no badges.
+
+| Model | Script | Triangles |
+|---|---|---|
+| 0 sedan | `tools/blender/sedan.py` | 19.9k |
+| 1 coupe | `tools/blender/coupe.py` | 22.7k |
+| 2 SUV | `tools/blender/suv.py` | 24.4k |
+| 3 taxi (roof sign glows at night) | `tools/blender/taxi.py` | 24.0k |
+| 4 hatchback | `tools/blender/hatchback.py` | 21.8k |
+| 5 pickup | `tools/blender/pickup.py` | 28.9k |
+| 6 supercar | `tools/blender/supercar.py` | 78.7k |
+| 7 van | `tools/blender/van.py` | 23.9k |
+| 8 police (black and white, flashing light bar) | `tools/blender/police.py` | 28.9k |
+
+They share the sports car's layout:
+- metres, front toward -Y
+- `wheel_lf/rf/lr/rr` with their origins on the axles at the physics wheel positions (`CAR_SPECS`)
+- `door_dside_f` and `door_pside_f` with their origins on the hinges, and a `steeringw` steering wheel
+- named materials (`paint`, `glass`, `lamp_white`, `lamp_red`, `siren_red`, and so on)
+
+`tools/blender/car_lod.py` decimates each model to about 12% of its triangles and saves it as `<name>_lod.glb`.
+
+`src/vehicles/glbCars.js` loads both versions of each car into `public/models/cars/`. To keep draw calls down, it
+merges every opaque material into one mesh. Each vertex carries its material's colour, roughness, metalness and
+kind, so one shader per paint colour draws the paint, the lamps (lit at night, brighter when braking), the sirens
+and the chrome. Cars beyond 45 to 70 m switch to the low-detail model.
+
+`?proccars` brings back the older procedural cars.
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/blender/sedan.py   # see each script's header for its arguments
+/Applications/Blender.app/Contents/MacOS/Blender -b tools/blender/sedan.blend -P tools/blender/car_lod.py -- "$PWD/src/public/models/cars/sedan_lod.glb" 0.12
+```
+
+## Police and crashes
+
+**Officers**
+- **Guns:** pistols at one or two stars. From three stars, one officer in each car carries a shotgun; from four,
+  officers carry rifles that fire three-round bursts.
+- **Ammo:** each gun has its own magazine and reload time.
+- **Cover:** while reloading, or when badly hurt, an officer ducks down behind their cruiser on the side away from
+  you, then leans out to fire.
+- **Movement:** in a firefight the two officers of a car circle round you in opposite directions. When shot they
+  stagger, and a badly hurt officer limps.
+- **Arrest:** they won't arrest you while you are shooting back.
+
+**Roadblocks:** from three stars, if you flee by car, two cruisers park across the road at a junction ahead of you
+and their crews wait behind them.
+
+**Car physics** (`src/vehicles/vehiclePhysics.js`)
+- **Weight transfer:** braking moves grip to the front tyres and accelerating moves it to the rear.
+- **Power oversteer:** full throttle in a turn lets the tail slide out.
+- **Crashes:** a crash is any sudden change in velocity bigger than tyres or brakes can make. It damages the car,
+  and a hard one hurts the driver too.
+  - A damaged car loses engine power and smokes below 35%. At 0% the engine dies.
+  - Police cars are wrecked the same way, and their crews get out.
+
+## Demo video
+
+[docs/demo.mp4](docs/demo.mp4) shows the red Blender sports car driving itself on cruise through Seoul at golden
+hour. It switches from the chase camera to the in-car view partway through. To record it again, with the dev
+server running and ffmpeg installed:
+
+```bash
+node tools/record-demo.mjs docs/demo.mp4 30
+```
+
+The script stops the game's real-time loop and advances it exactly one frame (1/30 s) per screenshot, so the
+video is smooth even when the browser renders slowly.
+
 ## Extending it
 
 The systems talk through `events` and `interactions`, so new gameplay can sit beside the existing code instead of

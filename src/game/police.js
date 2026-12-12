@@ -10,7 +10,8 @@ import { createCarVisual } from '../vehicles/carModel.js';
 import { createVehiclePhysics, CAR_SPECS } from '../vehicles/vehiclePhysics.js';
 import { GROUP, groups } from '../physics/physics.js';
 import { BLOCK, LANE, POLICE_COLOR } from '../world/gen.js';
-import { createPistolMesh, muzzleOf, aimPose } from './gunfx.js';
+import { createWeaponMesh, muzzleOf, aimPose } from './gunfx.js';
+import { events } from '../core/events.js';
 
 const MODEL = 8;                       // CAR_SPECS[8]: Police Cruiser
 const SPEC = CAR_SPECS[MODEL];
@@ -19,6 +20,15 @@ const HALF = 0.55, RADIUS = 0.32, CENTER = HALF + RADIUS + 0.02;
 const MODEL_OFFSET = 0.08;
 const OFFICER_GROUPS = groups(NPC, GROUP.STATIC | GROUP.PLAYER);   // walls and the player stop them; cars pass through (and knock them down)
 const CRUISERS_BY_STARS = [0, 1, 2, 3, 4, 5];
+// Officers' guns. acc: hit chance up close; fall: lost per metre; dmg per pellet; burst: shots per trigger pull
+// (gap seconds apart); cd: [min, max] seconds between pulls; reload in seconds; range in metres.
+const OFFICER_GUNS = {
+  pistol: { id: 'pistol', clip: 12, reload: 1.8, cd: [0.75, 1.5], burst: 1, gap: 0, pellets: 1, dmg: 5, acc: 0.66, fall: 0.017, range: 34 },
+  shotgun: { id: 'shotgun', clip: 6, reload: 2.6, cd: [1.1, 1.7], burst: 1, gap: 0, pellets: 5, dmg: 3.2, acc: 0.78, fall: 0.04, range: 18 },
+  rifle: { id: 'rifle', clip: 30, reload: 2.4, cd: [0.9, 1.6], burst: 3, gap: 0.11, pellets: 1, dmg: 4.2, acc: 0.58, fall: 0.011, range: 48 },
+};
+/** Better guns with more stars: pistols, then a shotgun in each car from three stars, rifles from four. */
+const gunFor = (stars, side) => (stars >= 4 ? (side > 0 ? OFFICER_GUNS.rifle : OFFICER_GUNS.shotgun) : stars >= 3 && side > 0 ? OFFICER_GUNS.shotgun : OFFICER_GUNS.pistol);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const yawOf = (r) => Math.atan2(2 * (r.w * r.y + r.x * r.z), 1 - 2 * (r.y * r.y + r.x * r.x));
 
@@ -44,10 +54,62 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
   scene.add(group);
   const cars = [], officers = [];
   const byBody = new Map();            // rigid body handle → cruiser or officer
-  let ctx = null, dispatchT = 2, seed = 900;
+  let ctx = null, dispatchT = 2, seed = 900, blockT = 5;
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 
   // ------------------------------------------------------------------ cruisers
+  /** A cruiser at a spot (x, z, yaw); mode 'chase' drives, 'block' stands across the road as a roadblock. */
+  function placeCruiser(x, z, yaw, mode = 'chase', node = null) {
+    const y = gen.heightAt(x, z);
+    const visual = createCarVisual(MODEL, POLICE_COLOR, atmosphere, { siren: true });
+    const root = new THREE.Group();
+    visual.group.position.y = MODEL_OFFSET;
+    root.add(visual.group);
+    group.add(root);
+    const phys = createVehiclePhysics(physics, SPEC, { x, y: y + 0.6, z, yaw });
+    const c = {
+      kind: 'cruiser', phys, visual, root, hp: 100, crew: 2, crewMax: 2, lost: 0, best: Infinity, bestT: 0, mode, next: node ?? { i: Math.round(x / BLOCK), j: Math.round(z / BLOCK) }, prev: null,
+      target: new THREE.Vector3(x, y, z), direct: false, sees: false, think: 0, stuckT: 0, revT: 0, flipT: 0, hitCd: 0, leaveT: 0,
+      position: root.position, yaw, speed: 0,
+    };
+    // crashes hurt it; a wreck's crew gets out
+    phys.onImpact = (hit) => { if (hit > 1.5) c.hp -= (hit - 1.5) * 3; if (c.hp <= 0 && c.mode !== 'dead') c.mode = 'dead'; };
+    byBody.set(phys.body.handle, c);
+    cars.push(c);
+    syncCar(c);
+    return c;
+  }
+
+  /** Roadblock: two cruisers across the road at the junction ahead of a fleeing car, crews out behind them. */
+  function spawnRoadblock(player, vel) {
+    const sp = Math.hypot(vel.x, vel.z);
+    if (sp < 1) return null;
+    const dx = vel.x / sp, dz = vel.z / sp;
+    const alongX = Math.abs(dx) > Math.abs(dz);
+    for (const ahead of [130, 160, 100]) {
+      const i = Math.round((player.x + dx * ahead) / BLOCK), j = Math.round((player.z + dz * ahead) / BLOCK);
+      if (!gen.node(i, j)) continue;
+      const jx = i * BLOCK, jz = j * BLOCK;
+      // on the road leading into the junction from the player's side, across both lanes
+      const back = 14;
+      const bx = alongX ? jx - Math.sign(dx) * back : jx, bz = alongX ? jz : jz - Math.sign(dz) * back;
+      if (Math.hypot(bx - player.x, bz - player.z) < 60) continue;
+      if (cars.some((c) => c.root.position.distanceTo(tmp.set(bx, c.root.position.y, bz)) < 20)) return null;
+      const yaw = alongX ? 0 : Math.PI / 2;            // the cars' length across the road
+      const made = [];
+      for (const off of [-2.6, 2.6]) {
+        const c = placeCruiser(alongX ? bx : bx + off, alongX ? bz + off : bz, yaw + (off > 0 ? Math.PI : 0), 'block', { i, j });
+        // crew out on the far side of the block from the player
+        const r = c.phys.body.rotation(), cy = yawOf(r), rx = Math.cos(cy), rz = -Math.sin(cy);
+        const side = rx * dx + rz * dz > 0 ? 1 : -1;
+        spawnOfficer(c, side, -1.2); spawnOfficer(c, side, 1.2);
+        made.push(c);
+      }
+      return made;
+    }
+    return null;
+  }
+
   function spawnCruiser(player, camDir) {
     // a junction 90–160 m away, behind the camera if possible
     let best = null, bestScore = -Infinity;
@@ -62,23 +124,7 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
       if (score > bestScore) { bestScore = score; best = { i, j, x, z }; }
     }
     if (!best) return null;
-    const y = gen.heightAt(best.x, best.z);
-    const yaw = Math.atan2(player.x - best.x, player.z - best.z);
-    const visual = createCarVisual(MODEL, POLICE_COLOR, atmosphere);
-    const root = new THREE.Group();
-    visual.group.position.y = MODEL_OFFSET;
-    root.add(visual.group);
-    group.add(root);
-    const phys = createVehiclePhysics(physics, SPEC, { x: best.x, y: y + 0.6, z: best.z, yaw });
-    const c = {
-      kind: 'cruiser', phys, visual, root, hp: 100, crew: 2, crewMax: 2, lost: 0, best: Infinity, bestT: 0, mode: 'chase', next: { i: best.i, j: best.j }, prev: null,
-      target: new THREE.Vector3(best.x, y, best.z), direct: false, sees: false, think: 0, stuckT: 0, revT: 0, flipT: 0, hitCd: 0, leaveT: 0,
-      position: root.position, yaw, speed: 0,
-    };
-    byBody.set(phys.body.handle, c);
-    cars.push(c);
-    syncCar(c);
-    return c;
+    return placeCruiser(best.x, best.z, Math.atan2(player.x - best.x, player.z - best.z), 'chase', { i: best.i, j: best.j });
   }
 
   function removeCruiser(c) {
@@ -132,6 +178,7 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
 
   function driveCruiser(c, dt, P) {
     const body = c.phys.body, inp = c.phys.input;
+    if (c.mode === 'block' || c.mode === 'dead') { Object.assign(inp, { throttle: 0, brake: 1, steer: 0, handbrake: 1 }); return; }
     const p = body.translation(), r = body.rotation();
     const yaw = yawOf(r), speed = c.phys.speed();
     c.hitCd -= dt;
@@ -198,11 +245,11 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
   }
 
   // ------------------------------------------------------------------ officers
-  function spawnOfficer(c, side) {
+  function spawnOfficer(c, side, along = 0) {
     const r = c.phys.body.rotation(), p = c.phys.body.translation();
     const yaw = yawOf(r);
-    const rx = Math.cos(yaw), rz = -Math.sin(yaw);
-    const x = p.x + rx * side * 1.7, z = p.z + rz * side * 1.7;
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw), fx = Math.sin(yaw), fz = Math.cos(yaw);
+    const x = p.x + rx * side * 1.7 + fx * along, z = p.z + rz * side * 1.7 + fz * along;
     const y = Math.max(gen.heightAt(x, z), p.y - 0.4);
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(x, y + CENTER, z));
     const collider = world.createCollider(RAPIER.ColliderDesc.capsule(HALF, RADIUS)
@@ -213,7 +260,8 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
     ctrl.setMaxSlopeClimbAngle((52 * Math.PI) / 180);
     const human = createHuman(seed++, { district: 'downtown' });
     dressOfficer(human);
-    const gun = createPistolMesh();
+    const weapon = gunFor(ctx?.stars ?? 1, c.crew === 2 ? 1 : -1);
+    const gun = createWeaponMesh(weapon.id);
     human.bones.handR.add(gun);
     group.add(human.mesh);
     const o = {
@@ -221,6 +269,8 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
       feet: new THREE.Vector3(x, y, z), yaw: yaw + side * Math.PI / 2, vy: 0, vel: new THREE.Vector3(), wish: new THREE.Vector3(),
       speed: 0, aim: 0, pitch: 0, fireCd: 0.8 + Math.random(), los: false, losT: 0, bust: 0, blockedT: 0, detour: 0, detourT: 0,
       downT: 0, spin: 0, fly: new THREE.Vector3(), flinch: 0, wp: null, wpT: 0,
+      weapon, clip: weapon.clip, reload: 0, burst: 0, flank: side >= 0 ? 1 : -1, crouch: 0, cover: false, peekT: Math.random() * 1.5,
+      hitDir: new THREE.Vector3(), hitT: 0,
     };
     byBody.set(body.handle, o);
     officers.push(o);
@@ -310,8 +360,13 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
     /** A bullet hits an officer. Returns 'down' when it kills. */
     shootOfficer(o, dmg, dir) {
       if (o.state === 'down') return null;
-      o.hp -= dmg; o.flinch = 0.25;
-      if (o.hp <= 0) { down(o, new THREE.Vector3(dir.x * 1.5, 1.2, dir.z * 1.5)); return 'down'; }
+      o.hp -= dmg; o.flinch = 0.3;
+      // stagger back from the hit; a hurt officer goes for cover
+      o.vel.x += dir.x * 2.4; o.vel.z += dir.z * 2.4;
+      o.hitDir.set(dir.x, 0, dir.z); o.hitT = 0.35;
+      if (o.hp < 60 && o.peekT > 0) o.peekT = -0.01;
+      o.burst = 0;
+      if (o.hp <= 0) { down(o, new THREE.Vector3(dir.x * 2.6, 1.4, dir.z * 2.6)); return 'down'; }
       return 'hit';
     },
     shootCruiser(c, dmg) {
@@ -322,6 +377,8 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
     },
     /** Testing: put a cruiser on the road near the player now. */
     dispatch(player, camDir) { return spawnCruiser(player, camDir); },
+    /** Testing: a roadblock ahead of a car at `player` moving along `vel`. */
+    roadblock(player, vel) { return spawnRoadblock(player, vel); },
     clear() {
       for (const o of [...officers]) removeOfficer(o);
       for (const c of [...cars]) removeCruiser(c);
@@ -344,9 +401,14 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
         dispatchT = 3.5 - P.stars * 0.4;
         if (active < want) spawnCruiser(target, P.camDir);
       }
+      // from three stars, a car on the run meets roadblocks
+      if (wanted && P.stars >= 3 && P.inCar && Math.abs(P.speed) > 8 && (blockT -= dt) <= 0) {
+        blockT = 26 - P.stars * 2;
+        if (spawnRoadblock(target, P.vel)) events.emit('police:roadblock', {});
+      }
       for (const c of [...cars]) {
         const dist = c.root.position.distanceTo(target);
-        if (!wanted && c.mode === 'chase') c.mode = 'leave';
+        if (!wanted && (c.mode === 'chase' || c.mode === 'block')) c.mode = 'leave';
         if (wanted && c.mode === 'leave') c.mode = 'chase';
         if (c.mode === 'leave' && c.crew + c.lost >= c.crewMax) c.leaveT += dt;
         // no closer for a long while (wedged somewhere, or lost in the grid): recall it; another is sent
@@ -356,6 +418,11 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
         }
         const gone = dist > 270 || (c.mode === 'leave' && (dist > 110 || c.leaveT > 25)) || (c.mode === 'dead' && dist > 120);
         if (gone && !officers.some((o) => o.car === c && o.state !== 'down')) { removeCruiser(c); continue; }
+        if (c.mode === 'block') {
+          out.sirenDist = Math.min(out.sirenDist, dist);
+          // the player got past (or round) it: back to the chase
+          if (dist > 200) { c.mode = 'chase'; c.best = Infinity; }
+        }
         if (c.mode === 'chase') {
           out.sirenDist = Math.min(out.sirenDist, dist);
           if (c.sees && dist < 45) out.seen = true;
@@ -403,13 +470,35 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
             if ((o.wpT -= dt) <= 0) { o.wpT = 0.6; o.wp = waypoint(o, target); }
             if (o.wp) { goal = o.wp; if (Math.hypot(o.wp.x - o.feet.x, o.wp.z - o.feet.z) < 0.8) o.wp = null; }
           } else o.wp = null;
-          shoot = shootLevel && o.los && d < 32 && d > (P.stars >= 4 ? 1.5 : 3.6);
-          if (shoot && d < 22) goal = null;                       // stand and fire
+          const W = o.weapon;
+          // reloading, or hurt and between bursts: get down behind the cruiser (the side away from the player)
+          if (o.hp < 60 && shootLevel) { o.peekT -= dt; if (o.peekT < -2.2) o.peekT = 1.6; }
+          let cover = null;
+          if (o.car && o.car.mode !== 'leave' && shootLevel && (o.reload > 0 || (o.hp < 60 && o.peekT < 0))) {
+            const cp = o.car.root.position;
+            const ax = cp.x - target.x, az = cp.z - target.z, al = Math.hypot(ax, az) || 1;
+            cover = tmp2.set(cp.x + (ax / al) * 2.5, cp.y, cp.z + (az / al) * 2.5);
+            if (cover.distanceTo(o.feet) > 28) cover = null;
+          }
+          o.cover = !!cover;
+          shoot = shootLevel && o.los && o.reload <= 0 && !cover && d < W.range && d > (P.stars >= 4 ? 1.5 : 3.6);
+          if (cover) {
+            goal = cover.distanceTo(o.feet) > 0.7 ? cover : null;
+            run = 5.8;
+          } else if (shoot && d < W.range * 0.7) {
+            // fire while side-stepping round the player (each of a pair goes the other way), keeping some distance
+            const tx = -(target.z - o.feet.z) / d * o.flank, tz = (target.x - o.feet.x) / d * o.flank;
+            const back = d < 9 ? -1 : d > 16 ? 0.4 : 0;
+            goal = tmp2.set(o.feet.x + (tx + ((target.x - o.feet.x) / d) * back) * 3, 0, o.feet.z + (tz + ((target.z - o.feet.z) / d) * back) * 3);
+            run = o.hp < 35 ? 1.2 : 1.9;
+            if (o.blockedT > 0.4) { o.flank = -o.flank; o.blockedT = 0; }
+          }
+          if (o.hp < 35) run = Math.min(run, 3);                   // limping
           if (d < (P.inCar ? 2.4 : 1.25)) { goal = null; faceTarget = true; }
-          if (d < 6) run = 2.2;
+          if (d < 6 && !cover) run = Math.min(run, 2.2);
           // the arrest: close beside a slow or stopped player
           const reach = P.inCar ? 3.4 : 2.1, slow = P.inCar ? Math.abs(P.speed) < 1.5 : P.speed < 2.4;
-          o.bust = d < reach && slow && !P.busy ? o.bust + dt : Math.max(0, o.bust - dt * 2);
+          o.bust = d < reach && slow && !P.busy && !P.firing ? o.bust + dt : Math.max(0, o.bust - dt * 2);   // not while you shoot back
           out.bust = Math.max(out.bust, o.bust);
         } else {
           // back to the car (or just away, if it is gone)
@@ -443,20 +532,31 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
         else if (Math.hypot(o.wish.x, o.wish.z) > 0.3) face = Math.atan2(o.wish.x, o.wish.z);
         o.yaw += wrap(face - o.yaw) * Math.min(1, dt * 10);
         o.pitch = Math.atan2((target.y + (P.inCar ? 0.8 : 1.2)) - (o.feet.y + 1.4), Math.max(1, d));
-        // fire
+        // fire: bursts, pellets, a magazine and reloads; worse aim against a fast or distant target, or when hurt
         o.fireCd -= dt;
+        o.hitT = Math.max(0, o.hitT - dt);
+        if (o.reload > 0 && (o.reload -= dt) <= 0) { o.reload = 0; o.clip = o.weapon.clip; }
+        o.crouch += ((o.cover && !goal ? 1 : 0) - o.crouch) * Math.min(1, dt * 8);
         if (shoot && o.aim > 0.85 && o.fireCd <= 0 && o.flinch <= 0 && !P.busy) {
-          o.fireCd = (0.75 + Math.random() * 0.9) * (1.25 - P.stars * 0.08);
-          const hitChance = THREE.MathUtils.clamp(0.66 - d * 0.017 - Math.abs(P.speed) * 0.028 - (P.inCar ? 0.08 : 0), 0.12, 0.8);
-          const hit = Math.random() < hitChance;
+          const W = o.weapon;
+          if (o.burst <= 0) o.burst = W.burst;
+          o.burst--;
+          o.fireCd = o.burst > 0 ? W.gap : (W.cd[0] + Math.random() * (W.cd[1] - W.cd[0])) * (1.2 - P.stars * 0.06);
           const from = muzzleOf(o.gun, new THREE.Vector3());
-          const aimAt = new THREE.Vector3(target.x, target.y + (P.inCar ? 0.9 : 1.25), target.z);
-          if (!hit) aimAt.add(new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8 - 0.3, Math.random() - 0.5).multiplyScalar(2.6));
           fx.flash(from);
-          fx.tracer(from, aimAt, true);
-          if (!hit) fx.impact(aimAt);
+          let dmg = 0;
+          for (let k = 0; k < W.pellets; k++) {
+            const hitChance = THREE.MathUtils.clamp(W.acc - d * W.fall - Math.abs(P.speed) * 0.028 - (P.inCar ? 0.08 : 0) - (o.hp < 60 ? 0.08 : 0) - (P.firing ? 0.06 : 0), 0.08, 0.85);
+            const hit = Math.random() < hitChance;
+            const aimAt = new THREE.Vector3(target.x, target.y + (P.inCar ? 0.9 : 1.25), target.z);
+            if (!hit) aimAt.add(new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8 - 0.3, Math.random() - 0.5).multiplyScalar(2.6));
+            if (k < 2) fx.tracer(from, aimAt, true);
+            if (!hit && k < 2) fx.impact(aimAt);
+            if (hit) dmg += W.dmg * (1 + (P.stars - 1) * 0.15) * (P.inCar ? 0.55 : 1);
+          }
           onShot?.(from, d);
-          if (hit) out.shots.push({ dmg: (4 + P.stars * 1.5) * (P.inCar ? 0.55 : 1), from });
+          if (dmg > 0) out.shots.push({ dmg, from });
+          if (--o.clip <= 0) { o.reload = W.reload; o.burst = 0; }
         }
       }
       return out;
@@ -472,12 +572,30 @@ export function createPolice({ scene, physics, gen, atmosphere, fx, audio, onSho
           else { m.rotation.x += (-Math.PI / 2 - m.rotation.x) * Math.min(1, dt * 8); m.position.y += 0.15; }
           m.rotation.y = o.yaw;
           o.human.animate(dt, { speed: 0, grounded: true });
+          // limp: arms and legs thrown out
+          const b = o.human.bones;
+          b.armL.rotation.z = 1.2; b.armR.rotation.z = -1.0; b.armL.rotation.x = -0.6;
+          b.thighL.rotation.z = 0.25; b.thighR.rotation.z = -0.15; b.shinR.rotation.x = 0.7;
           continue;
         }
         m.rotation.set(0, o.yaw, 0);
         o.human.animate(dt, { speed: o.speed, grounded: true });
         if (o.aim > 0.02) aimPose(o.human, o.pitch, o.aim);
         if (o.flinch > 0) o.human.bones.spine.rotation.x -= o.flinch * 0.8;
+        if (o.hitT > 0) {
+          // lean away from the bullet
+          const k = o.hitT / 0.35, side = o.hitDir.x * Math.cos(o.yaw) - o.hitDir.z * Math.sin(o.yaw);
+          o.human.bones.chest.rotation.z += side * 0.5 * k;
+          o.human.bones.head.rotation.x -= 0.3 * k;
+        }
+        if (o.crouch > 0.02) {
+          // down behind the car
+          const b = o.human.bones, c = o.crouch;
+          m.position.y -= 0.42 * c;
+          b.thighL.rotation.x -= 1.5 * c; b.thighR.rotation.x -= 1.5 * c;
+          b.shinL.rotation.x += 1.9 * c; b.shinR.rotation.x += 1.9 * c;
+          b.spine.rotation.x += 0.35 * c;
+        }
       }
     },
   };
