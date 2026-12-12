@@ -109,43 +109,139 @@ function skinByDistance(g, group) {
   g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
 }
 
+// Garments the game recolours per person. tools/blender/people.py names a material after its class ("top",
+// "outer", ...) or "<class>_dark" for a darker part of the same garment; those take the person's colour, scaled
+// by how far the part was from the class colour, so seams and pockets stay darker. Everything else keeps its own.
+const TINT = {
+  top: [0xe9e6df, 0x2a2d33, 0x9b2b2b, 0x2c4f7c, 0x3d6b45, 0xd6a640, 0x8fb7c9, 0xe58fae, 0x58595e, 0xcfc4b0],
+  outer: [0x1d1d21, 0x3a3a3e, 0x2c3a52, 0x5a4a3a, 0x7a2a22, 0x2f4a3a, 0xa88a64, 0x2c4f7c, 0x6b6e73, 0xe2ddd2],
+  bottom: [0x2b3442, 0x1d1f23, 0x5a5048, 0x3e4b5c, 0xb8ad94, 0x6c7f95, 0x23314a, 0x7a6b55],
+  shoes: [0x1a1a1a, 0xf0f0f0, 0x5a3a22, 0x2c3e66, 0x8c8c8c, 0xb23a2e],
+  bag: [0x1d1d1d, 0x2c4f7c, 0x9b2b2b, 0x5a3a22, 0x3d6b45, 0xe8d9a8],
+  hat: [0x1d1d1d, 0xb23a2e, 0x2c4f7c, 0xf0f0ea, 0x3d6b45],
+  accent: [0x7a1c22, 0x1f2a4a, 0x2a2a2a, 0x6b5a2a, 0x3b5bb8],
+};
+const TINT_NAMES = Object.keys(TINT);
+
+/** A Blender character as one geometry in the bind pose, skinned to this file's skeleton, coloured per vertex. */
+function parseCharacter(gltf, printPart = null) {
+  gltf.scene.updateMatrixWorld(true);
+  const body = [], print = [], refs = {};
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const name = o.name.includes('__') ? o.name : o.parent?.name ?? '';
+    const group = name.split('__')[0];
+    const isTee = printPart && name.endsWith(printPart);
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+    const vc = g.attributes.color; // COLOR_0 from Blender (linear, rgb or rgba): feathered fade/beard edges
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', ...(isTee ? ['uv'] : [])].includes(k)) g.deleteAttribute(k);
+    const m = o.material, n = g.attributes.position.count;
+    const [cls, shade] = (m.name ?? '').split('_');
+    const ci = shade === undefined || shade === 'dark' ? TINT_NAMES.indexOf(cls) + 1 : 0;
+    if (ci && shade === undefined) refs[ci] = m.color.clone();
+    const col = new Float32Array(n * 3), surf = new Float32Array(n * 2), tint = new Float32Array(n).fill(ci);
+    for (let i = 0; i < n; i++) {
+      const f = vc ? [vc.getX(i), vc.getY(i), vc.getZ(i)] : [1, 1, 1];
+      col.set([m.color.r * f[0], m.color.g * f[1], m.color.b * f[2]], i * 3); surf.set([m.roughness ?? 0.8, m.metalness ?? 0], i * 2); }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.setAttribute('aSurf', new THREE.BufferAttribute(surf, 2));
+    if (!isTee) g.setAttribute('aTint', new THREE.BufferAttribute(tint, 1));
+    skinByDistance(g, group);
+    (isTee ? print : body).push(g);
+  });
+  const merge = (list) => {
+    const indexed = list.map((g) => (g.index ? g : g.setIndex([...Array(g.attributes.position.count).keys()])));
+    const out = mergeGeometries(indexed);
+    out.computeBoundingSphere();
+    out.boundingSphere.radius = 1.4;
+    return out;
+  };
+  const merged = merge(body);
+  const tint = merged.attributes.aTint.array;
+  merged.deleteAttribute('aTint');
+  return { body: merged, print: print.length ? merge(print) : null, tint, refs };
+}
+
 let HERO_ASSET = null;
 /** Load the Blender hero (once, before the player is made). Falls back to the built-in hero if it fails. */
 export async function loadHeroModel(url) {
   try {
-    const gltf = await new GLTFLoader().loadAsync(url);
-    gltf.scene.updateMatrixWorld(true);
-    const body = [], print = [];
-    gltf.scene.traverse((o) => {
-      if (!o.isMesh) return;
-      const name = o.name.includes('__') ? o.name : o.parent?.name ?? '';
-      const group = name.split('__')[0];
-      const isTee = name.endsWith('__tee');
-      const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
-      const vc = g.attributes.color; // COLOR_0 from Blender (linear, rgb or rgba): feathered fade/beard edges
-      for (const k of Object.keys(g.attributes)) if (!['position', 'normal', ...(isTee ? ['uv'] : [])].includes(k)) g.deleteAttribute(k);
-      const m = o.material, n = g.attributes.position.count;
-      const col = new Float32Array(n * 3), surf = new Float32Array(n * 2);
-      for (let i = 0; i < n; i++) {
-        const f = vc ? [vc.getX(i), vc.getY(i), vc.getZ(i)] : [1, 1, 1];
-        col.set([m.color.r * f[0], m.color.g * f[1], m.color.b * f[2]], i * 3); surf.set([m.roughness ?? 0.8, m.metalness ?? 0], i * 2); }
-      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      g.setAttribute('aSurf', new THREE.BufferAttribute(surf, 2));
-      skinByDistance(g, group);
-      (isTee ? print : body).push(g.index ? g : g);
-    });
-    const merge = (list) => {
-      const indexed = list.map((g) => (g.index ? g : g.setIndex([...Array(g.attributes.position.count).keys()])));
-      const out = mergeGeometries(indexed);
-      out.computeBoundingSphere();
-      out.boundingSphere.radius = 1.4;
-      return out;
-    };
-    HERO_ASSET = { body: merge(body), print: print.length ? merge(print) : null };
+    HERO_ASSET = parseCharacter(await new GLTFLoader().loadAsync(url), '__tee');
   } catch (e) {
     console.warn('hero model not loaded, using the built-in one', e);
   }
   return HERO_ASSET;
+}
+
+// ------------------------------------------------------------------------------------------------ Blender people
+// Police officers and passers-by from tools/blender/people.py. Each outfit comes in a few colourways, built once
+// and shared by everyone who wears it (their geometry is never freed). The district tilts who is about.
+const PEOPLE = {};
+const PEOPLE_SCALE = { woman_coat: 0.95, woman_casual: 0.94, elder: 0.97 };
+const PEOPLE_MIX = {
+  //            office student elder woman_coat woman_casual
+  default:     [16, 20, 12, 18, 22],
+  downtown:    [36, 14, 6, 24, 20],
+  midtown:     [24, 20, 10, 20, 26],
+  residential: [8, 20, 22, 16, 26],
+  beach:       [4, 26, 10, 12, 40],
+  industrial:  [20, 18, 24, 14, 14],
+  oldtown:     [12, 16, 26, 22, 18],
+};
+const PEOPLE_NAMES = ['office', 'student', 'elder', 'woman_coat', 'woman_casual'];
+const COLOURWAYS = 8;
+
+/** Load the people (once, before anyone is made). Those that fail fall back to the built-in passers-by. */
+export async function loadPeopleModels(dir) {
+  const loader = new GLTFLoader();
+  await Promise.all(['police', ...PEOPLE_NAMES].map(async (name) => {
+    try {
+      PEOPLE[name] = { name, ...parseCharacter(await loader.loadAsync(`${dir}${name}.glb`)), outfits: new Map(), scale: PEOPLE_SCALE[name] ?? 1 };
+    } catch (e) {
+      console.warn(`person model ${name} not loaded`, e);
+    }
+  }));
+  return Object.keys(PEOPLE);
+}
+
+/** One colourway of a person's outfit: the shared geometry with its own vertex colours. Colourway 0 is as modelled. */
+function outfit(person, k) {
+  let g = person.outfits.get(k);
+  if (g) return g;
+  const base = person.body;
+  g = new THREE.BufferGeometry();
+  for (const [key, attr] of Object.entries(base.attributes)) g.setAttribute(key, attr);
+  g.setIndex(base.index);
+  g.boundingSphere = base.boundingSphere;
+  if (k > 0) {
+    const rng = new Rng(k * 7477 + person.name.length * 131);
+    const scale = TINT_NAMES.map((name, i) => {
+      const ref = person.refs[i + 1];
+      if (!ref) return null;
+      const c = new THREE.Color(rng.pick(TINT[name]));
+      return [c.r / Math.max(ref.r, 1e-3), c.g / Math.max(ref.g, 1e-3), c.b / Math.max(ref.b, 1e-3)];
+    });
+    const col = base.attributes.color.array.slice();
+    for (let i = 0; i < person.tint.length; i++) {
+      const s = person.tint[i] && scale[person.tint[i] - 1];
+      if (!s) continue;
+      for (let j = 0; j < 3; j++) col[i * 3 + j] = Math.min(1, col[i * 3 + j] * s[j]);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  }
+  g.dispose = () => {};   // shared by everyone in this outfit: a person leaving the street must not free it
+  person.outfits.set(k, g);
+  return g;
+}
+
+/** The Blender person for a passer-by in this district (or an officer), or null for the built-in one. */
+function pickPerson(rng, district, kind) {
+  if (kind === 'police') return PEOPLE.police ? { person: PEOPLE.police, geometry: outfit(PEOPLE.police, 0) } : null;
+  const w = PEOPLE_MIX[district] ?? PEOPLE_MIX.default;
+  const avail = PEOPLE_NAMES.map((n, i) => (PEOPLE[n] ? w[i] : 0));
+  if (!avail.some((x) => x > 0)) return null;
+  const person = PEOPLE[PEOPLE_NAMES[weighted(rng, avail)]];
+  return { person, geometry: outfit(person, rng.int(0, COLOURWAYS - 1)) };
 }
 
 let printMaterial = null;
@@ -187,8 +283,12 @@ function teeMaterial() {
   return printMaterial;
 }
 
-/** Build a person. The seed picks colours; `hero: true` is the protagonist from the character sheet. Returns { mesh, bones, animate(dt, state) }. */
-export function createHuman(seed = 1, { scale = 1, hero = false, district = null } = {}) {
+/**
+ * Build a person. The seed picks who and their colours; `hero: true` is the protagonist from the character sheet,
+ * `kind: 'police'` an officer. Returns { mesh, bones, animate(dt, state), dressed } — dressed when the person came
+ * from Blender with their own outfit (an officer's uniform included).
+ */
+export function createHuman(seed = 1, { scale = 1, hero = false, district = null, kind = null } = {}) {
   const rng = new Rng(seed * 7919 + 13);
 
   // bind-pose joint positions (metres, feet at 0, facing +z, arms hanging)
@@ -216,8 +316,10 @@ export function createHuman(seed = 1, { scale = 1, hero = false, district = null
   }
 
   const blender = hero && HERO_ASSET;
+  const picked = !hero && pickPerson(rng, district, kind);
   let geometry;
   if (blender) geometry = HERO_ASSET.body;
+  else if (picked) geometry = picked.geometry;
   else {
     geometry = mergeGeometries(hero ? heroParts() : pedParts(rng, district));
     geometry.computeBoundingSphere();
@@ -239,7 +341,7 @@ export function createHuman(seed = 1, { scale = 1, hero = false, district = null
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.frustumCulled = true;
-  mesh.scale.setScalar(scale * (hero ? 1.02 : 0.94 + rng.next() * 0.12));
+  mesh.scale.setScalar(scale * (hero ? 1.02 : (picked ? picked.person.scale : 1) * (0.94 + rng.next() * 0.12)));
 
   const st = { phase: rng.next() * 6.28, blendRun: 0, air: 0, sit: 0, t: 0 };
   /**
@@ -305,7 +407,7 @@ export function createHuman(seed = 1, { scale = 1, hero = false, district = null
     if (wave) b.armR.rotation.z = -2.6;
   }
   animate(0, {});
-  return { mesh, bones, animate };
+  return { mesh, bones, animate, dressed: !!(blender || picked) };
 }
 
 // ------------------------------------------------------------------------------------------------ passers-by

@@ -42,6 +42,18 @@
     #hud-prompt { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); background: rgba(8,8,10,0.62); padding: 9px 16px; border-radius: 6px;
                   opacity: 0; transition: opacity .2s; font-size: 15px; }
     #hud-prompt.show { opacity: 1; }
+    #hud-metro { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); background: rgba(8,8,10,0.62); padding: 8px 14px 7px; border-radius: 8px;
+                 display: none; white-space: nowrap; font-size: 13px; text-align: center; }
+    #hud-metro.show { display: block; }
+    #hud-metro .ln { display: inline-block; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: #33a23d; color: #fff; line-height: 22px; font-weight: 800; }
+    #hud-metro span { display: inline-block; padding: 2px 7px 2px 3px; border-radius: 5px; color: rgba(255,255,255,0.62); }
+    #hud-metro span kbd { font-size: 10px; padding: 0 4px; margin-right: 4px; opacity: 0.7; }
+    #hud-metro span.next { color: #fff; font-weight: 700; }
+    #hud-metro span.at { color: #fff; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8); }
+    #hud-metro span.dest { background: #33a23d; color: #fff; }
+    #hud-metro i { color: rgba(255,255,255,0.4); font-style: normal; margin: 0 2px; }
+    #hud-metro small { display: block; margin-top: 5px; color: rgba(255,255,255,0.7); font-size: 11px; }
+    #hud-metro small kbd { font-size: 10px; padding: 0 4px; }
     kbd { display: inline-block; min-width: 1.4em; padding: 1px 6px; margin-right: 6px; border-radius: 4px; background: #f4efe4; color: #121212; text-shadow: none;
           font: 700 13px/1.4 system-ui, sans-serif; text-align: center; }
     #hud-help { position: absolute; left: 26px; top: 22px; background: rgba(8,8,10,0.62); padding: 14px 18px; border-radius: 8px; font-weight: 500; font-size: 13px;
@@ -99,11 +111,13 @@
     <div id="hud-cruise"><kbd>C</kbd>CRUISE</div>
     <div id="hud-zone"></div>
     <div id="hud-prompt"></div>
+    <div id="hud-metro"></div>
     <div id="hud-help">
       <h3>CONTROLS</h3>
       <b>Car</b> &nbsp; <kbd>W</kbd> accelerate &nbsp; <kbd>S</kbd> brake / reverse &nbsp; <kbd>A</kbd><kbd>D</kbd> steer &nbsp; <kbd>Space</kbd> handbrake<br />
       <kbd>E</kbd> get out &nbsp; <kbd>H</kbd> horn &nbsp; <kbd>R</kbd> flip upright &nbsp; <kbd>C</kbd> cruise (drives itself) &nbsp; <kbd>V</kbd> in-car / chase view<br />
       <b>On foot</b> &nbsp; <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk &nbsp; <kbd>Shift</kbd> run &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>E</kbd> get in a car<br />
+      <b>Subway</b> &nbsp; <kbd>E</kbd> at a station's stairs: up to the platform &nbsp; <kbd>E</kbd> by a standing train: get on &nbsp; <kbd>1</kbd>–<kbd>9</kbd> pick your stop &nbsp; <kbd>V</kbd> inside / outside<br />
       <b>Pistol</b> &nbsp; right mouse aim &nbsp; left mouse fire &nbsp; <kbd>R</kbd> reload &nbsp; crimes bring the police: lose them out of sight<br />
       Click to capture the mouse, then move it to look &nbsp; wheel zoom<br />
       <kbd>T</kbd> +1 hour &nbsp; <kbd>Y</kbd> change weather &nbsp; <kbd>F1</kbd> show / hide this card

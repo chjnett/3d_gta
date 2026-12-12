@@ -49,6 +49,7 @@ export function createHUD({ gen, mapHeights, enabled = true }) {
   const bustEl = $('hud-bust'), hurtEl = $('hud-hurt'), bannerEl = $('hud-banner');
   const last = {};
   const put = (key, v, fn) => { if (last[key] !== v) { last[key] = v; fn(v); } };
+  const metroEl = $('hud-metro');
   const clock = $('hud-clock'), weather = $('hud-weather'), zoneEl = $('hud-zone'), speedEl = $('hud-speed'), prompt = $('hud-prompt'), helpEl = $('hud-help'), cruiseEl = $('hud-cruise');
 
   function drawMinimap(px, pz, camYaw, playerYaw, zoom, blips) {
@@ -134,6 +135,16 @@ export function createHUD({ gen, mapHeights, enabled = true }) {
     },
     toast(text) { zone = text; zoneTimer = 4; zoneEl.textContent = text; zoneEl.classList.add('show'); },
     toggleHelp(force) { help = force ?? !help; helpEl.classList.toggle('show', help); },
+    /** The subway line strip while riding: { stations: [name], at, next, dest } (indices, -1 for none); null hides it. */
+    setMetro(m) {
+      const key = m ? `${m.stations.join()}|${m.at}|${m.next}|${m.dest}` : '';
+      put('metro', key, () => {
+        metroEl.classList.toggle('show', !!m);
+        if (!m) return;
+        const chips = m.stations.map((n, i) => `<span class="${[i === m.at ? 'at' : '', i === m.next && i !== m.at ? 'next' : '', i === m.dest ? 'dest' : ''].join(' ')}"><kbd>${i + 1}</kbd>${n}</span>`);
+        metroEl.innerHTML = `<b class="ln">2</b>${chips.join('<i>›</i>')}<small>${m.dest >= 0 ? `${m.stations[m.dest]}역에서 내립니다` : '숫자키로 내릴 역 선택'} · <kbd>V</kbd> 시점 · <kbd>E</kbd> 역에서 내리기</small>`;
+      });
+    },
   };
 }
 
