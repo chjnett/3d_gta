@@ -25,6 +25,7 @@ import { createOcean } from './render/ocean.js';
 import { loadHeroModel, loadPeopleModels } from './characters/human.js';
 import { loadSportsCar } from './vehicles/sportsCar.js';
 import { loadGlbCars } from './vehicles/glbCars.js';
+import { loadTank } from './game/tank.js';
 import { createLandmarks } from './render/landmarks.js';
 import { createSubway, loadTrainModel } from './render/subway.js';
 import { createBusStops } from './render/busStops.js';
@@ -67,6 +68,7 @@ async function boot() {
   const started = performance.now();
   // the Blender cars load in the background and are awaited before the first chunk brings parked cars
   const glbCars = params.has('proccars') ? Promise.resolve(0) : loadGlbCars();
+  const tankModel = loadTank();
   await loader.stage('light');
   const renderer = await createRenderer();
   const canvas = renderer.domElement;
@@ -132,6 +134,7 @@ async function boot() {
 
   const interactions = new Interactions();
   await glbCars;
+  await tankModel;
   const vehicles = createVehicleSystem({ scene, physics, atmosphere, interactions });
   const chunks = new ChunkManager({
     scene, gen, pool, physics, groundMaterial, buildingMaterial, propKit, radius: Number(params.get('radius') || 4),
