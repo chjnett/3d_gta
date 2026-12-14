@@ -183,6 +183,7 @@ async function boot() {
     scene, physics, gen, camera, rig, player, peds, input, hud, audio, atmosphere, game,
     onRespawn: () => {
       if (game.mode === 'car') exitVehicle();
+      if (game.mode === 'tank') exitTank();
       if (game.mode === 'metro') leaveTrain();
       player.teleport(spawn.x, gen.heightAt(spawn.x, spawn.z), spawn.z);
       player.state.yaw = spawn.yaw;
@@ -192,6 +193,53 @@ async function boot() {
   events.on('traffic:honk', () => audio.horn());
   events.on('traffic:wreck', () => { audio.crash(20); rig.shake(0.25); });
   events.on('ped:knocked', () => audio.crash(8, { soft: true }));
+
+  // ---------------------------------------------------------------- the tank (src/game/tank.js)
+  // one parked on the hero car's street to take for a spin; the police's own can be taken too, if you reach it
+  const army = combat.army;
+  const parkX = heroCar.position.x - 20, parkZ = spawnNode[1] * BLOCK + PARK_LANE + 0.6;
+  army.park(parkX, parkZ, Math.PI / 2);
+  const FAR = new THREE.Vector3(0, -1e5, 0);
+  interactions.register({
+    position: () => (army.nearest(player.position) ? player.position : FAR), radius: 1,
+    label: '탱크 타기', action: () => ({ tank: army.nearest(player.position) }),
+  });
+  let tankCarDist = null;
+  function enterTank(t) {
+    game.mode = 'tank'; game.tank = t;
+    player.setActive(false);
+    army.board(t);
+    tankCarDist = rig.state.carDist;
+    rig.state.carDist = Math.max(rig.state.carDist, 12);       // a big machine: sit the camera further back
+    rig.state.yaw = t.yaw + Math.PI; rig.state.pitch = -0.2;
+    hud.setPrompt(null);
+    hud.toast('탱크 탑승 — W/S 전진·후진 · A/D 회전 · 마우스 조준 · 좌클릭 포격 · E 내리기');
+  }
+  function exitTank() {
+    const t = game.tank;
+    army.leave(t);
+    // climb down on whichever side is clear
+    const side = new THREE.Vector3(Math.cos(t.yaw), 0, -Math.sin(t.yaw));
+    let at = null;
+    for (const k of [1, -1]) {
+      const p0 = t.pos.clone().add(new THREE.Vector3(0, 1, 0));
+      if (!physics.castRay(p0, { x: side.x * k, y: 0, z: side.z * k }, 3.4, [t.body.handle])) { at = t.pos.clone().addScaledVector(side, k * 2.9); break; }
+    }
+    if (!at) at = t.pos.clone().add(new THREE.Vector3(0, 3.2, 0));
+    at.y = Math.max(at.y, gen.heightAt(at.x, at.z)) + 0.1;
+    game.mode = 'foot'; game.tank = null;
+    if (tankCarDist != null) rig.state.carDist = tankCarDist;
+    player.setActive(true, at);
+    player.state.yaw = t.yaw;
+  }
+  // your shells wreck the traffic around where they land
+  events.on('tank:blast', (b) => {
+    for (const a of [...traffic.agents]) {
+      const dx = a.pos.x - b.at.x, dz = a.pos.z - b.at.z, d = Math.hypot(dx, dz);
+      if (d < b.radius * 1.2) traffic.wreck(a, { x: (dx / (d || 1)) * 12, z: (dz / (d || 1)) * 12 });
+    }
+  });
+  const aimRay = new THREE.Vector3(), aimPt = new THREE.Vector3();
 
   function enterVehicle(v) {
     game.mode = 'car'; game.vehicle = v;
@@ -305,9 +353,17 @@ async function boot() {
       if (inp) Object.assign(game.vehicle.phys.input, inp);
     }
     vehicles.step(dt);
-    const pv = game.vehicle;
-    const obstacle = pv ? { pos: pv.position, radius: 1.8, length: 4.6, isPlayer: true } : { pos: player.position, radius: 1.2, length: 0.8, isPlayer: true };
+    const pv = game.vehicle, tk = game.mode === 'tank' ? game.tank : null;
+    const obstacle = tk ? { pos: tk.pos, radius: 2.2, length: 8, isPlayer: true }
+      : pv ? { pos: pv.position, radius: 1.8, length: 4.6, isPlayer: true } : { pos: player.position, radius: 1.2, length: 0.8, isPlayer: true };
     traffic.step(dt, { focus, time: game.time, player: obstacle });
+    // a moving tank flattens the traffic it runs into
+    if (tk && Math.abs(tk.speed) > 1.5) {
+      for (const a of [...traffic.agents]) {
+        const dx = a.pos.x - tk.pos.x, dz = a.pos.z - tk.pos.z;
+        if (dx * dx + dz * dz < 4.6 * 4.6) traffic.wreck(a, { x: Math.sin(tk.yaw) * tk.speed * 1.2, z: Math.cos(tk.yaw) * tk.speed * 1.2 });
+      }
+    }
     // the player's car against traffic: hard hits make wrecks
     if (pv) {
       const lv = pv.phys.body.linvel();
@@ -351,10 +407,21 @@ async function boot() {
         if (near && (input.pressed('KeyE') || input.pressed('KeyF'))) {
           const target = near.action();
           if (target?.phys) enterVehicle(target);
+          else if (target?.tank) enterTank(target.tank);
           else if (target?.platform) toPlatform(target.platform.st, target.platform.side);
           else if (target?.street) toStreet(target.street.st, target.street.side);
           else if (target?.train) boardMetro(target.train);
         }
+      } else if (game.mode === 'tank') {
+        // tracks: W/S drive, A/D turn on the spot; the turret follows where the camera looks; left mouse fires
+        const t = game.tank, c = t.ctl;
+        c.throttle = game.scripted?.throttle ?? ((input.held('KeyW') || input.held('ArrowUp') ? 1 : 0) - (input.held('KeyS') || input.held('ArrowDown') ? 1 : 0));
+        c.steer = game.scripted?.steer ?? (input.axis('KeyD', 'KeyA') || input.axis('ArrowRight', 'ArrowLeft'));
+        camera.getWorldDirection(aimRay);
+        const hit = physics.castRay(camera.position, aimRay, 400, [t.body.handle, player.body.handle]);
+        c.aim = aimPt.copy(camera.position).addScaledVector(aimRay, hit ? hit.toi : 400);
+        c.fire = input.held('Mouse0') || !!game.scripted?.fire;
+        if (input.pressed('KeyE') || input.pressed('KeyF')) exitTank();
       } else if (game.mode === 'metro') {
         const m = game.metro, t = m.train;
         subway.stations.forEach((st, k) => {
@@ -411,6 +478,10 @@ async function boot() {
     }
     const target = game.mode === 'metro'
       ? { position: seat.position, quaternion: seat.quaternion, yaw: seat.yaw - Math.PI / 2, inCar: true, speed: seat.speed, eye: RIDE_EYE, ignore: [] }
+      : game.mode === 'tank'
+      // the pivot sits over the turret roof, so a camera pushed in by a wall or tree still looks over it
+      ? { position: game.tank.root.position.clone().add(new THREE.Vector3(0, 1.9, 0)), quaternion: game.tank.root.quaternion, yaw: game.tank.yaw, inCar: true,
+          speed: game.tank.speed, ignore: [game.tank.body.handle], groundAt, eye: { x: -0.62, y: 0.75, z: -0.3 } }
       : game.mode === 'car'
       ? { position: game.vehicle.position, quaternion: game.vehicle.quaternion, yaw: game.vehicle.yaw, inCar: true, speed: game.vehicle.speed, ignore: [game.vehicle.phys.body.handle], groundAt,
           eye: game.vehicle.visual.eye, steer: game.vehicle.phys.steer, vel: game.vehicle.phys.body.linvel() }
@@ -527,6 +598,9 @@ async function boot() {
     enterHeroCar: () => enterVehicle(heroCar),
     enterHeroMoto: () => heroMoto && enterVehicle(heroMoto),
     enterMuscleCar: () => enterVehicle(muscleCar),
+    /** Testing: climb into the nearest tank (or the parked one). */
+    enterTank: () => { const t = army.nearest(player.position, 1e9) ?? army.tanks[0]; if (t && game.mode === 'foot') enterTank(t); return !!t; },
+    exitTank: () => { if (game.mode === 'tank') exitTank(); },
     exitCar: () => { if (game.vehicle) exitVehicle(); },
     cruise: (on = true) => (game.vehicle ? cruise.set(on, game.vehicle) : false),
     view: (mode) => { rig.state.mode = mode; },

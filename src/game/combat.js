@@ -52,6 +52,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
 
   function damage(dmg) {
     if (st.phase !== 'play') return;
+    if (game.mode === 'tank') dmg *= 0.12;        // inside the armour
     st.health = Math.max(0, st.health - dmg);
     st.hurtT = 0;
     hud.hurt?.(Math.min(1, dmg / 20));
@@ -101,7 +102,8 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     if (hit) {
       best = hit.toi;
       hitObj = police.ownerOf(hit.collider);
-      hitKind = hitObj ? hitObj.kind : army.owns(hit.collider) ? 'tank' : 'world';
+      if (!hitObj && army.owns(hit.collider)) hitObj = army.owns(hit.collider);
+      hitKind = hitObj ? hitObj.kind : 'world';
     }
     for (const p of peds.peds) {
       if (p.state !== 'walk') continue;
@@ -128,7 +130,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
       if (police.shootCruiser(hitObj, 6)) crime('cruiserHit');
     } else if (hitKind === 'tank') {
       fx.impact(end); fx.flash(end);              // sparks off the armour
-      const r = army.shoot(1.5);
+      const r = army.shoot(hitObj, 1.5);
       if (r === 'down') hud.toast('탱크를 파괴했습니다!');
       crime('cruiserHit');
     } else if (hitKind === 'ped') {
@@ -145,11 +147,12 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
   }
 
   /** A shell lands: damage falls off with distance; cars are thrown (their crash damage does the rest). */
-  function blast(b, car) {
-    const me = car ? car.position : player.position;
+  function blast(b, car, me) {
     const d = me.distanceTo(b.at);
-    rig.shake(Math.min(0.9, 6 / Math.max(2, d)));
-    if (d < b.radius) damage(b.dmg * Math.pow(1 - d / b.radius, 1.2) * (car ? 0.65 : 1));
+    rig.shake(Math.min(0.9, (b.byPlayer ? 3 : 6) / Math.max(2, d)));
+    if (d < b.radius && !(b.byPlayer && game.mode === 'tank')) damage(b.dmg * Math.pow(1 - d / b.radius, 1.2) * (car ? 0.65 : 1));
+    // your own shells: a crime, and the street around them is wrecked (main.js throws the traffic)
+    if (b.byPlayer) { crime('shotsFired', b.at); events.emit('tank:blast', b); }
     const push = (body, mass) => {
       const p = body.translation();
       const dx = p.x - b.at.x, dz = p.z - b.at.z, dd = Math.hypot(dx, p.y - b.at.y, dz);
@@ -164,8 +167,14 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
     for (const o of police.officers) {
       if (o.state === 'down') continue;
       const od = o.feet.distanceTo(b.at);
-      if (od < b.radius) police.shootOfficer(o, 120 * (1 - od / b.radius), tmpDir.copy(o.feet).sub(b.at).setY(0).normalize());
+      if (od < b.radius && police.shootOfficer(o, 120 * (1 - od / b.radius), tmpDir.copy(o.feet).sub(b.at).setY(0).normalize()) === 'down' && b.byPlayer) { crime('copDown', o.feet); st.kills++; }
     }
+    for (const c of police.cars) {
+      if (!b.byPlayer) continue;
+      const p = c.phys.body.translation();
+      if (Math.hypot(p.x - b.at.x, p.y - b.at.y, p.z - b.at.z) < b.radius * 0.8 && police.shootCruiser(c, 80)) crime('cruiserHit');
+    }
+    for (const p of peds.peds) if (p.state === 'walk' && p.pos.distanceTo(b.at) < b.radius) peds.hit(p, tmpDir.copy(p.pos).sub(b.at).setY(0.3).normalize());
     peds.panic?.(b.at, 60);
   }
   const tmpDir = new THREE.Vector3();
@@ -209,25 +218,30 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
       if (st.phase === 'play' && st.hurtT > 6 && st.health < 50) st.health = Math.min(50, st.health + dt * 2);
 
       // the police
-      const v = game.vehicle, inCar = game.mode === 'car' && v;
-      const lv = inCar ? v.phys.body.linvel() : player.state.vel;
+      // in a tank you count as in a vehicle: where it is, how fast, its body out of the line-of-sight rays
+      const tk = game.mode === 'tank' ? game.tank : null;
+      const v = tk ? null : game.vehicle, inCar = tk || (game.mode === 'car' && v);
+      const lv = tk ? { x: Math.sin(tk.yaw) * tk.speed, z: Math.cos(tk.yaw) * tk.speed } : inCar ? v.phys.body.linvel() : player.state.vel;
+      const at = tk ? tk.pos : inCar ? v.position : focus, spd = tk ? tk.speed : inCar ? v.speed : player.state.speed;
+      const ign = [player.body.handle, ...(tk ? [tk.body.handle] : inCar ? [v.phys.body.handle] : [])];
       const out = police.update(dt, {
-        stars: wanted.stars, feet: inCar ? v.position : focus, inCar: !!inCar, carPos: inCar ? v.position : null,
-        vel: { x: lv.x, z: lv.z }, speed: inCar ? v.speed : player.state.speed,
-        ignore: [player.body.handle, ...(inCar ? [v.phys.body.handle] : [])],
+        stars: wanted.stars, feet: at, inCar: !!inCar, carPos: inCar ? at : null,
+        vel: { x: lv.x, z: lv.z }, speed: spd,
+        ignore: ign,
         camDir: camera.getWorldDirection(new THREE.Vector3()), search: wanted.searching ? wanted.state.lastSeen : null, armed: game.mode === 'foot' && (st.drawn > 0 || st.aim > 0.1), firing: st.drawn > 2.5, busy: st.phase !== 'play' || game.mode === 'metro',
       });
       for (const c of out.crimes) crime(c.type, c.at);
       for (const s of out.shots) damage(s.dmg);
       // the tank: its shells blow up where they land, hurting you, throwing cars and knocking officers down
-      const tankOut = army.update(dt, { stars: wanted.stars, feet: inCar ? v.position : focus, inCar: !!inCar, carPos: inCar ? v.position : null,
-        vel: { x: lv.x, z: lv.z }, speed: inCar ? v.speed : player.state.speed, ignore: [player.body.handle, ...(inCar ? [v.phys.body.handle] : [])],
+      const tankOut = army.update(dt, { stars: wanted.stars, feet: at, inCar: !!inCar, carPos: inCar ? at : null,
+        vel: { x: lv.x, z: lv.z }, speed: spd, ignore: ign,
         camDir: camera.getWorldDirection(new THREE.Vector3()), armed: game.mode === 'foot' && (st.drawn > 0 || st.aim > 0.1),
         busy: st.phase !== 'play' || game.mode === 'metro', police: police.cars.length > 0 || wanted.stars > 0 });
-      if (tankOut.fired && !st.tankWarned) { st.tankWarned = true; hud.toast('탱크가 포격합니다 — 엄폐하세요!'); }
-      for (const b of tankOut.blasts) blast(b, inCar ? v : null);
+      if (tankOut.playerFired) rig.shake(0.35);
+      if (tankOut.fired && !tankOut.playerFired && !st.tankWarned) { st.tankWarned = true; hud.toast('탱크가 포격합니다 — 엄폐하세요!'); }
+      for (const b of tankOut.blasts) blast(b, v && inCar ? v : null, at);
       st.bust = out.bust;
-      if (st.phase === 'play' && wanted.stars > 0 && out.bust > (inCar ? 2.2 : 1.5)) finish('busted');
+      if (st.phase === 'play' && wanted.stars > 0 && !tk && out.bust > (inCar ? 2.2 : 1.5)) finish('busted');   // nobody arrests a tank
       if (wanted.update(dt, { seen: out.seen, at: focus, near: out.sirenDist < 100 || police.officers.length > 0 }) || wanted.stars !== st.lastStars) {
         if (wanted.stars > st.lastStars && st.lastStars === 0) hud.toast('경찰이 당신을 쫓고 있습니다');
         if (wanted.stars === 0 && st.lastStars > 0 && st.phase === 'play') hud.toast('경찰을 따돌렸습니다');
@@ -271,7 +285,7 @@ export function createCombat({ scene, physics, gen, camera, rig, player, peds, i
       }
       hud.setCombat?.({
         stars: wanted.stars, searching: wanted.searching, health: st.health, clip: st.clip, reserve: st.reserve,
-        reloading: st.reload > 0, crosshair: onFoot && st.aim > 0.5 && st.phase === 'play', armed: onFoot && st.phase === 'play',
+        reloading: st.reload > 0, crosshair: ((onFoot && st.aim > 0.5) || game.mode === 'tank') && st.phase === 'play', armed: onFoot && st.phase === 'play',
         bust: wanted.stars > 0 ? Math.min(1, st.bust / 1.5) : 0,
       });
     },
