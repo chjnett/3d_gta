@@ -30,17 +30,17 @@ export async function createRenderer({ trackTimestamp = false, exposure = 1 } = 
   return renderer;
 }
 
-/** Device pixel ratio capped at 2, trimmed toward 1 on very large windows, never below 1. */
-export function pixelRatioFor(width, height) {
+/** Device pixel ratio capped at 2, trimmed toward 1 on very large windows (over `pixels`), never below 1. */
+export function pixelRatioFor(width, height, pixels = PIXEL_BUDGET) {
   const wanted = Math.min(window.devicePixelRatio || 1, 2);
-  const budget = Math.sqrt(PIXEL_BUDGET / Math.max(1, width * height));
+  const budget = Math.sqrt(pixels / Math.max(1, width * height));
   return Math.max(1, Math.min(wanted, budget));
 }
 
-/** Keeps renderer and camera matched to the window. Returns the resize function. */
-export function fitToWindow(renderer, camera, onResize) {
+/** Keeps renderer and camera matched to the window. Returns the resize function. `pixels`: a heavier scene's budget. */
+export function fitToWindow(renderer, camera, onResize, pixels = PIXEL_BUDGET) {
   const resize = () => {
-    renderer.setPixelRatio(pixelRatioFor(innerWidth, innerHeight));
+    renderer.setPixelRatio(pixelRatioFor(innerWidth, innerHeight, pixels));
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();

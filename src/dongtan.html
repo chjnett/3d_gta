@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>동탄 북광장 · real map test</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0b0a; }
+    body > canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    #ui { position: fixed; inset: 0; pointer-events: none; color: #fff; font: 600 14px/1.35 system-ui, -apple-system, sans-serif;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.85), 0 0 10px rgba(0,0,0,0.45); }
+    #place { position: absolute; right: 30px; bottom: 78px; text-align: right; font: italic 900 30px/1 system-ui, sans-serif; }
+    #place small { display: block; font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: 0.08em; opacity: 0.85; margin-top: 6px; font-style: normal; }
+    #speed { position: absolute; right: 30px; bottom: 146px; font: italic 900 26px/1 system-ui, sans-serif; }
+    #prompt { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); background: rgba(10,10,12,0.66); padding: 8px 14px; border-radius: 8px; display: none; }
+    #prompt kbd, #help kbd { display: inline-block; min-width: 1.4em; padding: 1px 6px; margin-right: 6px; border-radius: 4px; background: #f2f2f2; color: #111; text-shadow: none; text-align: center; font: 700 12px/1.5 system-ui, sans-serif; }
+    #help { position: absolute; left: 26px; top: 22px; font-size: 12px; font-weight: 500; opacity: 0.9; }
+    #map { position: absolute; left: 26px; bottom: 26px; width: 200px; height: 200px; border-radius: 10px; box-shadow: 0 0 0 3px rgba(10,10,12,0.75), 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; cursor: pointer; }
+    #route { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(22,72,150,0.82); padding: 7px 16px; border-radius: 8px; display: none; font-size: 15px; }
+    #bigmap { position: fixed; inset: 0; display: none; place-items: center; align-content: center; gap: 10px; background: rgba(6,8,12,0.6); z-index: 5; }
+    #bigcv { width: min(86vmin, 820px); height: min(86vmin, 820px); border-radius: 12px; cursor: crosshair; box-shadow: 0 0 0 3px rgba(10,10,12,0.8), 0 18px 50px rgba(0,0,0,0.6); }
+    #bigmap div { color: #fff; font: 600 13px system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+    #credit { position: absolute; right: 14px; bottom: 8px; max-width: min(52%, 560px); text-align: right; font: 500 11px/1.35 system-ui, sans-serif; opacity: 0.8; }
+    #loading { position: fixed; inset: 0; display: grid; place-content: center; color: #f2e6cf; font: 600 15px system-ui, sans-serif; background: #15120f; }
+  </style>
+</head>
+<body>
+  <div id="loading">동탄 북광장을 세우는 중…</div>
+  <div id="ui">
+    <div id="help"><b>동탄 북광장</b> · 실제 지도 시험<br /><kbd>WASD</kbd> 걷기·운전 <kbd>Shift</kbd> 달리기 <kbd>E</kbd> 차 타기/내리기 <kbd>V</kbd> 시점 <kbd>T</kbd> +1시간 <kbd>M</kbd> 지도·길찾기 · 클릭하면 마우스로 둘러보기</div>
+    <div id="route"></div>
+    <canvas id="map" width="200" height="200"></canvas>
+    <div id="speed"></div>
+    <div id="prompt"></div>
+    <div id="place"></div>
+    <div id="credit">지도 데이터 © OpenStreetMap contributors (ODbL) · 건물정보·항공사진 © 브이월드(V-World), 국토교통부 · 상가정보 © 소상공인시장진흥공단</div>
+  </div>
+  <div id="bigmap"><canvas id="bigcv" width="1100" height="1100"></canvas><div>클릭: 목적지로 경로 표시 · 우클릭: 경로 지우기 · M / Esc: 닫기</div></div>
+  <script type="module" src="./real/dongtan.js"></script>
+</body>
+</html>
