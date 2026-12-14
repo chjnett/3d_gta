@@ -39,7 +39,8 @@ Vite and Web Workers. The look comes from the world-taste kit (MIT), which lives
 [Daytime driving — 60 seconds](docs/sportscar-day.mp4) ·
 [Police / car-swap demo — 48 seconds](docs/main-demo.mp4) ·
 [Night driving — 45 seconds](docs/sportscar-night.mp4) ·
-[Original 30-second demo](docs/driving-demo.mp4)
+[Original 30-second demo](docs/driving-demo.mp4) ·
+[Tank vs. you — 32 seconds](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/tank-demo.mp4)
 
 Actual in-game footage of the red sports car cruising through Seoul traffic, with chase and cockpit views.
 The extended captures run at 1280 × 720, 24 fps using fixed simulation steps and have no audio track.
@@ -247,6 +248,27 @@ and their crews wait behind them.
   - A damaged car loses engine power and smokes below 35%. At 0% the engine dies.
   - Police cars are wrecked the same way, and their crews get out.
 
+## The tank
+
+[![▶ Tank demo — 32 seconds](docs/tank-preview.gif)](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/tank-demo.mp4)
+
+**[▶ Play the tank demo (32 seconds)](https://github.com/chjnett/3d_gta/raw/refs/heads/main/docs/tank-demo.mp4)**
+
+When the police come for you, an army tank in digital camouflage comes with them (`src/game/tank.js`).
+- **Chase:** it drives the street grid toward you, slowing to pivot at junctions.
+- **Aim:** its turret turns onto you and the gun lifts to the range.
+- **Fire:** from three stars (two if you are armed) it fires its main gun about every six seconds, with a muzzle blast
+  and recoil. The shell explodes where it lands: the blast hurts you, throws cars and knocks officers down.
+- **Weight:** it shoves your car aside. Pistol rounds only scratch it, but enough of them knock it out and it burns.
+
+The model is written in C++ with no libraries. `tools/tank/tank.cpp` builds the hull, tracks, wheels, turret and gun.
+It also makes the digital camouflage texture and writes it all straight to `public/models/tank.glb`.
+`tools/tank/render.py` renders it in Blender for checking.
+
+```bash
+clang++ -std=c++20 -O2 tools/tank/tank.cpp -o /tmp/tank && /tmp/tank src/public/models/tank.glb
+```
+
 ## Demo video
 
 [docs/sportscar-day.mp4](docs/sportscar-day.mp4) shows the red Blender sports car driving itself on cruise through Seoul at golden
@@ -257,6 +279,7 @@ server running and ffmpeg installed:
 FPS=24 node tools/record-main-demo.mjs docs/main-demo.mp4 48
 FPS=24 node tools/record-demo.mjs docs/sportscar-day.mp4 60
 FPS=24 URL='http://localhost:5173/?time=21&weather=clear' node tools/record-demo.mjs docs/sportscar-night.mp4 45
+node tools/record-tank-demo.mjs docs/tank-demo.mp4 32
 ```
 
 The demo scripts stop the game's real-time loop and advance it exactly one frame (1/FPS s) per screenshot, so the

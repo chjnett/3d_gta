@@ -1,7 +1,7 @@
 // Main battle tank for the police's worst day: modelled in code, written straight to a binary glTF (.glb).
 // No libraries: the geometry helpers, the convex-hull track path and the glTF writer are all below.
 //
-//   clang++ -std=c++17 -O2 tools/tank/tank.cpp -o /tmp/tank && /tmp/tank src/public/models/tank.glb
+//   clang++ -std=c++20 -O2 tools/tank/tank.cpp -o /tmp/tank && /tmp/tank src/public/models/tank.glb
 //
 // glTF space: metres, +Y up, front +Z, ground at Y = 0. Node layout the game drives (src/game/tank.js):
 //   tank
