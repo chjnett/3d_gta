@@ -105,12 +105,27 @@ chat.
   and the stop flag.
 
 **Cars.** About 1,770 parked cars: the 상가 streets parked almost solid, other side streets sparser, rows in the car
-parks. Grouped in 250 m tiles so far ones hide.
+parks. Grouped in 100 m lots: a lot is drawn within 220 m and has physics bodies within 170 m.
 
 **Navigation**
 - `createRouter`: Dijkstra over the road polylines. In a car, one-way streets are only driven their way.
 - `routeOverlay`: a blue band with arrows moving toward the goal, and a red beacon over the destination.
-- The route is re-planned every second; it clears on arrival (12 m).
+- The route is re-planned when you are more than 14 m off it, or every 6 s; it clears on arrival (12 m).
+
+**Performance.** What keeps it at 60 fps (measured in the dev preview, December 2026):
+- Static colliders (about 30,000: walls, trunks, posts) live in 100 m cells and are only in the physics world
+  within 170 m of you (`staticCells`). Rapier pays for every collider in the world on each step, even disabled ones:
+  all of them cost about 14 ms a frame, the near ones 0.1 ms.
+- Parked cars are drawn within 220 m only, since each is its own mesh.
+- Far tree tiles (past 340 m) draw one variant per species; bollards have 7 sides and cast no shadow.
+- Three shadow cascades (22, 85, 300 m) instead of the game's four.
+- About 2.4 megapixels rendered; `?hd=1` renders at the full device resolution.
+- Loading draws one frame with everything shown, so no mesh sets up on the GPU the first time it comes into view.
+  `?warm=0` skips this, for comparison.
+- The sign atlas uses 64 px rows (8192 × 5056). After that first frame the page drops its own canvas copies of the
+  sign and name atlases.
+- Measured in a 1147 × 832 window: 438–535 draw calls, about 4.2M triangles, 0.1 ms physics, about 9 ms of
+  render work on the CPU.
 
 **Debug.** `window.__real` has `look(pos, at, fov)` (`look(null)` hands the camera back), `stats()`, `built`, `map`
 and `scene`.

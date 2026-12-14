@@ -253,6 +253,10 @@ function buildMap(map, { scene, physics, atmosphere, textures, propKit }) {
   const rng = new Rng(7);
   const statics = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
   world.createCollider(RAPIER.ColliderDesc.cuboid(3000, 1, 3000).setTranslation(0, -0.9, 0).setFriction(0.9), statics);   // top at the tarmac, 0.1
+  // every other static collider (30,000 walls, trunks and posts) lives in 100 m cells and is only in the world near
+  // the player: Rapier pays for each collider in the world on every step, about 3.5 ms for all of them
+  const colliders = staticCells(world, statics);
+  const fixed = (desc, x, z) => colliders.add(desc, x, z);
 
   // ---- buildings: one facade strip per wall
   const strips = [], roofs = [], walls = [];   // walls: each facade's line, for the signs
@@ -311,7 +315,7 @@ function buildMap(map, { scene, physics, atmosphere, textures, propKit }) {
     infoA.set([s.style, s.seed, s.floor, s.lit], i * 4);
     boxA.set([s.L, s.h, 1, s.flags], i * 4);
     tintA.set(s.tint, i * 3);
-    world.createCollider(RAPIER.ColliderDesc.cuboid(s.L / 2, s.h / 2, 0.5).setTranslation(s.x, s.y0 + s.h / 2, s.z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }), statics);
+    fixed(RAPIER.ColliderDesc.cuboid(s.L / 2, s.h / 2, 0.5).setTranslation(s.x, s.y0 + s.h / 2, s.z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }), s.x, s.z);
   });
   unit.setAttribute('aInfo', new THREE.InstancedBufferAttribute(infoA, 4));
   unit.setAttribute('aBox', new THREE.InstancedBufferAttribute(boxA, 4));
@@ -755,15 +759,15 @@ function buildMap(map, { scene, physics, atmosphere, textures, propKit }) {
     shelters.forEach((s, i) => { q.setFromAxisAngle(up, s.yaw); m.compose(new THREE.Vector3(s.x, 0.1, s.z), q, one); im.setMatrixAt(i, m); });
     im.castShadow = im.receiveShadow = true; im.name = 'map-bus-shelters';
     scene.add(im);
-    for (const s of shelters) world.createCollider(RAPIER.ColliderDesc.cuboid(2.8, 1.3, 0.1).setTranslation(s.x + Math.sin(s.yaw) * -0.78, 1.4, s.z + Math.cos(s.yaw) * -0.78).setRotation({ x: 0, y: Math.sin(s.yaw / 2), z: 0, w: Math.cos(s.yaw / 2) }), statics);
+    for (const s of shelters) fixed(RAPIER.ColliderDesc.cuboid(2.8, 1.3, 0.1).setTranslation(s.x + Math.sin(s.yaw) * -0.78, 1.4, s.z + Math.cos(s.yaw) * -0.78).setRotation({ x: 0, y: Math.sin(s.yaw / 2), z: 0, w: Math.cos(s.yaw / 2) }), s.x, s.z);
   }
 
   // bollards (dark steel, a reflective band) and box hedges, instanced
   {
     const bolGeo = mergeGeometries([
-      tagged(new THREE.CylinderGeometry(0.09, 0.1, 0.62, 10).translate(0, 0.31, 0).toNonIndexed().attributes.position.array, 0x2c2e30),
-      tagged(new THREE.CylinderGeometry(0.103, 0.103, 0.09, 10, 1, true).translate(0, 0.5, 0).toNonIndexed().attributes.position.array, 0xd9d6c8),
-      tagged(new THREE.SphereGeometry(0.09, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.62, 0).toNonIndexed().attributes.position.array, 0x2c2e30),
+      tagged(new THREE.CylinderGeometry(0.09, 0.1, 0.62, 7).translate(0, 0.31, 0).toNonIndexed().attributes.position.array, 0x2c2e30),
+      tagged(new THREE.CylinderGeometry(0.103, 0.103, 0.09, 7, 1, true).translate(0, 0.5, 0).toNonIndexed().attributes.position.array, 0xd9d6c8),
+      tagged(new THREE.SphereGeometry(0.09, 7, 2, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.62, 0).toNonIndexed().attributes.position.array, 0x2c2e30),
     ]);
     // none on a carriageway: where another road crosses close by, the kerb line runs out into it
     const kept = [];
@@ -772,7 +776,7 @@ function buildMap(map, { scene, physics, atmosphere, textures, propKit }) {
     const bol = new THREE.InstancedMesh(bolGeo, vcol(0.5), bollards.length / 2);
     const m = new THREE.Matrix4();
     for (let i = 0; i < bollards.length; i += 2) { m.makeTranslation(bollards[i], 0.08, bollards[i + 1]); bol.setMatrixAt(i / 2, m); }
-    bol.castShadow = true; bol.name = 'map-bollards';
+    bol.castShadow = false; bol.name = 'map-bollards';
     const hedgeMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.95 });
     const leaf = texture(textures.noise, positionWorld.xz.mul(0.9).add(positionWorld.y.mul(0.7)));
     hedgeMat.colorNode = mix(vec3(0.07, 0.15, 0.05), vec3(0.16, 0.27, 0.09), leaf.r).mul(mix(float(0.7), float(1.1), leaf.g));
@@ -858,14 +862,16 @@ function buildMap(map, { scene, physics, atmosphere, textures, propKit }) {
   }
   for (const t of tiles.values()) {
     t.near = kit(t.trees, t.lamps, 1, t.signs, t.sigs, t.plant);
-    t.near.add(kit(t.woods, [], 2));
-    t.far = kit([...t.trees, ...t.woods], [], 2);
+    // far trees are small on screen: one variant per species, so a tile draws a third as many meshes
+    const one = (arr) => arr.map((v, i) => (i % 6 === 5 ? 0 : v));
+    t.near.add(kit(one(t.woods), [], 2));
+    t.far = kit(one([...t.trees, ...t.woods]), [], 2);
     t.near.name = t.far.name = 'map-tile';
     scene.add(t.near, t.far);
   }
-  for (const t of [trees, woods]) for (let i = 0; i < t.length; i += 6) world.createCollider(RAPIER.ColliderDesc.cylinder(2.5, 0.3).setTranslation(t[i], 2.5, t[i + 2]), statics);
-  for (let i = 0; i < sigs.length; i += 5) world.createCollider(RAPIER.ColliderDesc.cylinder(3, 0.15).setTranslation(sigs[i], 3, sigs[i + 2]), statics);
-  for (let i = 0; i < lamps.length; i += 4) world.createCollider(RAPIER.ColliderDesc.cylinder(2, 0.14).setTranslation(lamps[i], 2, lamps[i + 2]), statics);
+  for (const t of [trees, woods]) for (let i = 0; i < t.length; i += 6) fixed(RAPIER.ColliderDesc.cylinder(2.5, 0.3).setTranslation(t[i], 2.5, t[i + 2]), t[i], t[i + 2]);
+  for (let i = 0; i < sigs.length; i += 5) fixed(RAPIER.ColliderDesc.cylinder(3, 0.15).setTranslation(sigs[i], 3, sigs[i + 2]), sigs[i], sigs[i + 2]);
+  for (let i = 0; i < lamps.length; i += 4) fixed(RAPIER.ColliderDesc.cylinder(2, 0.14).setTranslation(lamps[i], 2, lamps[i + 2]), lamps[i], lamps[i + 2]);
 
   // ---- parked cars: along the kerb of the side streets, and in rows in the car parks
   const parked = [];
@@ -915,11 +921,11 @@ function buildMap(map, { scene, physics, atmosphere, textures, propKit }) {
   /** Swap each tile's detail by its distance from the player. */
   const update = (focus) => {
     for (const t of tiles.values()) {
-      const near = Math.hypot(t.cx - focus.x, t.cz - focus.z) < 420;
+      const near = Math.hypot(t.cx - focus.x, t.cz - focus.z) < 340;
       t.near.visible = near; t.far.visible = !near;
     }
   };
-  return { aerial, update, tiles: tiles.size, parked, drivable, strips: strips.length, roofs: roofs.length, signs: signs.length / 8, named: named.length, shopSigns: shopList.length, realShops, signDesigns: shopMesh?.userData, bollards: bollards.length / 2, hedges: hedges.length / 3, kiosks: kiosks.length / 5, shelters: shelters.length, midCrossings, nearestRoad, crossings, signals: sigs.length / 5, plant: plant.length / 7, trees: trees.length / 6, woods: woods.length / 6, lamps: lamps.length / 4 };
+  return { aerial, update, colliders, tiles: tiles.size, parked, drivable, strips: strips.length, roofs: roofs.length, signs: signs.length / 8, named: named.length, shopSigns: shopList.length, realShops, signDesigns: shopMesh?.userData, bollards: bollards.length / 2, hedges: hedges.length / 3, kiosks: kiosks.length / 5, shelters: shelters.length, midCrossings, nearestRoad, crossings, signals: sigs.length / 5, plant: plant.length / 7, trees: trees.length / 6, woods: woods.length / 6, lamps: lamps.length / 4 };
 }
 
 // the named places' signs: their own names (or what a chain is), coloured by trade, drawn into one atlas
@@ -993,6 +999,7 @@ function namedSigns(list, atmosphere) {
   m.emissiveNode = col.mul(atmosphere.uniforms.lamps.mul(2.0).add(0.08));
   const mesh = new THREE.Mesh(mergeGeometries(geos), m);
   mesh.name = 'map-named-signs';
+  mesh.userData.release = () => { c.width = c.height = 1; };      // the page's copy, once it is on the GPU
   return mesh;
 }
 
@@ -1182,7 +1189,7 @@ function drawVerticalSign(x, s, ox, oy, W, H) {
  */
 function shopSigns(list, atmosphere, seed = 77) {
   const rng = new Rng(seed);
-  const H = 80, ASPECTS = [3.5, 5, 7, 10], PER = 36;
+  const H = 64, ASPECTS = [3.5, 5, 7, 10], PER = 36;   // 64 px rows: the atlas is the page's biggest memory cost
   const designs = [], pools = new Map();
   const addDesign = (shop, aspect, vertical) => { designs.push({ ...shop, aspect, vertical }); return designs.length - 1; };
   for (const tier of ['ground', 'upper']) for (const a of ASPECTS) {
@@ -1200,11 +1207,11 @@ function shopSigns(list, atmosphere, seed = 77) {
     }
     const a = ASPECTS.reduce((b, v) => (Math.abs(Math.log(v / (s.w / s.h))) < Math.abs(Math.log(b / (s.w / s.h))) ? v : b));
     const tier = s.tier === 'ground' ? 'ground' : 'upper', aa = tier === 'ground' ? Math.min(a, 7) : a;
-    if (s.real && usedW < 8192 * 90) { usedW += H * aa + 2; s.design = addDesign({ ...makeShop(rng, tier, s.real, s.cat), floor: s.floor }, aa, false); continue; }
+    if (s.real && usedW < 8192 * 76) { usedW += H * aa + 2; s.design = addDesign({ ...makeShop(rng, tier, s.real, s.cat), floor: s.floor }, aa, false); continue; }
     // the generic designs come without a floor; an upper one gets its floor as a variant, made once
     const base = rng.pick(pools.get(`${tier}|${aa}`));
     const k = `${base}|${s.floor}`;
-    if (tier === 'upper' && s.floor >= 2 && (floorVariants.has(k) || usedW < 8192 * 40)) {
+    if (tier === 'upper' && s.floor >= 2 && (floorVariants.has(k) || usedW < 8192 * 34)) {
       if (!floorVariants.has(k)) { usedW += H * aa + 2; floorVariants.set(k, addDesign({ ...designs[base], floor: Math.min(s.floor, 12) }, aa, false)); }
       s.design = floorVariants.get(k);
     } else s.design = base;
@@ -1220,7 +1227,7 @@ function shopSigns(list, atmosphere, seed = 77) {
   });
   const hc = document.createElement('canvas'); hc.width = ATW; hc.height = cy + H;
   const hx = hc.getContext('2d');
-  const VW = 80, VH = 400, vlist = designs.map((d, i) => (d.vertical ? i : -1)).filter((i) => i >= 0);
+  const VW = 64, VH = 320, vlist = designs.map((d, i) => (d.vertical ? i : -1)).filter((i) => i >= 0);
   const perRow = Math.floor(ATW / (VW + 2)), vRows = Math.ceil(vlist.length / perRow);
   const vc = document.createElement('canvas'); vc.width = Math.min(vlist.length, perRow) * (VW + 2); vc.height = vRows * (VH + 2);
   const vx = vc.getContext('2d');
@@ -1253,7 +1260,8 @@ function shopSigns(list, atmosphere, seed = 77) {
   const hs = list.filter((s) => !s.vertical), vs = list.filter((s) => s.vertical);
   if (hs.length) group.add(meshFor(hc, hs, 'map-shop-signs'));
   if (vs.length) group.add(meshFor(vc, vs, 'map-shop-signs-vertical'));
-  group.userData = { designs: designs.length, atlas: [hc.width, hc.height] };
+  // once the atlases are on the GPU the page's own copies (hundreds of MB) can go: release() after the first frame
+  group.userData = { designs: designs.length, atlas: [hc.width, hc.height], release: () => { for (const c of [hc, vc]) c.width = c.height = 1; } };
   return group;
 }
 
@@ -1320,6 +1328,42 @@ function minimap(map, drivable, onPick) {
     if (ui.open) draw(bctx, big.width, x, z, yaw, route, dest, true);
   };
   return ui;
+}
+
+/**
+ * Static colliders kept in 100 m cells and put into the physics world only while a cell is within `radius` of the
+ * player (update each frame; a cell coming in adds its few hundred colliders in well under a millisecond).
+ */
+function staticCells(world, body, CELL = 100) {
+  const cells = new Map();
+  let live = 0;
+  return {
+    add(desc, x, z) {
+      const k = `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`;
+      if (!cells.has(k)) cells.set(k, { cx: (Math.floor(x / CELL) + 0.5) * CELL, cz: (Math.floor(z / CELL) + 0.5) * CELL, descs: [], made: null });
+      cells.get(k).descs.push(desc);
+    },
+    update(x, z, radius = 170) {
+      for (const c of cells.values()) {
+        const near = Math.hypot(c.cx - x, c.cz - z) < radius;
+        if (near && !c.made) { c.made = c.descs.map((d) => world.createCollider(d, body)); live += c.made.length; }
+        else if (!near && c.made) { for (const h of c.made) world.removeCollider(h, false); live -= c.made.length; c.made = null; }
+      }
+    },
+    get live() { return live; },
+    get total() { let n = 0; for (const c of cells.values()) n += c.descs.length; return n; },
+  };
+}
+
+/** How far a point is from a route polyline, in metres. */
+function offRoute(path, x, z) {
+  let best = Infinity;
+  for (let i = 1; i < path.length; i++) {
+    const [ax, az] = path[i - 1], [bx, bz] = path[i], dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L));
+    best = Math.min(best, Math.hypot(ax + dx * t - x, az + dz * t - z));
+  }
+  return best;
 }
 
 /**
@@ -1433,9 +1477,12 @@ async function boot() {
   const day = createDayCycle({ hour: params.has('time') ? Number(params.get('time')) : 15.5, minutesPerDay: Number(params.get('daylength') || 24) });
   const weather = createWeather({ start: params.get('weather') || 'clear', auto: false });
   const atmosphere = createAtmosphere({ renderer, scene, textures, sunAzimuth: -1.2, haze: 60 });
-  const lighting = createLighting({ scene, camera, renderer, atmosphere, splits: [20, 70, 220, 600], mapSize: 2048, margin: 700 });
+  // three cascades, not the game's four: every cascade draws all the shadow casters again, and this map has
+  // 16,000 walls and 5,000 trees
+  const lighting = createLighting({ scene, camera, renderer, atmosphere, splits: [22, 85, 300], mapSize: 2048, margin: 700 });
   const post = createPost({ renderer, scene, camera, grade: { saturation: 1.05, contrast: 1.06, lift: [0.004, 0.006, 0.014], gain: [1.03, 1.0, 0.96] }, bloom: { strength: 0.22, threshold: 1.2 } });
-  fitToWindow(renderer, camera, () => lighting.cameraChanged());
+  // the facade shader is heavy per pixel: about 2.4 MP here unless ?hd=1 (a retina laptop renders near 1.4×)
+  fitToWindow(renderer, camera, () => lighting.cameraChanged(), params.get('hd') === '1' ? undefined : 2.4e6);
   let p = weather.apply(day.update(0));
   atmosphere.apply(p);
   lighting.apply(p);
@@ -1473,16 +1520,17 @@ async function boot() {
   const car = best && vehicles.spawnDynamic({ model: sportsOk ? 'sports' : 1, color: 2, x: best.mx - best.dz * lane, y: 0.7, z: best.mz + best.dx * lane, yaw: Math.atan2(best.dx, best.dz) });
   const kerbOff = best ? best.w / 2 + (best.w < 12 ? 1.9 : 2.5) : 0;
   if (best) { spawn.x = best.mx - best.dz * kerbOff + best.dx * 4; spawn.z = best.mz + best.dx * kerbOff + best.dz * 4; spawn.yaw = Math.atan2(best.dx, best.dz); }
-  // the parked cars, one streaming "chunk" per 250 m tile so the far ones hide
-  const lots = new Map();
+  // the parked cars, one streaming "chunk" per 100 m lot: a lot farther than LOT_DRAW is hidden (ring 3), since
+  // every parked car is its own mesh and a thousand of them far off cost more than all the buildings
+  const lots = new Map(), LOT = 100, LOT_DRAW = 220;
   const P = built.parked;
   for (let i = 0; i < P.length; i += 6) {
     if (best && Math.hypot(P[i] - (best.mx - best.dz * lane), P[i + 2] - (best.mz + best.dx * lane)) < 9) continue;   // room for your car
-    const k = `${Math.floor(P[i] / 250)},${Math.floor(P[i + 2] / 250)}`;
-    if (!lots.has(k)) lots.set(k, { key: `map:${k}`, cx: (Math.floor(P[i] / 250) + 0.5) * 250, cz: (Math.floor(P[i + 2] / 250) + 0.5) * 250, list: [] });
+    const k = `${Math.floor(P[i] / LOT)},${Math.floor(P[i + 2] / LOT)}`;
+    if (!lots.has(k)) lots.set(k, { key: `map:${k}`, cx: (Math.floor(P[i] / LOT) + 0.5) * LOT, cz: (Math.floor(P[i + 2] / LOT) + 0.5) * LOT, list: [] });
     lots.get(k).list.push(...P.slice(i, i + 6));
   }
-  const lotChunks = [...lots.values()].map((l) => ({ key: l.key, cx: l.cx, cz: l.cz, ring: 0, physics: true, content: { parked: new Float32Array(l.list) } }));
+  const lotChunks = [...lots.values()].map((l) => ({ key: l.key, cx: l.cx, cz: l.cz, ring: 0, physics: false, content: { parked: new Float32Array(l.list) } }));
   for (const c of lotChunks) vehicles.onContent(c);
   const player = createPlayer({ physics, scene, spawn });
   const rig = createCameraRig({ camera, physics });
@@ -1525,7 +1573,7 @@ async function boot() {
   }
   physics.onBeforeStep((dt) => { player.step(dt); vehicles.step(dt); });
 
-  let envDirty = true;
+  let envDirty = true, frameNo = 0;
   function step(dt) {
     game.time += dt;
     for (const [axis, u] of [[0, signals.ns], [1, signals.ew]]) {
@@ -1558,6 +1606,13 @@ async function boot() {
       if (input.pressed('KeyE') || input.pressed('KeyF')) exitVehicle();
     }
     if (input.pressed('KeyT')) { day.hour = day.hour + 1; envDirty = true; }
+    // colliders only near you: the map's static ones by cell, the parked cars' bodies by lot
+    built.colliders.update(focus.x, focus.z);
+    for (const c of lotChunks) {
+      const d = Math.hypot(c.cx - focus.x, c.cz - focus.z), phys = d < 170;
+      c.ring = d < LOT_DRAW ? 0 : 3;
+      if (phys !== c.physics) { c.physics = phys; vehicles.onPhysics(c, phys); }
+    }
     physics.step(dt);
     vehicles.update(focus);
     player.update(dt);
@@ -1578,17 +1633,22 @@ async function boot() {
       h.animate(dt, { sit: 1 });
     } else h.mesh.quaternion.identity().setFromAxisAngle(THREE.Object3D.DEFAULT_UP, player.state.yaw);
     built.update(focus);
-    for (const c of lotChunks) c.ring = Math.hypot(c.cx - focus.x, c.cz - focus.z) < 450 ? 0 : 3;
     // navigation: re-plan once a second from where you are; arriving clears it
     routeFx.time.value = game.time;
     if (input.pressed('KeyM')) mapUi.show(!mapUi.open);
-    if (nav.dest && game.time > nav.next) { nav.next = game.time + 1; reroute(); }
+    // re-plan only when you leave the route (or every few seconds, for a one-way turn found on the way): a search
+    // and a new route ribbon each second showed as a hitch
+    if (nav.dest && game.time > nav.next) {
+      nav.next = game.time + 0.5;
+      const off = nav.route ? offRoute(nav.route.path, focus.x, focus.z) : Infinity;
+      if (off > 14 || game.time > (nav.planned ?? 0) + 6) { nav.planned = game.time; reroute(); }
+    }
     if (nav.dest && nav.route && Math.hypot(focus.x - nav.route.end[0], focus.z - nav.route.end[1]) < 12) { nav.dest = null; reroute(); nav.arrived = game.time + 3; }
     const rt = $('route');
     if (nav.route) { const L = nav.route.length; rt.style.display = 'block'; rt.textContent = `목적지까지 ${L >= 1000 ? (L / 1000).toFixed(1) + ' km' : Math.max(10, Math.round(L / 10) * 10) + ' m'}`; }
     else if (game.time < nav.arrived) { rt.style.display = 'block'; rt.textContent = '목적지에 도착했습니다'; }
     else rt.style.display = 'none';
-    mapUi.draw(focus.x, focus.z, target.yaw, nav.route?.path, nav.route?.end);
+    if (mapUi.open || (frameNo = (frameNo + 1) % 3) === 0) mapUi.draw(focus.x, focus.z, target.yaw, nav.route?.path, nav.route?.end);
     $('speed').textContent = target.inCar ? `${Math.round(Math.abs(target.speed) * 3.6)} km/h` : '';
     audio.update(dt, { speed: target.speed, inCar: target.inCar, throttle: game.vehicle?.phys.input.throttle ?? 0, rain: 0, windy: 0.2, inCity: 1, nearSea: 0, slip: 0,
       grounded: player.state.grounded, walkSpeed: player.state.speed });
@@ -1600,6 +1660,24 @@ async function boot() {
   step(0);
   await renderer.compileAsync(scene, camera);
   atmosphere.refreshEnvironment();
+  // warm-up, behind the loading screen: draw one frame with every object shown and none culled, so the GPU sets
+  // up each mesh's buffers and pipelines now and not the first time you walk up to it (that showed as a hitch of
+  // up to half a second); then everything goes back as it was
+  if (params.get('warm') !== '0') {
+    const saved = [];
+    scene.traverse((o) => {
+      if (o.isMesh && !o.geometry?.attributes?.position) return;
+      saved.push([o, o.visible, o.frustumCulled]);
+      o.visible = true; o.frustumCulled = false;
+    });
+    lighting.beforeRender();
+    post.render();
+    await new Promise((r) => requestAnimationFrame(r));
+    for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; }
+  }
+  if (params.get('warm') === '0') { lighting.beforeRender(); post.render(); await new Promise((r) => requestAnimationFrame(r)); }
+  built.signDesigns?.release?.();
+  scene.getObjectByName('map-named-signs')?.userData.release?.();
   let last = performance.now();
   const fps = { frames: 0, t: last, value: 0 };
   function loop() {
