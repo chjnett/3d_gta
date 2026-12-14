@@ -26,7 +26,7 @@ export const LAMP_S = { '1': [16, 48, 80], '-1': [32, 64] };
 
 export const STYLE = { GLASS: 0, OFFICE: 1, STUCCO: 2, BRICK: 3, HOUSE: 4, WAREHOUSE: 5, CONTAINER: 6, ROW: 7, HOTEL: 8, APT: 9, SHOP: 10, VILLA: 11 };
 
-const TINTS = {
+export const TINTS = {
   [STYLE.GLASS]: [0x2f4a57, 0x3a4f63, 0x4a4a42, 0x2e4f4a, 0x5a6470, 0x40392f],
   [STYLE.OFFICE]: [0xd9cfbd, 0xc9c2b4, 0xe3dccd, 0xb7b0a3, 0xcfc0a2, 0xa9a59c],
   [STYLE.STUCCO]: [0xe8b99c, 0xeee0c2, 0xc4d9c4, 0xe9bcb9, 0xdcc49c, 0xece6da, 0xd8a77f, 0xb9cfd8],

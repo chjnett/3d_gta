@@ -26,10 +26,15 @@ function box() {
   return unitBox;
 }
 
-export function createBuildingMaterial({ atmosphere, textures, cut = false }) {
+/**
+ * `strips`: every instance is one wall of a building traced from a map footprint, a box whose local x runs along
+ * the wall and whose -z face is the facade; its other faces are dropped (the roof comes separately), so walls
+ * meeting at any angle close up without the boxes' ends showing.
+ */
+export function createBuildingMaterial({ atmosphere, textures, cut = false, strips = false }) {
   const u = atmosphere.uniforms;
   const info = attribute('aInfo', 'vec4');      // style, seed, floor height, lit share
-  const size = attribute('aBox', 'vec4');       // w, h, d, flags (1 podium, 2 crown)
+  const size = attribute('aBox', 'vec4');       // w, h, d, flags (1 podium, 2 crown, 4 tinted reflective glass)
   const tint = attribute('aTint', 'vec3');
   const noise = texture(textures.noise);
   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.8, metalness: 0 });
@@ -229,7 +234,10 @@ export function createBuildingMaterial({ atmosphere, textures, cut = false }) {
   // glass: the room behind by day (dim), or a curtain; glass towers keep most of their own tint
   const glassBase = mix(vec3(0.07, 0.09, 0.11), tint.mul(0.35).add(vec3(0.02, 0.035, 0.05)), isGlass);
   const dayRoom = mix(room.mul(0.26), curtainCol.mul(0.55), curtain);
-  const paneCol = mix(dayRoom.add(vec3(0.012, 0.016, 0.02)), glassBase.mul(cell.mul(0.3).add(0.85)).add(room.mul(0.05)), isGlass.mul(0.85)).mul(paneShade);
+  // flag 4: the blue-green reflective glass of new-town 상가 ribbons (동탄, 판교): the rooms barely show through
+  const tinted = floor(size.w.div(4)).mod(2);
+  const tintedCol = vec3(0.1, 0.27, 0.32).mul(cell.mul(0.25).add(0.88)).add(room.mul(0.04));
+  const paneCol = mix(mix(dayRoom.add(vec3(0.012, 0.016, 0.02)), glassBase.mul(cell.mul(0.3).add(0.85)).add(room.mul(0.05)), isGlass.mul(0.85)), tintedCol, tinted.mul(0.85)).mul(paneShade);
   const frameCol = mix(mix(vec3(0.16, 0.15, 0.14), vec3(0.78, 0.76, 0.72), isStucco.add(isHouse).add(isRow).add(isHotel).add(isApt).add(isVilla)), vec3(0.3, 0.31, 0.33), isGlass.add(isWare).add(isShop))
     .mul(paneShade);
 
@@ -245,7 +253,19 @@ export function createBuildingMaterial({ atmosphere, textures, cut = false }) {
   const masonry = mix(wallSp, wallBase.mul(1.18), sill.add(ledge.mul(0.6)).add(slab.mul(0.8)).min(1));
   const dressed = mix(mix(mix(mix(masonry, wallBase.mul(1.25).min(1), cornice), vec3(0.93, 0.93, 0.91), balcony), masonry.mul(0.4), balconyShade), shutterCol, shutters);
   const withWin = mix(mix(mix(dressed, wallBase.mul(grime).mul(revealShade), reveal), frameCol, frame), paneCol, pane);
-  const fronts = mix(mix(withWin, mix(vec3(0.16, 0.15, 0.14), vec3(0.3, 0.31, 0.33), isShop), storeWin), glassBase.mul(1.1), storePane);
+  // through a shop's glass by day: the lit shop (shelves or tables in rows, a bright back wall), a frosted film
+  // across the bottom, the shop's lettering in a band along the top; a shut one is dark behind its glass
+  const bayH = hash(col.add(seed.mul(9.1))), open = step(0.25, bayH);
+  const shopTone = mix(mix(vec3(0.84, 0.82, 0.78), vec3(0.88, 0.74, 0.55), step(0.45, bayH)), vec3(0.7, 0.8, 0.86), step(0.78, bayH));
+  const shelf = step(0.8, fract(v.mul(2.3))).mul(step(0.6, v)).mul(step(v, 2.3)).mul(0.22);
+  const fixture = step(0.5, fract(fu.mul(3).add(bayH))).mul(step(v, 1.1)).mul(0.3);
+  // by day the shop is darker than the street: a bright band of ceiling light, goods and people below in shadow
+  const ceilingLight = smoothstep(2.0, 2.4, v).mul(0.25);
+  const inside = shopTone.mul(float(0.42).add(ceilingLight).sub(shelf.mul(0.5)).sub(fixture)).mul(mix(float(0.12), float(1), open));
+  const film = step(0.32, v).mul(step(v, 0.95)).mul(step(0.35, hash(col.add(seed.mul(5.3)))));
+  const letter = step(2.18, v).mul(step(v, 2.52)).mul(step(0.4, hash(col.add(seed.mul(2.9))))).mul(step(0.18, fu)).mul(step(fu, 0.82));
+  const shopGlass = mix(mix(mix(glassBase.mul(1.1), inside, isShop.mul(0.85)), vec3(0.8, 0.82, 0.82), film.mul(isShop).mul(0.8)), awningCol.mul(1.6).min(1), letter.mul(isShop));
+  const fronts = mix(mix(withWin, mix(vec3(0.16, 0.15, 0.14), vec3(0.3, 0.31, 0.33), isShop), storeWin), shopGlass, storePane);
   const villaGround = mix(mix(vec3(0.035, 0.035, 0.04).add(vec3(0.03).mul(v.div(4))), wallBase.mul(1.05), column), vec3(0.78, 0.77, 0.74), pilotiBeam);
   const dressed2 = mix(mix(mix(mix(fronts, villaGround, piloti), vec3(0.8, 0.8, 0.78), rail), vec3(0.62, 0.63, 0.62).mul(acGrille), acUnit), vec3(0.18, 0.19, 0.2), bars);
   const facade0 = mix(mix(mix(dressed2, awningCol, awning), doorCol, door), tint.mul(0.45), post);
@@ -269,7 +289,7 @@ export function createBuildingMaterial({ atmosphere, textures, cut = false }) {
   const skyUp = mix(mix(horizon, u.mid, smoothstep(0.02, 0.25, r.y)), u.zenith, smoothstep(0.25, 0.8, r.y));
   const skyRefl = mix(horizon.mul(0.18), skyUp, smoothstep(-0.12, 0.04, r.y));
   const fres = pow(float(1).sub(max(dot(viewDir.negate(), normalWorld), 0)), 3).mul(0.75).add(0.14);
-  const reflection = skyRefl.mul(fres).mul(glassy).mul(cell.mul(0.4).add(0.6)).mul(float(1).sub(u.lamps.mul(0.8))).mul(0.55);
+  const reflection = skyRefl.mul(fres).mul(glassy).mul(cell.mul(0.4).add(0.6)).mul(float(1).sub(u.lamps.mul(0.8))).mul(mix(vec3(0.55), vec3(0.42, 0.62, 0.66), floor(size.w.div(4)).mod(2)));   // tinted glass reflects blue-green
 
   // night: a share of rooms lit, warm or cool by building, shops lit warm, crowns glowing. A lit room shows its
   // walls and ceiling in the lamp's colour; drawn curtains glow evenly.
@@ -282,11 +302,18 @@ export function createBuildingMaterial({ atmosphere, textures, cut = false }) {
   const roomGlow = mix(room.mul(roomLight).mul(1.5), curtainCol.mul(0.9), curtain);
   const shop = isStore.mul(storePane).mul(step(0.25, hash(col.add(seed.mul(9.1))))).mul(smoothstep(3.4, 0.4, v).mul(0.6).add(0.4));
   const pilotiLamp = piloti.mul(float(1).sub(column)).mul(step(2.2, v)).mul(step(v, 2.45)).mul(step(abs(fract(along.div(3)).sub(0.5)), 0.12));
-  const crown = step(1.5, size.w).mul(float(1).sub(roof)).mul(step(fract(v.div(1.2)), 0.25));
+  const crown = floor(size.w.div(2)).mod(2).mul(float(1).sub(roof)).mul(step(fract(v.div(1.2)), 0.25));
   const glow = warm.mul(lit).mul(roomGlow).mul(flicker.add(0.4)).add(vec3(1.0, 0.8, 0.55).mul(shop).mul(1.4))
     .add(vec3(0.9, 0.95, 1.0).mul(crown).mul(3)).add(vec3(0.9, 0.95, 1.0).mul(pilotiLamp).mul(2));
   m.emissiveNode = glow.mul(u.lamps).add(facade.mul(u.bounce).mul(0.22).mul(notRoof)).add(reflection);
 
+  if (strips) {
+    const base = m.colorNode;
+    m.colorNode = Fn(() => {
+      If(normalGeometry.z.greaterThan(-0.5), () => { Discard(); });
+      return base;
+    })();
+  }
   if (cut) {
     const base = m.colorNode;
     m.colorNode = Fn(() => {

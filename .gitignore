@@ -6,3 +6,7 @@ stills
 *.blend1
 .DS_Store
 __pycache__/
+
+# local secrets (API keys)
+.env.local
+.env.*.local
