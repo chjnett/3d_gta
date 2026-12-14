@@ -3,7 +3,8 @@
 The real 동탄 북광장 area (화성시 동탄구 반송동), about 2.3 km square, built from open map data as a standalone
 page next to the game. Open it with `npm run dev` → <http://localhost:5173/dongtan.html>.
 
-Status as of 2026-12-14: works at 57–60 fps (WebGPU) and the build passes. **Not committed yet.**
+Status as of 2026-12-15: 60 fps in the dev preview (WebGPU), build passes, in PR #10. A Korean summary of the
+polish work: [dongtan-polish.md](dongtan-polish.md).
 
 ## Controls
 
@@ -79,7 +80,7 @@ chat.
 - Rooftop plant: AC units, water tanks, stair and lift rooms.
 
 **Signs** (`shopSigns`, `drawShopSign`, `drawVerticalSign` in `src/real/dongtan.js`)
-- Every shop sign (10,460) is drawn the way a real 상가 sign looks: a full shop name (생각하는수학, 365피부과,
+- Every shop sign (11,132) is drawn the way a real 상가 sign looks: a full shop name (생각하는수학, 365피부과,
   PRIME FITNESS), a sub-line (초·중·고 내신 전문, 진료과목…), and the floor (3F) on upper storeys.
 - Five sign types: flat lit colour plate, white plate with a round logo mark and brand stripe, LED letters on black
   in an aluminium frame, gradient plate, channel letters straight on the wall. Plates are the most common.
@@ -87,7 +88,7 @@ chat.
 - Names are made up from tables (`SHOPS`, `PRE`, `KO`, `EN`) per category, ground floor (food, shops) or upper
   floors (academies, clinics, PC rooms, gyms, churches). No real chains.
 - The map's real shops (OSM) keep their own names and get the same treatment.
-- Designs share two atlases: horizontal 80 px rows in an 8192-wide atlas (about 8192 × 3360 without real shops), and a vertical one.
+- Designs (1,787) share two atlases: horizontal 64 px rows in an 8192-wide atlas (8192 × 5056 with the real shops), and a vertical one.
 - At night dark plates glow strongly; white plates only softly, so they stay readable.
 - Shopfronts show a lit interior behind the glass, frosted film along the bottom and a coloured lettering band.
   About 30% of shops have an X-banner stand on the pavement.
@@ -141,6 +142,8 @@ and `scene`.
 | `src/public/maps/dongtan.json` | the built map |
 | `tools/maps/osm_to_game.py` | OSM fetch, convert, furniture |
 | `tools/maps/vworld_buildings.py` | V-World building fetch and merge |
+| `tools/maps/shops_to_game.py` | real shops: filter the data.go.kr file (or fetch the API) and merge |
+| `src/lib/renderer.js` | `fitToWindow` takes an optional pixel budget |
 | `vite.config.js` | `dongtan` entry, `envDir` for `.env.local` |
 | `src/_vwprobe.html` | temporary V-World 3D viewer probe: delete, do not commit |
 
@@ -155,9 +158,9 @@ and `scene`.
 - The night look of the machines, shelters and tinted glass, seen close up.
 - Brand detection for real shops is a keyword list (`CHAINS` in `shops_to_game.py`), so some brands slip
   through under their own names.
-- The sign atlas is large with real shops (about 8192 × 7440).
+- About 2,400 of the 4,812 real shops find no free sign on their building and floor.
 - Pedestrians and moving traffic. This page has parked cars only.
 - Exact facades of landmark buildings (메타폴리스, 롯데백화점 동탄점): they still use the generic styles.
 - Real signal positions: OSM maps only 19, so signals are still placed by rule at big junctions.
 - Lane lines still run through the mid-block crossings.
-- Commit and PR. Commit only the files above, never `.env.local` or `_vwprobe.html`.
+- Ground-floor glass still looks striped close up in places.
