@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { attribute, texture, uv } from 'three/tsl';
+import { loadM01, hasM01, attachM01 } from './m01.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Rng } from '../lib/core.js';
 
@@ -163,15 +164,26 @@ function parseCharacter(gltf, printPart = null) {
 }
 
 let HERO_ASSET = null;
-/** Load the Blender hero (once, before the player is made). Falls back to the built-in hero if it fails. */
+/**
+ * Load the Blender heroes (once, before the player is made): PLAYER_M01 (player_m01.glb, next to `url`) is the
+ * player; the older bomber hero at `url` stays as its fallback and is used with ?hero=bomber. If both fail the
+ * built-in hero is used.
+ */
 export async function loadHeroModel(url) {
-  try {
-    HERO_ASSET = parseCharacter(await new GLTFLoader().loadAsync(url), '__tee');
-  } catch (e) {
-    console.warn('hero model not loaded, using the built-in one', e);
-  }
+  const m01 = url.replace(/[^/]*$/, 'player_m01.glb');
+  await Promise.all([
+    hasM01() ? null : loadM01(m01),
+    (async () => {
+      try {
+        HERO_ASSET = parseCharacter(await new GLTFLoader().loadAsync(url), '__tee');
+      } catch (e) {
+        console.warn('hero model not loaded, using the built-in one', e);
+      }
+    })(),
+  ]);
   return HERO_ASSET;
 }
+const heroParam = () => (typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('hero'));
 
 // ------------------------------------------------------------------------------------------------ Blender people
 // Police officers and passers-by from tools/blender/people.py. Each outfit comes in a few colourways, built once
@@ -315,21 +327,25 @@ export function createHuman(seed = 1, { scale = 1, hero = false, district = null
     if (parent[name]) bones[parent[name]].add(b);
   }
 
-  const blender = hero && HERO_ASSET;
+  const useM01 = hero && hasM01() && heroParam() !== 'bomber';
+  const blender = hero && !useM01 && HERO_ASSET;
   const picked = !hero && pickPerson(rng, district, kind);
   let geometry;
-  if (blender) geometry = HERO_ASSET.body;
+  if (useM01) geometry = null;
+  else if (blender) geometry = HERO_ASSET.body;
   else if (picked) geometry = picked.geometry;
   else {
     geometry = mergeGeometries(hero ? heroParts() : pedParts(rng, district));
     geometry.computeBoundingSphere();
     geometry.boundingSphere.radius = 1.4;
   }
-  const mesh = new THREE.SkinnedMesh(geometry, material());
+  // PLAYER_M01 brings its own textured, skinned meshes: the game skeleton then lives in a plain group that
+  // the game moves, and M01's skeleton follows it (characters/m01.js)
+  const mesh = useM01 ? new THREE.Group() : new THREE.SkinnedMesh(geometry, material());
   mesh.add(bones.root);
   mesh.updateMatrixWorld(true);
   const skeleton = new THREE.Skeleton(BONES.map((n) => bones[n]));
-  mesh.bind(skeleton);
+  if (!useM01) mesh.bind(skeleton);
   if (blender && HERO_ASSET.print) {
     const tee = new THREE.SkinnedMesh(HERO_ASSET.print, teeMaterial());
     tee.name = 'hero-tee';
@@ -341,7 +357,7 @@ export function createHuman(seed = 1, { scale = 1, hero = false, district = null
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.frustumCulled = true;
-  mesh.scale.setScalar(scale * (hero ? 1.02 : (picked ? picked.person.scale : 1) * (0.94 + rng.next() * 0.12)));
+  mesh.scale.setScalar(scale * (useM01 ? 1 : hero ? 1.02 : (picked ? picked.person.scale : 1) * (0.94 + rng.next() * 0.12)));
 
   const st = { phase: rng.next() * 6.28, blendRun: 0, air: 0, sit: 0, t: 0 };
   /**
@@ -407,6 +423,11 @@ export function createHuman(seed = 1, { scale = 1, hero = false, district = null
     if (wave) b.armR.rotation.z = -2.6;
   }
   animate(0, {});
+  if (useM01) {
+    const m01 = attachM01(mesh, bones, J);
+    // sync() again after anything that poses the game bones after animate() (aiming, the gun pose)
+    return { mesh, bones, animate: (dt, s) => { animate(dt, s); m01.update(); }, sync: m01.update, dressed: true, m01: true };
+  }
   return { mesh, bones, animate, dressed: !!(blender || picked) };
 }
 

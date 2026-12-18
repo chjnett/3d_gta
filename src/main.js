@@ -509,6 +509,7 @@ async function boot() {
       }
     } else player.human.mesh.quaternion.identity().setFromAxisAngle(THREE.Object3D.DEFAULT_UP, player.state.yaw);
     combat.animate(dt);
+    player.human.sync?.();                          // PLAYER_M01 follows the aimed pose too
 
     const carHits = game.vehicle ? [{ player: true, pos: game.vehicle.position, speed: game.vehicle.speed, vel: game.vehicle.phys.body.linvel() }] : [];
     for (const a of traffic.agents) carHits.push({ pos: a.pos, speed: a.speed, vel: { x: Math.sin(a.yaw) * a.speed, z: Math.cos(a.yaw) * a.speed } });
