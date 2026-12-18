@@ -15,7 +15,7 @@ connected yet. This is not the completed geographic MVP.
 
 [Architecture](docs/ARCHITECTURE.md) · [Plan](docs/IMPLEMENTATION_PLAN.md) ·
 [GIS pipeline](docs/GIS_PIPELINE.md) · [Known issues](docs/KNOWN_ISSUES.md) ·
-[Licences](docs/LICENSES.md) · [Performance](docs/PERFORMANCE.md)
+[Licence (MIT)](LICENSE) · [Performance](docs/PERFORMANCE.md)
 
 Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
 The cached raw/derived databases and reproducible pipeline are included.
